@@ -22,7 +22,7 @@
 //   CF_ACCESS_AUD         — the Access application AUD tag (recommended)
 //   GH_TOKEN              — fine-grained GitHub PAT with contents:write on this repo
 //   GH_REPO               — e.g. "danielslloyd/lloydio"
-//   GH_BRANCH             — e.g. "main"
+//   GH_BRANCH             — e.g. "master"
 //   CAPTURE_TOKEN         — optional shared secret fallback (`Bearer <token>`)
 
 import {
@@ -95,7 +95,7 @@ export async function onRequestPost(context) {
   if (!clean.length) return json({ error: 'no ops' }, 400);
 
   const repo = env.GH_REPO;
-  const branch = env.GH_BRANCH || 'main';
+  const branch = env.GH_BRANCH || 'master';
   const apiUrl = `https://api.github.com/repos/${repo}/contents/${FILE}?ref=${branch}`;
   const ghHeaders = {
     Authorization: `Bearer ${env.GH_TOKEN}`,

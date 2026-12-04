@@ -11,7 +11,7 @@
 //   CF_ACCESS_AUD         — the Access application AUD tag (recommended)
 //   GH_TOKEN              — fine-grained GitHub PAT with contents:write on this repo
 //   GH_REPO               — e.g. "danielslloyd/lloydio"
-//   GH_BRANCH             — e.g. "main"
+//   GH_BRANCH             — e.g. "master"
 //   CAPTURE_TOKEN         — optional shared secret fallback (`Bearer <token>`)
 
 export const CORS = {
@@ -91,7 +91,7 @@ function ghHeaders(env) {
 // Returns { text, sha } for a repo file, or throws with a descriptive message.
 export async function githubGetFile(env, file) {
   const repo = env.GH_REPO;
-  const branch = env.GH_BRANCH || 'main';
+  const branch = env.GH_BRANCH || 'master';
   const url = `https://api.github.com/repos/${repo}/contents/${file}?ref=${branch}`;
   const res = await fetch(url, { headers: ghHeaders(env) });
   if (!res.ok) throw new Error(`github get ${res.status}`);
@@ -102,7 +102,7 @@ export async function githubGetFile(env, file) {
 // Commits new content for a repo file. Returns the parsed GitHub response.
 export async function githubPutFile(env, file, text, sha, message) {
   const repo = env.GH_REPO;
-  const branch = env.GH_BRANCH || 'main';
+  const branch = env.GH_BRANCH || 'master';
   const res = await fetch(`https://api.github.com/repos/${repo}/contents/${file}`, {
     method: 'PUT',
     headers: { ...ghHeaders(env), 'Content-Type': 'application/json' },
@@ -118,7 +118,7 @@ export async function githubPutFile(env, file, text, sha, message) {
 // Deletes a repo file (needs its current sha). Returns the parsed GitHub response.
 export async function githubDeleteFile(env, file, sha, message) {
   const repo = env.GH_REPO;
-  const branch = env.GH_BRANCH || 'main';
+  const branch = env.GH_BRANCH || 'master';
   const res = await fetch(`https://api.github.com/repos/${repo}/contents/${file}`, {
     method: 'DELETE',
     headers: { ...ghHeaders(env), 'Content-Type': 'application/json' },

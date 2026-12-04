@@ -8,7 +8,7 @@
 //   CAPTURE_TOKEN — a long random secret; the PWA/extension sends it
 //   GH_TOKEN      — fine-grained GitHub PAT with contents:write on this repo
 //   GH_REPO       — e.g. "danielslloyd/lloydio"
-//   GH_BRANCH     — e.g. "main"
+//   GH_BRANCH     — e.g. "master"
 
 import { buildNote, archiveUrl } from '../_note.js';
 
@@ -63,7 +63,7 @@ export async function onRequestPost(context) {
       body: JSON.stringify({
         message: `capture: ${title || url || 'note'}`,
         content: toBase64(fm),
-        branch: env.GH_BRANCH || 'main',
+        branch: env.GH_BRANCH || 'master',
       }),
     }
   );

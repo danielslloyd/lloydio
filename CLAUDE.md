@@ -87,5 +87,5 @@ npm run backlogcast               # show the podcast queue
 
 ## Workflow
 
-- Default to merging finished changes into `main` (open a PR from the working
+- Default to merging finished changes into `master` (open a PR from the working
   branch and merge it) rather than leaving them on a branch, unless told otherwise.
