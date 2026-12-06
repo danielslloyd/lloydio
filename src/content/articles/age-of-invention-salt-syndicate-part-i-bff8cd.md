@@ -6,10 +6,11 @@ source: "Age of Invention"
 published: "2026-09-28"
 date: 2026-11-05T05:11:04.000Z
 status: ready
-draft: true
+draft: false
 audio: "https://media.lloyd.studio/episodes/age-of-invention-salt-syndicate-part-i-bff8cd.mp3"
 audio_bytes: 9695661
 duration: 2423
+feed_date: 2026-12-06T13:30:11.979Z
 ---
 
 # Age of Invention: Salt Syndicate, Part I
