@@ -2,6 +2,12 @@
 title: Quotes
 ---
 
+> We do not draw people to Christ by loudly discrediting what they believe, by telling them how wrong they are and how right we are, but by showing them a light that is so lovely that they want with all their hearts to know the source of it.
+
+<p class="quote-src">— Madeleine L’Engle, “<a class="src-title" href="https://archive.org/details/walkingonwaterre00leng?q=%22a+light+that+is+so+lovely%22">Walking on Water: Reflections on Faith and Art</a>” (1980)</p>
+
+---
+
 > A little government and a little luck are necessary in life, but only a fool trusts either of them.
 > 
 > ...
