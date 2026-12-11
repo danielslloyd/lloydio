@@ -4,10 +4,14 @@ url: "https://becomingnoble.substack.com/p/americas-religious-revival-can-no"
 author: "Johann Kurtz"
 source: "Becoming Noble"
 published: "2026-11-02"
-date: 2026-11-02T17:40:31.000Z
+date: 2026-12-11T13:21:56.000Z
 status: ready
 draft: true
+audio: "https://media.lloyd.studio/episodes/america-s-religious-revival-can-no-longer-be-avert-29ad46.mp3"
+audio_bytes: 5027853
+duration: 1256
 ---
+
 # America’s religious revival can no longer be averted
 
 *The young are poor: Part III*
