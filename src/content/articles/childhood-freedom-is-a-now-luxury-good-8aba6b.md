@@ -6,10 +6,11 @@ source: "Becoming Noble"
 published: "2026-06-22"
 date: 2026-11-05T06:40:01.000Z
 status: read
-draft: true
+draft: false
 audio: "https://media.lloyd.studio/episodes/childhood-freedom-is-a-now-luxury-good-8aba6b.mp3"
 audio_bytes: 2919021
 duration: 729
+feed_date: 2026-12-11T15:15:38.779Z
 ---
 
 # Childhood freedom is a now luxury good
