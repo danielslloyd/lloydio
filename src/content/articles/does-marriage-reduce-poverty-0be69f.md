@@ -1,8 +1,12 @@
 ---
 title: "Does Marriage Reduce Poverty?"
 url: "https://freopp.org/whitepapers/does-marriage-reduce-poverty/"
-date: 2026-10-21T19:54:53.000Z
+author: "Michael Tanner “I feel that the purpose"
+date: 2026-12-11T16:16:36.000Z
 status: ready
+audio: "https://media.lloyd.studio/episodes/does-marriage-reduce-poverty-0be69f.mp3"
+audio_bytes: 15022413
+duration: 3755
 ---
 
 # Does Marriage Reduce Poverty?
