@@ -6,10 +6,11 @@ source: "Restoring American Adulthood"
 published: "2026-09-21"
 date: 2026-11-05T05:22:34.000Z
 status: ready
-draft: true
+draft: false
 audio: "https://media.lloyd.studio/episodes/how-gloria-steinem-taught-american-women-to-run-aw-eaa145.mp3"
 audio_bytes: 2986893
 duration: 746
+feed_date: 2026-12-11T15:15:37.169Z
 ---
 
 # How Gloria Steinem Taught American Women to Run Away from True Equality
