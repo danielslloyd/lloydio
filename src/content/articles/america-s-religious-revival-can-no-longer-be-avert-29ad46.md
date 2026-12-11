@@ -6,10 +6,11 @@ source: "Becoming Noble"
 published: "2026-11-02"
 date: 2026-12-11T13:21:56.000Z
 status: ready
-draft: true
+draft: false
 audio: "https://media.lloyd.studio/episodes/america-s-religious-revival-can-no-longer-be-avert-29ad46.mp3"
 audio_bytes: 5027853
 duration: 1256
+feed_date: 2026-12-11T15:16:23.187Z
 ---
 
 # America’s religious revival can no longer be averted
