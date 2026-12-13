@@ -4,10 +4,14 @@ url: "https://thedispatch.com/newsletter/dispatch-energy/epa-endangerment-emissi
 author: "Alex Trembath"
 source: "The Dispatch (Dispatch Energy)"
 published: "2026-09-24"
-date: 2026-09-24T19:07:05.000Z
+date: 2026-12-13T03:38:31.000Z
 status: ready
 draft: true
+audio: "https://media.lloyd.studio/episodes/why-federal-regulations-fail-to-cut-emissions-1cc780.mp3"
+audio_bytes: 2605005
+duration: 651
 ---
+
 # Why Federal Regulations Fail to Cut Emissions
 
 *Two decades of EPA rulemaking have contributed little to decarbonization.*
