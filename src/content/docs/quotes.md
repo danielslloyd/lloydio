@@ -2,6 +2,17 @@
 title: Quotes
 ---
 
+> Patience is humility’s response to suffering. Gratitude is humility’s response to blessing.
+> 
+> The two are connected. Where one is lacking, the other tends to be as well.
+> 
+> The practice of gratitude isn’t just a pleasant or appropriate habit. It’s a necessary way to coach the soul toward the same kind of feeling that will hold fast when the blessings don’t come. Feasting helps us fast.
+
+<p class="quote-src">— Samuel D. James (@samueldjames), Substack Note, November 26, 2026<br>
+<a href="https://substack.com/@samueldjames/note/c-397476130">https://substack.com/@samueldjames/note/c-397476130</a></p>
+
+---
+
 > We do not draw people to Christ by loudly discrediting what they believe, by telling them how wrong they are and how right we are, but by showing them a light that is so lovely that they want with all their hearts to know the source of it.
 
 <p class="quote-src">— Madeleine L’Engle, “<a class="src-title" href="https://archive.org/details/walkingonwaterre00leng?q=%22a+light+that+is+so+lovely%22">Walking on Water: Reflections on Faith and Art</a>” (1980)</p>
