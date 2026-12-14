@@ -6,10 +6,11 @@ source: "The Dispatch (Dispatch Energy)"
 published: "2026-09-24"
 date: 2026-12-13T03:38:31.000Z
 status: ready
-draft: true
+draft: false
 audio: "https://media.lloyd.studio/episodes/why-federal-regulations-fail-to-cut-emissions-1cc780.mp3"
 audio_bytes: 2605005
 duration: 651
+feed_date: 2026-12-14T13:43:19.024Z
 ---
 
 # Why Federal Regulations Fail to Cut Emissions
