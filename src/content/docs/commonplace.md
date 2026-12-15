@@ -2,6 +2,16 @@
 title: Commonplace
 ---
 
+**Probability** takes a model as a given and asks how likely various outcomes are. **Likelihood** takes observed data and asks how well models account for it.
+
+Probabilities sum to 1 because they cover all possible outcomes for a fixed parameter. A likelihood is taken over parameter values for fixed data, and nothing forces those to sum or integrate to 1.
+
+---
+
+The **prosecutor's fallacy** is the error of treating P(evidence | innocence) as P(innocence | evidence). In hypothesis-testing terms, a p-value is the probability of data at least this extreme given the null hypothesis, not the probability that the null hypothesis is true given the data.
+
+---
+
 The **Kelly criterion** sets the size of a bet by maximizing the expected logarithm of wealth, which is equivalent to maximizing a bankroll's long-run geometric growth rate. For a bet paying b-to-1 with win probability p, the optimal stake is f* = p − (1−p)/b, roughly "edge divided by odds". A 60% coin at even money calls for wagering 20% of current wealth on each flip.
 
 ---
