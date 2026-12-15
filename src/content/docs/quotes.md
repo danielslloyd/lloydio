@@ -2,6 +2,14 @@
 title: Quotes
 ---
 
+> The most sinister words on the internet are For You.
+>
+> As theology, it is grim. The whole visible universe, with its billions of separate minds, its ancient quarrels, its animals mating in the dark, has been run through a digestive tract and handed back to you in whatever form will most appeal to the creature you have already become. Here you are, sir: more of yourself.
+
+<p class="quote-src">— The Shadowed Archive, “<a class="src-title" href="https://theshadowedarchive.substack.com/p/an-existential-guide-to-fighting#:~:text=The%20most%20sinister%20words,more%20of%20yourself">An Existential Guide to: Fighting the Phone and Getting Your Life Back</a>”, Substack, December 13, 2026</p>
+
+---
+
 > Patience is humility’s response to suffering. Gratitude is humility’s response to blessing.
 > 
 > The two are connected. Where one is lacking, the other tends to be as well.
