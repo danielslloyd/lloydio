@@ -1,12 +1,49 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { SHOW_DRAFTS } from '../../lib/site';
+import { GROUPS, visibleApps } from '../../data/apps.js';
+
+// The list lives in src/data/apps.js. Entries marked `drafts: true` only
+// appear in the owner-mode build (drafts.lloyd.studio).
+const apps = visibleApps(SHOW_DRAFTS);
+const groups = [...GROUPS, ...new Set(apps.map((a) => a.group))]
+  .filter((g, i, all) => all.indexOf(g) === i)
+  .map((name) => ({ name, items: apps.filter((a) => a.group === name) }))
+  .filter((g) => g.items.length);
 ---
 <Base title="Apps">
   <h1 class="page-title">Apps</h1>
-  <p class="meta">small personal tools · data stays in this browser</p>
-  <ul class="entry-list">
-    <li><a href="/apps/pomodoro">pomodoro</a> — schedule grid with optional half-hourly chimes</li>
-    <li><a href="/apps/flashcards">flash cards</a> — commonplace excerpts & multiple choice questions</li>
-    <li><a href="/apps/quiz">quiz</a> — spaced-repetition self-quizzer; decks are JSON files in the repo</li>
-  </ul>
+  <p class="meta">small tools and games made at home · most keep their data in this browser</p>
+
+  {groups.map((g) => (
+    <section class="app-group">
+      <h2>{g.name}</h2>
+      <ul class="app-list">
+        {g.items.map((a) => (
+          <li>
+            <a class="app-title" href={a.href}>{a.title}</a>
+            {SHOW_DRAFTS && a.drafts && <span class="draft-chip" title="shown only in owner mode">owner</span>}
+            {a.blurb && <span class="app-blurb"> — {a.blurb}</span>}
+            {a.also?.length > 0 && (
+              <div class="app-also">
+                also: {a.also.map(([label, href], i) => (
+                  <>{i > 0 && ', '}<a href={href}>{label}</a></>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </Base>
+
+<style>
+  .app-group { margin-top: 1.8rem; }
+  .app-list { list-style: none; padding: 0; margin: 0.6rem 0 0; }
+  .app-list li { margin: 0.55rem 0; }
+  .app-title { font-weight: 600; }
+  .app-blurb { color: var(--muted); }
+  .app-also { color: var(--muted); font-size: 0.9em; margin-left: 1rem; }
+  .draft-chip { font-size: 0.75em; margin-left: 0.4em; }
+</style>
