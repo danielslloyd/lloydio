@@ -7366,3 +7366,14 @@
     audible: https://www.audible.com/pd/B0FX75FK3Y
   source: amazon
   cover: https://m.media-amazon.com/images/I/71pWT8QzgLL._SY300_.jpg
+- id: "0674284380"
+  title: "Measurement"
+  author: "Paul Lockhart"
+  date: 2026-12-15
+  status: to-read
+  links:
+    amazon: https://www.amazon.com/dp/0674284380
+    goodreads: https://www.goodreads.com/book/show/18736924-measurement
+    audible: https://www.audible.com/pd/1515942805
+  source: amazon
+  cover: https://m.media-amazon.com/images/I/61grHHdc8qL._SY300_.jpg
