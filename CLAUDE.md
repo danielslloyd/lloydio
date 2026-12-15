@@ -41,6 +41,10 @@ content stays **per-file**.
   Draft rows also get **clean up** (`search` → pick one → `replace`): up to 10
   listings from Open Library (print; ISBN-10 = ASIN) + Audible's catalog API
   (audiobooks; authors vs narrators), since Amazon blocks automated search.
+- `src/data/apps.js` — the `/apps` list (built-in tools, games, self-hosted
+  tools). `drafts: true` hides an entry outside owner mode. Games are GitHub
+  Pages project sites served at `/apps/<slug>/` by
+  `functions/apps/[[path]].js` (slug → repo in `REPOS`).
 - `scripts/ingest-keep.mjs`, `scripts/inbox.mjs` — ingestion + inbox listing.
 
 ## Commands
