@@ -7377,3 +7377,14 @@
     audible: https://www.audible.com/pd/1515942805
   source: amazon
   cover: https://m.media-amazon.com/images/I/61grHHdc8qL._SY300_.jpg
+- id: "1953953239"
+  title: "Poor Charlie's Almanack"
+  author: "Peter D. Kaufman"
+  date: 2026-12-22
+  status: reading
+  links:
+    amazon: https://www.amazon.com/dp/1953953239
+    goodreads: https://www.goodreads.com/book/show/91391352-poor-charlie-s-almanack
+    audible: https://www.audible.com/search?keywords=Poor%20Charlie's%20Almanack%20Peter%20D.%20Kaufman
+  source: amazon
+  cover: https://m.media-amazon.com/images/I/91zj5AFxMTL._SY300_.jpg
