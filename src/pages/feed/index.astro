@@ -832,7 +832,15 @@ const episodeCols = SHOW_DRAFTS ? ownerFeedCols : [C.title, C.date, C.read, C.le
   .feed-page .col-size { width: 4.4em; }
   .feed-page .col-downloads { width: 3.2em; }
   .feed-page .col-actions { width: 6.6em; }
-  .feed-page.owner .col-actions { width: 8.6em; }
+  /* Owner tables sit two abreast, so the fixed columns run tight and the
+     title gets the room. (The hopper's date column holds a date input.) */
+  .feed-page.owner .feed-table .col-date { width: 5.8em; }
+  .feed-page.owner .col-read { width: 4em; }
+  .feed-page.owner .col-length { width: 4.1em; }
+  .feed-page.owner .col-size { width: 3.3em; }
+  .feed-page.owner .col-downloads { width: 2.4em; }
+  .feed-page.owner .col-actions { width: 7.4em; }
+  .feed-page.owner .reading-table td:not(.title) { padding-left: 0.25em; padding-right: 0.25em; }
   .feed-page .reading-table th:not(:first-child) { text-align: center; }
   .feed-page .reading-table th {
     font-size: 0.85em;
@@ -863,6 +871,8 @@ const episodeCols = SHOW_DRAFTS ? ownerFeedCols : [C.title, C.date, C.read, C.le
     padding: 0.05em 0.1em;
     color: var(--fg);
   }
+  /* Native picker + its calendar icon follow the theme (black on black otherwise). */
+  :root[data-theme='dark'] .feed-page input.publish-on { color-scheme: dark; }
   .feed-page .episode-table tr.hot { background: color-mix(in srgb, #c8102e 8%, transparent); }
   .feed-page .reading-table tr.saving { opacity: 0.6; }
   .feed-page .reading-table tr.just-added {
@@ -978,5 +988,49 @@ const episodeCols = SHOW_DRAFTS ? ownerFeedCols : [C.title, C.date, C.read, C.le
     -webkit-font-smoothing: antialiased;
     overflow: hidden;
     width: 1em;
+  }
+
+  /* ---- narrow tables (phones, or two cramped columns) ---- */
+  /* The fixed columns alone are wider than a phone, which squeezed the title
+     to nothing. Each row becomes a small card instead: title, then its
+     numbers, then links + actions. Headers stay as a row of sort buttons. */
+  .feed-page .hopper,
+  .feed-page .feed-col { container-type: inline-size; }
+  @container (max-width: 32rem) {
+    .feed-page .reading-table,
+    .feed-page .reading-table tbody { display: block; }
+    .feed-page .reading-table colgroup { display: none; }
+    .feed-page .reading-table { border: 0; }
+    .feed-page .reading-table thead { display: block; }
+    .feed-page .reading-table thead tr { display: flex; flex-wrap: wrap; gap: 0 1.1em; }
+    .feed-page .reading-table th { border: 0; padding: 0.3em 0; }
+    .feed-page .reading-table th:not([data-sort]) { display: none; }
+    .feed-page .reading-table tbody tr {
+      display: grid;
+      grid-template-columns: auto auto auto 1fr;
+      grid-template-areas:
+        'title title title title'
+        'date length size downloads'
+        'read read actions actions';
+      gap: 0.25em 0.9em;
+      align-items: center;
+      padding: 0.6em 0;
+      border-top: 1px solid var(--border);
+    }
+    .feed-page .reading-table td,
+    .feed-page.owner .reading-table td:not(.title) { border: 0; padding: 0; text-align: left; }
+    .feed-page .reading-table td:empty { display: none; }
+    .feed-page td.title { grid-area: title; }
+    .feed-page td.date { grid-area: date; }
+    .feed-page td.length { grid-area: length; }
+    .feed-page td.size { grid-area: size; }
+    .feed-page td.downloads { grid-area: downloads; }
+    .feed-page td.read { grid-area: read; display: flex; gap: 0.9em; }
+    .feed-page .reading-table td.actions { grid-area: actions; justify-self: end; }
+    .feed-page .size-bar { display: none; }
+    .feed-page .size-num:not(:empty)::after { content: ' MB'; }
+    .feed-page .downloads:not(:empty)::after { content: ' dl'; }
+    .feed-page input.publish-on { width: 9.5em; }
+    .feed-page .icon-btn { width: 2.2em; height: 2.2em; }
   }
 </style>
