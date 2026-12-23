@@ -9,7 +9,8 @@ status: read
 audio: "https://media.lloyd.studio/episodes/idols-of-the-valley-c916cb.mp3"
 audio_bytes: 5495181
 duration: 1373
-draft: true
+draft: false
+feed_date: 2026-12-23T13:22:01.827Z
 ---
 
 # Idols of the Valley
