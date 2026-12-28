@@ -7388,3 +7388,14 @@
     audible: https://www.audible.com/search?keywords=Poor%20Charlie's%20Almanack%20Peter%20D.%20Kaufman
   source: amazon
   cover: https://m.media-amazon.com/images/I/91zj5AFxMTL._SY300_.jpg
+- id: "0062095692"
+  title: "Lost Gods: A Novel"
+  author: "Brom"
+  date: 2026-12-28
+  status: to-read
+  links:
+    amazon: https://www.amazon.com/dp/0062095692
+    goodreads: https://www.goodreads.com/book/show/33783792-lost-gods
+    audible: https://www.audible.com/pd/B01KYGI3TY
+  source: amazon
+  cover: https://m.media-amazon.com/images/I/81D+eUBZpTL._SY300_.jpg
