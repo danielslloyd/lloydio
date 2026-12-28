@@ -7399,3 +7399,14 @@
     audible: https://www.audible.com/pd/B01KYGI3TY
   source: amazon
   cover: https://m.media-amazon.com/images/I/81D+eUBZpTL._SY300_.jpg
+- id: "1250220270"
+  title: "Apples Never Fall"
+  author: "Liane Moriarty"
+  date: 2026-12-28
+  status: to-read
+  links:
+    amazon: https://www.amazon.com/dp/1250220270
+    goodreads: https://www.goodreads.com/book/show/59808063-apples-never-fall
+    audible: https://www.audible.com/pd/1250810701
+  source: amazon
+  cover: https://m.media-amazon.com/images/I/810w38sJHdL._SY300_.jpg
