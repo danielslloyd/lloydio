@@ -35,7 +35,8 @@ content stays **per-file**.
   `/api/books` (`order`) when rows are dragged in owner mode; books missing
   from it show on top. `owned: [book, audiobook]` in `books.yaml` outlines the
   Amazon / Audible icon.
-- `scripts/check-libraries.mjs` (catalog code in `_libraries.mjs`) — public-library check for to-read books →
+- `scripts/check-libraries.mjs` (catalog code in `_libraries.mjs`) — is each to-read book in a local library's
+  catalog in print (not CD/ebook, checked out is fine) →
   `src/data/library-availability.json` (owner-mode green/gray icon). Libraries
   are configured in `src/data/libraries.json`.
 - `functions/api/reading.js` — owner-mode "add URL" for `/feed`; commits a

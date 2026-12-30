@@ -19,8 +19,9 @@ interface Props {
   // Editions already bought: outlines the matching shop icon.
   owned?: ('book' | 'audiobook')[];
   // To-read rows: public-library result (see scripts/check-libraries.mjs).
-  // Undefined = no icon at all; null = not checked yet.
-  library?: LibraryResult | null;
+  // Shown only with `showLibrary`: green = a library has it in print.
+  library?: LibraryResult;
+  showLibrary?: boolean;
   predicted?: number;
   // Owner-mode drafts table: render an extra cell with publish/clean up/edit/
   // delete controls (wired client-side in books.astro). `editHref` deep-links to the
@@ -32,7 +33,7 @@ interface Props {
   editable?: boolean;
 }
 
-const { id, title, author, status, rating, date, cover, review, links, owned = [], library, predicted, actions, editHref, editable } =
+const { id, title, author, status, rating, date, cover, review, links, owned = [], library, showLibrary, predicted, actions, editHref, editable } =
   Astro.props;
 
 const stars = (n?: number) => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '');
@@ -98,7 +99,7 @@ const BOOK_5 =
 const EDITION: Record<string, 'book' | 'audiobook'> = { amazon: 'book', audible: 'audiobook' };
 const isOwned = (kind: string) => owned.includes(EDITION[kind]);
 
-const lib = library === undefined ? null : libraryView(library);
+const lib = showLibrary ? libraryView(library) : null;
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
@@ -198,7 +199,7 @@ const stateValue =
       {lib && (
         <Fragment>
           {lib.url ? (
-            <a class:list={['library', { available: lib.available }]} href={lib.url} title={lib.title} aria-label={lib.title}>
+            <a class:list={['library', { found: lib.found }]} href={lib.url} title={lib.title} aria-label={lib.title}>
               <svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d={BOOK_5} /></svg>
             </a>
           ) : (
@@ -385,7 +386,7 @@ const stateValue =
   .shop.owned.search .icon { opacity: 0.65; }
   .shop.owned.missing .icon { opacity: 0.35; }
 
-  /* Public-library availability: green = borrowable now, gray = not. */
+  /* Public library: green = in the catalog in print, gray = not. */
   .library {
     display: inline-block;
     margin: 0 0.18em;
@@ -393,8 +394,8 @@ const stateValue =
     color: var(--faint);
     text-decoration: none;
   }
-  .library.available { color: #2e8b57; }
-  :root[data-theme='dark'] .library.available { color: #5cc48a; }
+  .library.found { color: #2e8b57; }
+  :root[data-theme='dark'] .library.found { color: #5cc48a; }
 
   /* Reorder grip: only in the to-read section, faint until the row is hovered. */
   .drag-handle { display: none; }

@@ -1,4 +1,4 @@
 [
   { "name": "Smyrna", "type": "ls2", "url": "https://library.smyrnaga.gov" },
-  { "name": "Cobb", "type": "enterprise", "url": "https://cbpl.ent.sirsi.net/client/en_US/default", "fallback": true }
+  { "name": "Cobb", "type": "enterprise", "url": "https://cbpl.ent.sirsi.net/client/en_US/default" }
 ]

@@ -1,6 +1,6 @@
-// Library catalog lookups for scripts/check-libraries.mjs. No imports, so the
-// same code also runs inside a browser page (some networks can only reach the
-// catalogs that way).
+// Library catalog lookups for scripts/check-libraries.mjs: does a library own
+// a physical copy (print, not CD or ebook)? No imports, so the same code also
+// runs inside a browser page (some networks can only reach the catalogs that way).
 
 const words = (s) =>
   String(s || '')
@@ -11,171 +11,115 @@ const words = (s) =>
     .split(/[^a-z0-9]+/)
     .filter(Boolean);
 
-// Title without subtitle or "(Series, #1)" tags; a leading article is ignored.
-export const mainTitle = (t) => String(t).replace(/\s*[([][^)\]]*[)\]]/g, '').split(/:\s/)[0].trim();
-const titleKey = (t) => words(mainTitle(t)).join('').replace(/^the/, '');
+// Drop "(Series, #1)" and "[large print]" tags, then split off the subtitle.
+const untag = (t) => String(t).replace(/\s*[([][^)\]]*[)\]]/g, '').trim();
+const mainTitle = (t) => untag(t).split(/\s*:\s/)[0].trim();
+const subtitle = (t) => untag(t).split(/\s*:\s/).slice(1).join(' ');
+// Listings drop or add a leading article ("Hobbit, a Wardrobe…").
+const titleKey = (t) => {
+  const w = words(mainTitle(t));
+  return (w.length > 1 && /^(the|an?)$/.test(w[0]) ? w.slice(1) : w).join('');
+};
 const surname = (author) =>
   words(String(author || '').split(',')[0].replace(/\b(Jr|Sr|I{2,3})\.?$/i, '')).pop() || '';
 
-// Same main title, and the first author's surname among the listed creators.
+const SMALL = new Set(['a', 'an', 'and', 'the', 'of', 'in', 'on', 'to', 'for', 'from', 'his', 'her', 'with']);
+const oneWord = (t) => words(mainTitle(t)).length === 1;
+
+// Same title, and the first author's surname among the listed creators.
 export function sameBook(book, title, creators) {
   const name = surname(book.author);
+  if (name && !creators.flatMap(words).includes(name)) return false;
+  if (titleKey(title) === titleKey(book.title)) {
+    // One author can have two books called "Paul"; then the subtitles decide.
+    const mine = words(subtitle(book.title)).filter((w) => !SMALL.has(w));
+    const theirs = words(subtitle(title));
+    return !(oneWord(book.title) && mine.length && theirs.length) || mine.some((w) => theirs.includes(w));
+  }
   // Catalogs punctuate subtitles differently ("Targeted Beirut : the 1983…"
   // vs "Targeted: Beirut — The 1983…"), so a long shared opening also counts.
   const start = (t) => words(t).join('').slice(0, 24);
-  const sameTitle = titleKey(title) === titleKey(book.title) || (start(title).length === 24 && start(title) === start(book.title));
-  return sameTitle && (!name || creators.flatMap(words).includes(name));
+  return start(title).length === 24 && start(title) === start(book.title);
 }
 
-async function getJson(url, init = {}) {
-  const res = await fetch(url, {
-    ...init,
-    headers: { Accept: 'application/json', ...init.headers },
+// LS2 PAC (The Library Corporation): JSON search.
+const LS2_BOOK = /^(book|large print|paperback|hardcover|oversize.*)$/i;
+
+async function ls2(book, lib) {
+  const res = await fetch(`${lib.url}/search`, {
+    method: 'POST',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      searchTerm: `${mainTitle(book.title)} ${surname(book.author)}`.trim(),
+      hitsPerPage: 24, startIndex: 0, sortCriteria: 'Relevancy',
+      facetFilters: [], branchFilters: [], audienceCharacteristicsFilters: [], addToHistory: false,
+    }),
     signal: AbortSignal.timeout(20000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+  const { resources } = await res.json();
+  if (!Array.isArray(resources)) throw new Error('unexpected LS2 response');
+  const hit = resources.find(
+    (r) => LS2_BOOK.test(r.format || '') && !r.downloadable && r.holdingsInformations?.length && sameBook(book, r.shortTitle, [r.shortAuthor])
+  );
+  return hit ? `${lib.url}/#/resource/${hit.id}` : null;
 }
 
-const phrase = (b) => `${mainTitle(b.title)} ${surname(b.author)}`.trim();
-const query = (b) => encodeURIComponent(phrase(b));
-
-export function parseOverdrive(data, book, lib) {
-  if (!Array.isArray(data.items)) throw new Error('unexpected OverDrive response');
-  return data.items
-    .filter((i) => i.isOwned && ['ebook', 'audiobook'].includes(i.type?.id))
-    .filter((i) => !i.languages?.length || i.languages.some((l) => l.id === 'en'))
-    .filter((i) => sameBook(book, i.title, (i.creators || []).map((c) => c.name)))
-    .map((i) => ({
-      library: lib.name,
-      format: i.type.id,
-      available: i.isAvailable === true,
-      ...(!i.isAvailable && i.estimatedWaitDays ? { waitDays: i.estimatedWaitDays } : {}),
-      url: `https://${lib.slug}.overdrive.com/media/${i.id}`,
-    }));
-}
-
-const BIBLIO_FORMATS = { BK: 'book', LPRINT: 'book', PAPERBACK: 'book', EBOOK: 'ebook', EAUDIOBOOK: 'audiobook', BOOK_CD: 'audiobook', AB: 'audiobook' };
-
-export function parseBibliocommons(data, book, lib) {
-  if (!data.catalogSearch) throw new Error('unexpected BiblioCommons response');
-  return Object.values(data.entities?.bibs || {})
-    .filter((b) => BIBLIO_FORMATS[b.briefInfo?.format])
-    .filter((b) => !b.briefInfo.primaryLanguage || b.briefInfo.primaryLanguage === 'eng')
-    .filter((b) => sameBook(book, b.briefInfo.title, b.briefInfo.authors || []))
-    .map((b) => ({
-      library: lib.name,
-      format: BIBLIO_FORMATS[b.briefInfo.format],
-      available: b.availability?.statusType === 'AVAILABLE' && !b.availability.libraryUseOnly,
-      url: `https://${lib.slug}.bibliocommons.com/v2/record/${b.id}`,
-    }));
-}
-
-// LS2 PAC (The Library Corporation): JSON search, then a second call with the
-// items' barcodes for live status.
-const ls2Format = (f) => (/video|dvd|blu-?ray|music|kit/i.test(f) ? null : /audio|on cd/i.test(f) ? 'audiobook' : /e-?book/i.test(f) ? 'ebook' : /book|print/i.test(f) ? 'book' : null);
-
-async function ls2(book, lib) {
-  const post = (path, body) =>
-    getJson(lib.url + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  const found = await post('/search', {
-    searchTerm: phrase(book), hitsPerPage: 24, startIndex: 0, sortCriteria: 'Relevancy',
-    facetFilters: [], branchFilters: [], audienceCharacteristicsFilters: [], addToHistory: false,
-  });
-  if (!Array.isArray(found.resources)) throw new Error('unexpected LS2 response');
-  const hits = found.resources
-    .filter((r) => ls2Format(r.format || '') && sameBook(book, r.shortTitle, [r.shortAuthor]))
-    .map((r) => ({ ...r, items: (r.holdingsInformations || []).filter((h) => h.barcode && !h.hideFromPublic) }))
-    .filter((r) => r.items.length);
-  if (!hits.length) return [];
-  const status = await post('/availability', hits.flatMap((r) => r.items.map((h) => ({ resourceId: r.id, itemIdentifier: h.barcode }))));
-  if (!Array.isArray(status.itemAvailabilities)) throw new Error('unexpected LS2 availability');
-  return hits.map((r) => ({
-    library: lib.name,
-    format: ls2Format(r.format),
-    available: status.itemAvailabilities.some((a) => a.resourceId === r.id && a.available && !a.nonCirculating && !a.onOrder),
-    url: `${lib.url}/#/resource/${r.id}`,
-  }));
-}
-
-// SirsiDynix Enterprise: the results page is HTML; live counts come from the
-// call that page makes for itself. A search with exactly one hit redirects to
-// the item page, which sits behind a bot check: that redirect is not followed,
-// and the copy is reported as `available: null` (there, status unknown).
+// SirsiDynix Enterprise: title + author search limited to books. A search with
+// exactly one hit redirects to the item page, which sits behind a bot check;
+// that redirect is not followed. Matching is fuzzy ("Brom" also finds
+// "Broadbent"), so a lone unseen hit is confirmed against the ordinary results
+// list for the author, or for the title.
 const unescapeHtml = (s) =>
-  s.replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-const enterpriseFormat = (f) => (/audio disc|audiobook|sound/i.test(f) ? 'audiobook' : /^(books?|large print|paperback)/i.test(f) ? 'book' : null);
+  s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 
 export function parseEnterprise(html, book) {
   const cells = html.split(/<div id="results_bio\d+"/).slice(1);
-  if (!cells.length && !/no results|did not match|0 results/i.test(html)) throw new Error('unexpected Enterprise page');
+  if (!cells.length && !/no results found/i.test(html)) throw new Error('unexpected Enterprise page');
   return cells
     .map((c) => ({
       title: unescapeHtml((c.match(/title="([^"]*)"[^>]*id="detailLink/) || [])[1] || ''),
-      author: unescapeHtml((c.match(/displayElementText[^>]*INITIAL_AUTHOR_SRCH">([\s\S]*?)<\/div>/) || [])[1] || ''),
-      format: enterpriseFormat(unescapeHtml((c.match(/class="formatText">([^<]*)</) || [])[1] || '')),
+      author: unescapeHtml((c.match(/displayElementText[^>]*INITIAL_AUTHOR_SRCH">([^<]*)</) || [])[1] || ''),
       id: (c.match(/id="availableNumber(\d+)"/) || [])[1],
     }))
-    .filter((c) => c.id && c.format && sameBook(book, c.title, [c.author]));
+    .filter((c) => c.id && sameBook(book, c.title, [c.author]));
 }
 
 async function enterprise(book, lib) {
-  const page = `${lib.url}/search/results?qu=${query(book)}&te=ILS`;
-  const res = await fetch(page, { redirect: 'manual', credentials: 'include', signal: AbortSignal.timeout(20000) });
-  if (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400)) {
-    return [{ library: lib.name, format: 'item', available: null, url: page }];
+  // One page of results: matching entries, or 'one' for a lone unseen hit.
+  const search = async (fields) => {
+    const page = `${lib.url}/search/results?${fields.map((f) => `qu=${encodeURIComponent(f)}`).join('&')}&te=ILS&lm=BOOK`;
+    const res = await fetch(page, { redirect: 'manual', signal: AbortSignal.timeout(20000) });
+    if (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400)) return { page, one: true, hits: [] };
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+    return { page, one: false, hits: parseEnterprise(html, book) };
+  };
+  const item = (r) => `${lib.url}/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:${r.hits[0].id}/one`;
+
+  const title = `TITLE=${mainTitle(book.title)}`;
+  const author = `AUTHOR=${words(String(book.author || '').split(',')[0]).filter((w) => w.length > 1).join(' ')}`;
+  const both = await search([title, ...(surname(book.author) ? [`AUTHOR=${surname(book.author)}`] : [])]);
+  if (both.hits.length) return item(both);
+  if (!both.one) return null;
+  const lists = [];
+  for (const field of surname(book.author) ? [author, title] : [title]) {
+    const list = await search([field]);
+    if (list.hits.length) return item(list);
+    lists.push(list);
   }
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const html = await res.text();
-  const hits = parseEnterprise(html, book);
-  if (!hits.length) return [];
-  const url = (html.match(/url='([^']*:loadavailability\/[^']*)'/) || [])[1];
-  const token = (html.match(/sdcsrf=([0-9a-f-]{36})/) || [])[1];
-  if (!url || !token) throw new Error('no availability call on the page');
-  const cookie = (res.headers.getSetCookie?.() || []).map((c) => c.split(';')[0]).join('; ');
-  const counts = await getJson(url.replace(/&sdcsrf=[^&]*/, ''), {
-    method: 'POST', credentials: 'include',
-    headers: { sdcsrf: token, 'X-Requested-With': 'XMLHttpRequest', ...(cookie ? { Cookie: cookie } : {}) },
-  });
-  return hits.map((h) => ({
-    library: lib.name,
-    format: h.format,
-    available: counts.some((c) => c.titleId === h.id && Number(c.availableCount) > 0),
-    url: `${lib.url}/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:${h.id}/one`,
-  }));
+  // Every list was that same lone hit: nothing else it could be.
+  return lists.every((l) => l.one) ? both.page : null;
 }
 
-const ADAPTERS = {
-  ls2,
-  enterprise,
-  overdrive: async (b, lib) =>
-    parseOverdrive(await getJson(`https://thunder.api.overdrive.com/v2/libraries/${lib.slug}/media?query=${query(b)}&perPage=24`), b, lib),
-  bibliocommons: async (b, lib) =>
-    parseBibliocommons(await getJson(`https://gateway.bibliocommons.com/v2/libraries/${lib.slug}/bibs/search?query=${query(b)}&searchType=smart`), b, lib),
-};
-
-// One book across the libraries, in order. A `fallback` library is asked only
-// when the ones before it don't have the book at all.
-export async function checkBook(book, libraries) {
-  const copies = [];
-  for (const lib of libraries) {
-    if (lib.fallback && copies.length) continue;
-    copies.push(...(await ADAPTERS[lib.type](book, lib)));
-  }
-  return summarize(copies);
-}
-
+const ADAPTERS = { ls2, enterprise };
 export const knownType = (t) => Object.hasOwn(ADAPTERS, t);
 
-// Available first, then unknown, then the shortest wait; one line per library
-// and format.
-export function summarize(copies) {
-  const rank = (c) => (c.available === null ? 1 : c.available ? 2 : 0);
-  const sorted = [...copies].sort((a, b) => rank(b) - rank(a) || (a.waitDays ?? 999) - (b.waitDays ?? 999));
-  const seen = new Set();
-  const best = sorted.filter((c) => {
-    const k = `${c.library}|${c.format}`;
-    return !seen.has(k) && seen.add(k);
-  });
-  return { available: best.some((c) => c.available === true), copies: best };
+// The first library that has the book, or null if none does.
+export async function checkBook(book, libraries) {
+  for (const lib of libraries) {
+    const url = await ADAPTERS[lib.type](book, lib);
+    if (url) return { library: lib.name, url };
+  }
+  return null;
 }

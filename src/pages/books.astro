@@ -98,7 +98,8 @@ const sections = [
                   review={b.data.review}
                   links={b.data.links}
                   owned={b.data.owned}
-                  library={status === 'to-read' && SHOW_DRAFTS ? libraryFor(b.id) : undefined}
+                  library={libraryFor(b.id)}
+                  showLibrary={status === 'to-read' && SHOW_DRAFTS}
                   predicted={predicted.get(b.id)}
                   editable={SHOW_DRAFTS}
                 />
