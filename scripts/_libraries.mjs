@@ -20,7 +20,11 @@ const surname = (author) =>
 // Same main title, and the first author's surname among the listed creators.
 export function sameBook(book, title, creators) {
   const name = surname(book.author);
-  return titleKey(title) === titleKey(book.title) && (!name || creators.flatMap(words).includes(name));
+  // Catalogs punctuate subtitles differently ("Targeted Beirut : the 1983…"
+  // vs "Targeted: Beirut — The 1983…"), so a long shared opening also counts.
+  const start = (t) => words(t).join('').slice(0, 24);
+  const sameTitle = titleKey(title) === titleKey(book.title) || (start(title).length === 24 && start(title) === start(book.title));
+  return sameTitle && (!name || creators.flatMap(words).includes(name));
 }
 
 async function getJson(url, init = {}) {

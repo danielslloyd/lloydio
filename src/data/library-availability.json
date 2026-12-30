@@ -1,4 +1,1450 @@
 {
-  "checked": null,
-  "books": {}
+ "checked": "2026-12-30",
+ "books": {
+  "343": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Perfume%20suskind&te=ILS"
+    }
+   ]
+  },
+  "2279": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/287602"
+    }
+   ]
+  },
+  "2715": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "book",
+     "available": false,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:208073/one"
+    }
+   ]
+  },
+  "3869": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/824955058"
+    }
+   ]
+  },
+  "5043": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1131903253"
+    },
+    {
+     "library": "Smyrna",
+     "format": "audiobook",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1198429"
+    }
+   ]
+  },
+  "5400": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=The%20Last%20Stand%20of%20the%20Tin%20Can%20Sailors%20hornfischer&te=ILS"
+    }
+   ]
+  },
+  "5486": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1843759"
+    }
+   ]
+  },
+  "6462": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1986721"
+    }
+   ]
+  },
+  "7493": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/2182345"
+    }
+   ]
+  },
+  "12172": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1240295912"
+    }
+   ]
+  },
+  "16948": {
+   "available": false,
+   "copies": []
+  },
+  "22680": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/494713"
+    }
+   ]
+  },
+  "30948": {
+   "available": false,
+   "copies": []
+  },
+  "36529": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "audiobook",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/751922136"
+    }
+   ]
+  },
+  "39000": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1031555"
+    }
+   ]
+  },
+  "39020": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/2086671"
+    }
+   ]
+  },
+  "43545": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1251640931"
+    }
+   ]
+  },
+  "44234": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1330647"
+    }
+   ]
+  },
+  "57981": {
+   "available": false,
+   "copies": []
+  },
+  "60432": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "book",
+     "available": true,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:285380/one"
+    }
+   ]
+  },
+  "86524": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/606468"
+    }
+   ]
+  },
+  "86525": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/440604073"
+    }
+   ]
+  },
+  "91017": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Rubicon%20holland&te=ILS"
+    }
+   ]
+  },
+  "92057": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1237957127"
+    }
+   ]
+  },
+  "100834": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=A%20World%20Undone%20meyer&te=ILS"
+    }
+   ]
+  },
+  "103749": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Persian%20Fire%20holland&te=ILS"
+    }
+   ]
+  },
+  "117031": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/348221"
+    }
+   ]
+  },
+  "117833": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1206858389"
+    }
+   ]
+  },
+  "130363": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Peter%20the%20Great%20massie&te=ILS"
+    }
+   ]
+  },
+  "143614": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Fateful%20Choices%20kershaw&te=ILS"
+    }
+   ]
+  },
+  "156871": {
+   "available": false,
+   "copies": []
+  },
+  "161156": {
+   "available": false,
+   "copies": []
+  },
+  "164154": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "book",
+     "available": true,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:24678/one"
+    },
+    {
+     "library": "Cobb",
+     "format": "audiobook",
+     "available": true,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:351484/one"
+    }
+   ]
+  },
+  "169815": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/460130"
+    }
+   ]
+  },
+  "202146": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1019073"
+    }
+   ]
+  },
+  "209102": {
+   "available": false,
+   "copies": []
+  },
+  "213456": {
+   "available": false,
+   "copies": []
+  },
+  "285557": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=The%20Bill%20of%20Rights%20amar&te=ILS"
+    }
+   ]
+  },
+  "302022": {
+   "available": false,
+   "copies": []
+  },
+  "332980": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/964225"
+    }
+   ]
+  },
+  "414062": {
+   "available": false,
+   "copies": []
+  },
+  "414077": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1229211828"
+    }
+   ]
+  },
+  "661208": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=The%20Unburied%20palliser&te=ILS"
+    }
+   ]
+  },
+  "663957": {
+   "available": false,
+   "copies": []
+  },
+  "771332": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=With%20the%20Old%20Breed%20sledge&te=ILS"
+    }
+   ]
+  },
+  "824986": {
+   "available": false,
+   "copies": []
+  },
+  "1206073": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/533280"
+    }
+   ]
+  },
+  "1213862": {
+   "available": false,
+   "copies": []
+  },
+  "1960034": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1474374"
+    }
+   ]
+  },
+  "2455549": {
+   "available": false,
+   "copies": []
+  },
+  "4839382": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=The%20First%20Tycoon%20stiles&te=ILS"
+    }
+   ]
+  },
+  "6101138": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/970762"
+    }
+   ]
+  },
+  "7507825": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": false,
+     "url": "https://library.smyrnaga.gov/#/resource/1070345"
+    }
+   ]
+  },
+  "7933637": {
+   "available": false,
+   "copies": []
+  },
+  "10335318": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/428638431"
+    }
+   ]
+  },
+  "10954987": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/423039817"
+    }
+   ]
+  },
+  "11958983": {
+   "available": false,
+   "copies": []
+  },
+  "13579364": {
+   "available": false,
+   "copies": []
+  },
+  "13589149": {
+   "available": false,
+   "copies": []
+  },
+  "15868343": {
+   "available": false,
+   "copies": []
+  },
+  "17897480": {
+   "available": false,
+   "copies": []
+  },
+  "18144590": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "audiobook",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/267318532"
+    },
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": false,
+     "url": "https://library.smyrnaga.gov/#/resource/147490797"
+    }
+   ]
+  },
+  "18250837": {
+   "available": false,
+   "copies": []
+  },
+  "18320516": {
+   "available": false,
+   "copies": []
+  },
+  "18740986": {
+   "available": false,
+   "copies": []
+  },
+  "18773666": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": false,
+     "url": "https://library.smyrnaga.gov/#/resource/166161554"
+    }
+   ]
+  },
+  "22889768": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/197335687"
+    }
+   ]
+  },
+  "24642441": {
+   "available": false,
+   "copies": []
+  },
+  "24694092": {
+   "available": false,
+   "copies": []
+  },
+  "25241317": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/236317295"
+    }
+   ]
+  },
+  "25490360": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=The%20Burnout%20Society%20han&te=ILS"
+    }
+   ]
+  },
+  "29430050": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "book",
+     "available": true,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:393189/one"
+    }
+   ]
+  },
+  "29613503": {
+   "available": false,
+   "copies": []
+  },
+  "30334134": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/321773225"
+    }
+   ]
+  },
+  "32191710": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/356450812"
+    }
+   ]
+  },
+  "33223266": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "audiobook",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/195500388"
+    },
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/148133"
+    }
+   ]
+  },
+  "33952842": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "book",
+     "available": true,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:482831/one"
+    }
+   ]
+  },
+  "34184069": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/410276332"
+    }
+   ]
+  },
+  "34451579": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Mao's%20Great%20Famine%20dikotter&te=ILS"
+    }
+   ]
+  },
+  "34995160": {
+   "available": false,
+   "copies": []
+  },
+  "35623545": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/432672077"
+    }
+   ]
+  },
+  "37133029": {
+   "available": false,
+   "copies": []
+  },
+  "37976541": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/475703527"
+    }
+   ]
+  },
+  "40537082": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": false,
+     "url": "https://library.smyrnaga.gov/#/resource/1142489646"
+    }
+   ]
+  },
+  "41021344": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/287631521"
+    }
+   ]
+  },
+  "41812830": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/557392539"
+    }
+   ]
+  },
+  "42972023": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=The%20Anarchy%20dalrymple&te=ILS"
+    }
+   ]
+  },
+  "43889703": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/598380485"
+    }
+   ]
+  },
+  "44525996": {
+   "available": false,
+   "copies": []
+  },
+  "46000520": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/672637730"
+    }
+   ]
+  },
+  "51152276": {
+   "available": false,
+   "copies": []
+  },
+  "52220887": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Blood%20and%20Ruins%20overy&te=ILS"
+    }
+   ]
+  },
+  "52949264": {
+   "available": false,
+   "copies": []
+  },
+  "53487237": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/705869838"
+    }
+   ]
+  },
+  "54997605": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Hope%20in%20Times%20of%20Fear%20keller&te=ILS"
+    }
+   ]
+  },
+  "57240632": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "book",
+     "available": true,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:446503/one"
+    }
+   ]
+  },
+  "57500772": {
+   "available": false,
+   "copies": []
+  },
+  "59389258": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=The%20Air%20We%20Breathe%20scrivener&te=ILS"
+    }
+   ]
+  },
+  "60321447": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "book",
+     "available": true,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:493188/one"
+    }
+   ]
+  },
+  "60647674": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/881978396"
+    },
+    {
+     "library": "Smyrna",
+     "format": "audiobook",
+     "available": false,
+     "url": "https://library.smyrnaga.gov/#/resource/867539951"
+    }
+   ]
+  },
+  "62712920": {
+   "available": false,
+   "copies": []
+  },
+  "62837289": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Becoming%20Free%20Indeed%20vuolo&te=ILS"
+    }
+   ]
+  },
+  "71872910": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Losing%20Our%20Religion%20moore&te=ILS"
+    }
+   ]
+  },
+  "195095672": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/821100353"
+    }
+   ]
+  },
+  "203507919": {
+   "available": false,
+   "copies": []
+  },
+  "207718310": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1053677176"
+    }
+   ]
+  },
+  "218695920": {
+   "available": false,
+   "copies": []
+  },
+  "1250220270": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/770656956"
+    },
+    {
+     "library": "Smyrna",
+     "format": "audiobook",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1124080184"
+    }
+   ]
+  },
+  "1416591060": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1746839"
+    }
+   ]
+  },
+  "1541697464": {
+   "available": false,
+   "copies": []
+  },
+  "1566635055": {
+   "available": false,
+   "copies": []
+  },
+  "1578561108": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=How%20Children%20Raise%20Parents%20allender&te=ILS"
+    }
+   ]
+  },
+  "1800756178": {
+   "available": false,
+   "copies": []
+  },
+  "B0CLFQ4KP4": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1017227298"
+    }
+   ]
+  },
+  "0195069056": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": false,
+     "url": "https://library.smyrnaga.gov/#/resource/391229863"
+    }
+   ]
+  },
+  "0802801161": {
+   "available": false,
+   "copies": []
+  },
+  "B07QGGSS3S": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/581676098"
+    }
+   ]
+  },
+  "B07RCZ69GP": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/577453046"
+    }
+   ]
+  },
+  "B0BYBB7C77": {
+   "available": false,
+   "copies": []
+  },
+  "B0C1TLFKR4": {
+   "available": false,
+   "copies": []
+  },
+  "B08RF19SJD": {
+   "available": false,
+   "copies": []
+  },
+  "B074T2W1MR": {
+   "available": false,
+   "copies": []
+  },
+  "B0176KPPD8": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/225018539"
+    }
+   ]
+  },
+  "B07JWGDVFL": {
+   "available": false,
+   "copies": []
+  },
+  "B0BVRY2G7J": {
+   "available": false,
+   "copies": []
+  },
+  "B01N8UMFDI": {
+   "available": false,
+   "copies": []
+  },
+  "B0033T5LPE": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=The%20Cross%20of%20Christ%20stott&te=ILS"
+    }
+   ]
+  },
+  "B09KWQ3WSB": {
+   "available": false,
+   "copies": []
+  },
+  "B093X35HJG": {
+   "available": false,
+   "copies": []
+  },
+  "B001T45I7Q": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "book",
+     "available": false,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:403609/one"
+    }
+   ]
+  },
+  "B001SSV1A6": {
+   "available": false,
+   "copies": []
+  },
+  "B075VCTZ95": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": false,
+     "url": "https://library.smyrnaga.gov/#/resource/943191530"
+    }
+   ]
+  },
+  "B01GQQMVBW": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/2162496"
+    }
+   ]
+  },
+  "B07WT5WPKJ": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "book",
+     "available": true,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:193552/one"
+    }
+   ]
+  },
+  "B01H5ZNG1W": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/284246741"
+    }
+   ]
+  },
+  "B0BHJHG7NL": {
+   "available": false,
+   "copies": []
+  },
+  "B001KJ6YFU": {
+   "available": false,
+   "copies": []
+  },
+  "B002CJ1FAG": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/464525"
+    }
+   ]
+  },
+  "B01DWMVYWU": {
+   "available": false,
+   "copies": []
+  },
+  "0452298601": {
+   "available": false,
+   "copies": []
+  },
+  "0961392185": {
+   "available": false,
+   "copies": []
+  },
+  "B0BYTKB813": {
+   "available": false,
+   "copies": []
+  },
+  "B000OCZ2MA": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/251395351"
+    }
+   ]
+  },
+  "B01KMXAEMI": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Pax%20Romana%20goldsworthy&te=ILS"
+    }
+   ]
+  },
+  "B01BNV6BT8": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1963833"
+    }
+   ]
+  },
+  "B0BWGHMJR5": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/945020266"
+    }
+   ]
+  },
+  "0394729110": {
+   "available": false,
+   "copies": []
+  },
+  "B07D7ZV2DJ": {
+   "available": false,
+   "copies": []
+  },
+  "B08ZJRPCH9": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/773020690"
+    }
+   ]
+  },
+  "B07N7VKJM6": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/525291114"
+    }
+   ]
+  },
+  "B09251KMQ2": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=The%20Anglo-Saxons%20morris&te=ILS"
+    }
+   ]
+  },
+  "B078NCGTD7": {
+   "available": false,
+   "copies": []
+  },
+  "B07JGBR2PF": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/575980783"
+    }
+   ]
+  },
+  "B004TPAS5O": {
+   "available": false,
+   "copies": []
+  },
+  "B07TS51R9B": {
+   "available": false,
+   "copies": []
+  },
+  "B07BRB8V7D": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/323527"
+    }
+   ]
+  },
+  "B012HJK542": {
+   "available": false,
+   "copies": []
+  },
+  "B00GCG55EM": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/745530"
+    }
+   ]
+  },
+  "0060891548": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "book",
+     "available": true,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:377994/one"
+    }
+   ]
+  },
+  "074327704X": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/1251344"
+    }
+   ]
+  },
+  "0374102414": {
+   "available": true,
+   "copies": [
+    {
+     "library": "Smyrna",
+     "format": "book",
+     "available": true,
+     "url": "https://library.smyrnaga.gov/#/resource/121161250"
+    }
+   ]
+  },
+  "isbn-9780268210458": {
+   "available": false,
+   "copies": []
+  },
+  "founders-constitution": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=The%20Founders'%20Constitution%20kurland&te=ILS"
+    }
+   ]
+  },
+  "gutenberg-43409": {
+   "available": false,
+   "copies": []
+  },
+  "0140447644": {
+   "available": false,
+   "copies": []
+  },
+  "0300097085": {
+   "available": false,
+   "copies": []
+  },
+  "0415935369": {
+   "available": false,
+   "copies": []
+  },
+  "0718091450": {
+   "available": false,
+   "copies": [
+    {
+     "library": "Cobb",
+     "format": "item",
+     "available": null,
+     "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=Hobbit%2C%20a%20Wardrobe%2C%20and%20a%20Great%20War%20loconte&te=ILS"
+    }
+   ]
+  },
+  "0226848787": {
+   "available": false,
+   "copies": []
+  },
+  "0674284380": {
+   "available": false,
+   "copies": []
+  },
+  "0062095692": {
+   "available": false,
+   "copies": []
+  },
+  "GR209604899": {
+   "available": false,
+   "copies": []
+  }
+ }
 }
