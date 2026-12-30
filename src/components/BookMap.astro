@@ -1,0 +1,68 @@
+---
+// Markup and styles for the book map. The page's own script calls
+// createBookMap (src/scripts/book-map.js) on `.book-map` with its data.
+// The slot is what the side panel says before a book is picked.
+interface Props {
+  label?: string;
+}
+const { label = 'Book covers placed by theme. The list view has the same books as text.' } = Astro.props;
+---
+<div class="book-map">
+  <div class="stage">
+    <canvas role="img" aria-label={label}></canvas>
+    <div class="zoom">
+      <button type="button" class="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" class="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" class="zoom-fit" aria-label="Show the whole map">⤢</button>
+    </div>
+    <div class="tip" hidden></div>
+  </div>
+  <aside class="panel" aria-live="polite">
+    <button type="button" class="close" aria-label="Close">✕</button>
+    <div class="detail"><slot /></div>
+  </aside>
+</div>
+
+<style>
+  .book-map { display: grid; gap: 1rem; }
+  .book-map button { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); cursor: pointer; }
+  .book-map button:hover { border-color: var(--fg); }
+  .stage { position: relative; height: 62vh; min-height: 340px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; touch-action: none; }
+  canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .zoom button { width: 38px; height: 38px; }
+  .tip { position: absolute; pointer-events: none; max-width: 240px; padding: 0.2rem 0.5rem; background: var(--bg); border: 1px solid var(--fg); font-size: 0.85rem; }
+
+  .panel { font-size: 0.92rem; }
+  .panel :global(p) { margin: 0 0 0.6rem; }
+  .book-map .close { display: none; float: right; width: 38px; height: 38px; border: none; }
+  .panel.open .close { display: block; }
+  .panel :global(.copy) { margin-top: 0.7rem; }
+  .panel :global(.where) { margin: 0.6rem 0; color: var(--muted); font-size: 0.8rem; }
+  .panel :global(h2) { font-size: 0.95rem; margin: 0.8rem 0 0.5rem; }
+  .panel :global(.near) { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.4rem; }
+  .panel :global(.near button) { padding: 0; border: none; background: none; line-height: 0; cursor: pointer; }
+  .panel :global(.cover) { display: inline-block; background-color: var(--surface); }
+  .panel :global(.cover.blank) { border: 1px solid var(--border); }
+
+  /* Break out of the reading column where there is room, with the picked book
+     beside the map. */
+  @media (min-width: 60rem) {
+    .book-map {
+      width: min(94vw, 1400px);
+      margin-left: calc(50% - min(94vw, 1400px) / 2);
+      grid-template-columns: minmax(0, 1fr) 19rem;
+    }
+    .stage { height: min(74vh, 820px); }
+    .panel { max-height: min(74vh, 820px); overflow-y: auto; }
+  }
+  /* Elsewhere the picked book slides up from the bottom. */
+  @media (max-width: 59.99rem) {
+    .panel.open {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      max-height: 65vh; overflow-y: auto; padding: 0.8rem 1rem 1.2rem;
+      background: var(--bg); border-top: 1px solid var(--fg);
+    }
+  }
+</style>

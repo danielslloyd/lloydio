@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import BookMap from '../../components/BookMap.astro';
 import BookTabs from '../../components/BookTabs.astro';
 import { SHOW_DRAFTS } from '../../lib/site';
 import data from '../../data/childrens-books.json';
@@ -97,23 +98,11 @@ const mapData = {
     </div>
   </div>
 
-  <div class="kid-map map-only">
-    <div class="stage">
-      <canvas id="kid-canvas" role="img" aria-label="Book covers placed by theme. The list view has the same books as text."></canvas>
-      <div class="zoom">
-        <button type="button" id="kid-in" aria-label="Zoom in">+</button>
-        <button type="button" id="kid-out" aria-label="Zoom out">−</button>
-        <button type="button" id="kid-fit" aria-label="Show the whole map">⤢</button>
-      </div>
-      <div class="tip" id="kid-tip" hidden></div>
-    </div>
-    <aside id="kid-panel" aria-live="polite">
-      <button type="button" id="kid-close" aria-label="Close">✕</button>
-      <div id="kid-detail">
-        <p>Books that share themes, settings or style sit close together. Pick a cover to see the book and its nearest neighbors.</p>
-        <p>Drag to move, scroll or pinch to zoom.</p>
-      </div>
-    </aside>
+  <div class="map-only">
+    <BookMap>
+      <p>Books that share themes, settings or style sit close together. Pick a cover to see the book and its nearest neighbors.</p>
+      <p>Drag to move, scroll or pinch to zoom.</p>
+    </BookMap>
   </div>
   <div class="kid-chips" id="kid-chips" role="group" aria-label="Clusters"></div>
 
@@ -179,45 +168,8 @@ const mapData = {
   #kids .views button + button { border-left: none; }
   #kids .views button[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
-  .kid-map { display: grid; gap: 1rem; }
-  .stage { position: relative; height: 62vh; min-height: 340px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; touch-action: none; }
-  .stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
-  .stage canvas:active { cursor: grabbing; }
-  .zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; }
-  #kids .zoom button { width: 38px; height: 38px; }
-  .tip { position: absolute; pointer-events: none; max-width: 240px; padding: 0.2rem 0.5rem; background: var(--bg); border: 1px solid var(--fg); font-size: 0.85rem; }
-
-  #kid-panel { font-size: 0.92rem; }
-  #kid-panel p { margin: 0 0 0.6rem; }
-  #kids #kid-close { display: none; float: right; width: 38px; height: 38px; border: none; }
-  #kid-panel.open #kid-close { display: block; }
-  #kid-panel :global(.copy) { margin-top: 0.7rem; }
-  #kid-panel :global(.where) { margin: 0.6rem 0; color: var(--muted); font-size: 0.8rem; }
-  #kid-panel :global(h2) { font-size: 0.95rem; margin: 0.8rem 0 0.5rem; }
-  #kid-panel :global(.near) { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.4rem; }
-  #kid-panel :global(.near button) { padding: 0; border: none; line-height: 0; }
-  .kid-cover, #kid-panel :global(.kid-cover) { display: inline-block; flex: none; background-color: var(--surface); }
-  .kid-cover.blank, #kid-panel :global(.kid-cover.blank) { width: 45px; height: 60px; border: 1px solid var(--border); }
-
-  /* The map breaks out of the reading column where there is room, with the
-     picked book beside it. */
-  @media (min-width: 60rem) {
-    .kid-map {
-      width: min(94vw, 1400px);
-      margin-left: calc(50% - min(94vw, 1400px) / 2);
-      grid-template-columns: minmax(0, 1fr) 19rem;
-    }
-    .stage { height: min(74vh, 820px); }
-    #kid-panel { max-height: min(74vh, 820px); overflow-y: auto; }
-  }
-  /* Elsewhere the picked book slides up from the bottom. */
-  @media (max-width: 59.99rem) {
-    #kid-panel.open {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-      max-height: 65vh; overflow-y: auto; padding: 0.8rem 1rem 1.2rem;
-      background: var(--bg); border-top: 1px solid var(--fg);
-    }
-  }
+  .kid-cover { flex: none; background-color: var(--surface); }
+  .kid-cover.blank { width: 45px; height: 60px; border: 1px solid var(--border); }
 
   .kid-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
   #kids .kid-chips :global(button) { font: inherit; font-size: 0.82rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); padding: 0.25rem 0.6rem; cursor: pointer; }

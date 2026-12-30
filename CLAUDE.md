@@ -41,7 +41,9 @@ content stays **per-file**.
   are configured in `src/data/libraries.json`.
 - `src/data/childrens-books.json` — the `/books/childrens` sub-tab
   (`src/pages/books/childrens.astro`; tabs in `src/components/BookTabs.astro`).
-  The map (`src/scripts/childrens-books.js`) uses each book's `cluster`,
+  The map itself is shared: `src/components/BookMap.astro` (markup, styles) +
+  `src/scripts/book-map.js` (data shape documented at the top); the page script
+  is `src/scripts/childrens-books.js`. It uses each book's `cluster`,
   `themes`, `pos` and `cover`, precomputed in the owner's "Book map" artifact;
   a new book needs those fields too. Cluster labels: `childrens-clusters.json`;
   cover sheets: `public/covers/childrens/`.
