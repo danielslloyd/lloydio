@@ -2,6 +2,35 @@
  "checked": "2026-12-30",
  "books": {
   "343": null,
+  "1067": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/395148"
+  },
+  "1202": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/358206438"
+  },
+  "1301": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/620506473"
+  },
+  "1305": null,
+  "1842": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/209887234"
+  },
+  "1885": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/764605696"
+  },
+  "2199": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1915189"
+  },
+  "2203": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/633630"
+  },
   "2279": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/287602"
@@ -10,10 +39,13 @@
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:208073/one"
   },
+  "3047": null,
+  "3344": null,
   "3869": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/824955058"
   },
+  "3872": null,
   "5043": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1131903253"
@@ -30,23 +62,77 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1986721"
   },
+  "7336": null,
   "7493": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/2182345"
+  },
+  "7673": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:405933/one"
+  },
+  "9646": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1075362"
+  },
+  "9791": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/904566"
+  },
+  "10756": null,
+  "10883": null,
+  "11127": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:449274/one"
   },
   "12172": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1240295912"
   },
+  "14201": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1517889"
+  },
+  "14743": null,
+  "16121": null,
+  "16130": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/961019136"
+  },
+  "16619": null,
   "16948": null,
+  "17252": null,
+  "18765": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/547635"
+  },
+  "19809": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1508385"
+  },
   "22680": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/494713"
   },
+  "23814": null,
+  "26244": null,
+  "28862": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/372311644"
+  },
+  "29501": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/14280543"
+  },
   "30948": null,
+  "34658": null,
   "36529": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1223643"
+  },
+  "38155": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/2102276"
   },
   "39000": {
    "library": "Smyrna",
@@ -56,6 +142,25 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/2086671"
   },
+  "40631": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1472517"
+  },
+  "40923": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/2107021"
+  },
+  "40929": null,
+  "41793": null,
+  "42389": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/605484072"
+  },
+  "42660": null,
+  "43369": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1035733"
+  },
   "43545": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1251640931"
@@ -64,11 +169,35 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1330647"
   },
+  "49250": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/387518"
+  },
+  "54707": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:445989/one"
+  },
+  "55751": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1508385"
+  },
+  "56842": null,
   "57981": null,
   "60432": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:285380/one"
   },
+  "64081": null,
+  "71984": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1187114"
+  },
+  "76799": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/644711398"
+  },
+  "77566": null,
+  "79929": null,
   "86524": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/606468"
@@ -77,6 +206,8 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/440604073"
   },
+  "87665": null,
+  "88634": null,
   "91017": null,
   "92057": {
    "library": "Smyrna",
@@ -90,6 +221,11 @@
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:281076/one"
   },
+  "110890": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/938085"
+  },
+  "111919": null,
   "117031": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/348221"
@@ -98,122 +234,479 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1206858389"
   },
+  "119073": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/179166816"
+  },
   "130363": null,
+  "135143": null,
   "143614": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:286614/one"
   },
+  "145660": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:429223/one"
+  },
+  "145960": null,
   "156871": null,
+  "156886": null,
   "161156": null,
   "164154": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:24678/one"
   },
+  "169354": null,
   "169815": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/460130"
   },
+  "174502": null,
+  "174834": null,
+  "175278": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/690466"
+  },
+  "177766": null,
+  "184419": null,
   "202146": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1019073"
   },
   "209102": null,
+  "213367": null,
   "213456": null,
+  "222403": null,
+  "225897": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:211674/one"
+  },
+  "225947": null,
+  "227144": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:365487/one"
+  },
+  "275833": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/696983"
+  },
   "285557": null,
   "302022": null,
+  "319473": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1146288"
+  },
   "332980": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/964225"
+  },
+  "334176": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/192375"
+  },
+  "365100": null,
+  "394535": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/251392745"
   },
   "414062": null,
   "414077": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1229211828"
   },
+  "419083": null,
+  "536669": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:142577/one"
+  },
+  "536788": null,
+  "541920": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/2113797"
+  },
+  "542389": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1686668"
+  },
+  "561909": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/159548932"
+  },
+  "577195": null,
   "661208": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:176053/one"
   },
   "663957": null,
+  "672062": null,
+  "703842": null,
+  "711901": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1310130"
+  },
+  "716532": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1686492"
+  },
+  "733393": null,
+  "746673": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1508385"
+  },
+  "767171": null,
   "771332": null,
   "824986": null,
+  "843764": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/2086538"
+  },
+  "875109": null,
+  "1082105": null,
+  "1205591": null,
   "1206073": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/533280"
   },
   "1213862": null,
+  "1831667": null,
   "1960034": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1474374"
   },
+  "1986565": null,
+  "2096296": null,
+  "2359414": null,
   "2455549": null,
+  "2556998": null,
+  "2714607": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/2244161"
+  },
+  "3116205": null,
+  "3147367": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/2310902"
+  },
+  "3206011": null,
+  "3514309": null,
+  "3761596": null,
+  "4263752": null,
   "4839382": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:320410/one"
+  },
+  "5944774": null,
+  "5969952": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/2201861"
   },
   "6101138": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/970762"
   },
+  "6403690": null,
+  "6407183": null,
+  "6438524": null,
+  "6515834": null,
+  "6884693": null,
+  "6947702": null,
+  "7235533": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/953191902"
+  },
+  "7282903": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1928938"
+  },
+  "7501962": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/122337989"
+  },
   "7507825": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1070345"
   },
+  "7776209": null,
+  "7858706": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1833157"
+  },
   "7933637": null,
+  "7993566": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/642475"
+  },
+  "8130077": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/151976722"
+  },
+  "8255917": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1084152"
+  },
+  "8414177": null,
+  "8664353": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/282921"
+  },
+  "8724356": null,
+  "9034043": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:330879/one"
+  },
+  "9662968": null,
+  "9704856": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:332431/one"
+  },
+  "9850339": null,
+  "9862761": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/35813396"
+  },
   "10335318": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/428638431"
+  },
+  "10414941": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/57993833"
+  },
+  "10475421": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/49281441"
   },
   "10954987": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/423039817"
   },
+  "11084145": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1143192486"
+  },
+  "11256415": null,
+  "11342505": null,
+  "11389341": null,
+  "11414907": null,
   "11958983": null,
+  "12031563": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/686140818"
+  },
+  "12158480": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/78977282"
+  },
+  "12348333": null,
+  "12987401": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/81260994"
+  },
+  "13528287": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:342121/one"
+  },
+  "13528359": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:347603/one"
+  },
+  "13536257": null,
   "13579364": null,
   "13589149": null,
+  "13623874": null,
+  "13707735": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/539491209"
+  },
+  "13707738": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/44755736"
+  },
+  "14741709": null,
   "15868343": null,
+  "16044941": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/116560507"
+  },
+  "16054798": null,
+  "17082810": null,
+  "17082819": null,
+  "17087730": null,
+  "17332218": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/821346460"
+  },
+  "17334495": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/136877204"
+  },
+  "17412744": null,
+  "17674979": null,
+  "17675008": null,
   "17897480": null,
+  "18050143": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:371756/one"
+  },
+  "18077903": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=TITLE%3DCreativity%2C%20Inc.&qu=AUTHOR%3Dcatmull&te=ILS&lm=BOOK"
+  },
   "18144590": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/147490797"
   },
   "18250837": null,
   "18320516": null,
+  "18527875": null,
+  "18669114": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=TITLE%3DPersonal%20Memoirs%20of%20Ulysses%20S.%20Grant&qu=AUTHOR%3Dgrant&te=ILS&lm=BOOK"
+  },
+  "18730589": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:369458/one"
+  },
   "18740986": null,
   "18773666": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/166161554"
   },
+  "18904122": null,
+  "20575435": null,
+  "20604826": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/304121746"
+  },
+  "20821092": null,
+  "20821221": null,
+  "20893347": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:374372/one"
+  },
+  "21413662": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1212384365"
+  },
+  "21471378": null,
   "22889768": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/197335687"
   },
+  "23398601": null,
+  "23492778": null,
+  "23503953": null,
+  "23692271": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/185370917"
+  },
+  "23848190": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:407612/one"
+  },
   "24642441": null,
   "24694092": null,
+  "24966135": null,
   "25241317": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/236317295"
   },
+  "25439763": null,
   "25490360": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=TITLE%3DThe%20Burnout%20Society&qu=AUTHOR%3Dhan&te=ILS&lm=BOOK"
+  },
+  "25716673": null,
+  "25761655": null,
+  "25812847": null,
+  "26568656": null,
+  "26760312": null,
+  "26889576": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/207866697"
+  },
+  "27161156": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/298645422"
+  },
+  "27190606": null,
+  "27220736": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:385367/one"
+  },
+  "28504581": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:391809/one"
+  },
+  "28789711": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/762289825"
+  },
+  "28789720": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/539491244"
+  },
+  "29430006": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/320131805"
+  },
+  "29430010": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:394091/one"
   },
   "29430050": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:393189/one"
   },
+  "29430757": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/375812650"
+  },
   "29613503": null,
+  "30010106": null,
   "30334134": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/321773225"
+  },
+  "30652257": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:412360/one"
+  },
+  "30753872": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:437636/one"
+  },
+  "31625593": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/356453015"
+  },
+  "31837016": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/349822350"
+  },
+  "31932761": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:389788/one"
   },
   "32191710": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/356450812"
   },
+  "33127125": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/376077440"
+  },
   "33223266": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/148133"
+  },
+  "33598223": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/436116915"
+  },
+  "33864783": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:398916/one"
   },
   "33952842": {
    "library": "Cobb",
@@ -223,95 +716,412 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/410276332"
   },
+  "34184217": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:402435/one"
+  },
+  "34201498": null,
+  "34237826": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/400966788"
+  },
+  "34272478": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/395067987"
+  },
+  "34312336": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/393507408"
+  },
   "34451579": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:326376/one"
   },
+  "34684622": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/401236252"
+  },
+  "34928902": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/376048644"
+  },
+  "34959327": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/427534510"
+  },
   "34995160": null,
+  "35183703": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/354221437"
+  },
+  "35187175": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/341694912"
+  },
+  "35565290": null,
   "35623545": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/432672077"
   },
+  "35746278": null,
+  "36099654": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:412365/one"
+  },
+  "36198001": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/510470068"
+  },
+  "36250813": null,
   "37133029": null,
+  "37542581": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/490697092"
+  },
+  "37570586": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:412354/one"
+  },
   "37976541": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/475703527"
+  },
+  "38470102": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:413457/one"
+  },
+  "38530663": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:411510/one"
+  },
+  "38657386": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/488954513"
+  },
+  "38714379": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/503183981"
+  },
+  "39182384": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:411559/one"
+  },
+  "39345591": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/468831029"
+  },
+  "39937812": null,
+  "40121378": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/577454864"
+  },
+  "40524017": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/532245767"
   },
   "40537082": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1142489646"
   },
+  "40538709": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/549085156"
+  },
+  "40718726": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/535168"
+  },
+  "40779082": null,
+  "40792344": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1006577474"
+  },
   "41021344": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/287631521"
+  },
+  "41252565": null,
+  "41716921": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:416562/one"
   },
   "41812830": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/557392539"
   },
+  "41881472": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1083428929"
+  },
+  "42737163": null,
+  "42972007": null,
+  "42972014": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/599849633"
+  },
   "42972023": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:422577/one"
+  },
+  "43215160": null,
+  "43885149": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:421963/one"
   },
   "43889703": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/598380485"
   },
+  "43982424": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/594745828"
+  },
+  "44244939": null,
   "44525996": null,
+  "44767458": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/594500687"
+  },
+  "45031867": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:425340/one"
+  },
+  "45046852": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/600352569"
+  },
+  "45754983": null,
   "46000520": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/672637730"
   },
+  "48612821": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/685659178"
+  },
+  "49659618": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:426922/one"
+  },
+  "50611052": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:448048/one"
+  },
+  "50611065": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:430823/one"
+  },
+  "50868363": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/148986446"
+  },
+  "50896142": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:428546/one"
+  },
   "51152276": null,
+  "51710349": null,
+  "51824911": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:433234/one"
+  },
+  "52098718": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:424137/one"
+  },
+  "52219273": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/646710990"
+  },
   "52220887": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:450453/one"
   },
+  "52300107": null,
+  "52891090": null,
+  "52891104": null,
   "52949264": null,
+  "53121662": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=TITLE%3DJesus%20John%20Wayne&qu=AUTHOR%3Dmez&te=ILS&lm=BOOK"
+  },
+  "53168878": null,
+  "53438190": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:435145/one"
+  },
   "53487237": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/705869838"
+  },
+  "54493401": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1213224532"
   },
   "54997605": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:435140/one"
   },
+  "55277196": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:442520/one"
+  },
+  "55660735": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/763660273"
+  },
+  "55782918": null,
+  "55921889": null,
+  "56130460": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/692287518"
+  },
+  "56269907": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/784809110"
+  },
+  "56898302": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:444163/one"
+  },
   "57240632": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:446503/one"
   },
+  "57468025": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=TITLE%3DHabits%20of%20the%20Household&qu=AUTHOR%3Dearley&te=ILS&lm=BOOK"
+  },
   "57500772": null,
+  "58537359": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/821105009"
+  },
+  "59056157": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:454591/one"
+  },
   "59389258": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:456603/one"
+  },
+  "59808056": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:457955/one"
+  },
+  "60097022": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:455319/one"
+  },
+  "60141696": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:455793/one"
   },
   "60321447": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:493188/one"
   },
+  "60354443": null,
+  "60468246": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/863038149"
+  },
   "60647674": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/881978396"
   },
+  "60693236": null,
+  "61153739": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/913117500"
+  },
+  "61273798": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/909608067"
+  },
+  "61310629": null,
+  "61327449": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/888667964"
+  },
+  "61327457": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:463898/one"
+  },
   "62712920": null,
+  "62826708": null,
   "62837289": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:458875/one"
   },
+  "66086965": null,
   "71872910": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:463997/one"
+  },
+  "75072885": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:411541/one"
+  },
+  "75598048": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/901685593"
+  },
+  "83817455": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/991478226"
+  },
+  "83822676": null,
+  "122765395": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/945832346"
+  },
+  "123979539": null,
+  "125937631": null,
+  "127725120": null,
+  "130450232": null,
+  "176444106": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1099553392"
+  },
+  "176444107": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/988985743"
+  },
+  "194803869": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:471487/one"
   },
   "195095672": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/821100353"
   },
   "203507919": null,
+  "206780468": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:476495/one"
+  },
   "207718310": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1053677176"
   },
+  "216052746": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:481746/one"
+  },
+  "218319936": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=TITLE%3DThe%20Nvidia%20Way&qu=AUTHOR%3Dkim&te=ILS&lm=BOOK"
+  },
   "218695920": null,
+  "222925312": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:489445/one"
+  },
+  "223736214": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:488477/one"
+  },
   "1250220270": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/770656956"
@@ -320,13 +1130,23 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1746839"
   },
+  "1433552957": null,
+  "1451627297": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/954457825"
+  },
   "1541697464": null,
   "1566635055": null,
   "1578561108": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:226659/one"
   },
+  "1601423101": null,
+  "1607516004": null,
+  "1783271205": null,
   "1800756178": null,
+  "1836051387": null,
+  "1953953239": null,
   "B0CLFQ4KP4": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1017227298"
@@ -335,11 +1155,44 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/391229863"
   },
+  "0306825554": null,
+  "0802438202": null,
   "0802801161": null,
+  "B0FPZHFD72": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1220680236"
+  },
+  "B0CD8V9SHD": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/951432061"
+  },
+  "B009RFHBA6": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/100103444"
+  },
+  "0310156327": null,
+  "B0BBXP7G78": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:468479/one"
+  },
+  "B091WLWB4X": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/784808810"
+  },
   "B07QGGSS3S": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/581676098"
   },
+  "0316587508": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1159183644"
+  },
+  "0316564524": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1071600510"
+  },
+  "0746012330": null,
+  "0671631985": null,
   "B07RCZ69GP": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/577453046"
@@ -352,6 +1205,15 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/225018539"
   },
+  "B07G2R62L2": null,
+  "B07RQ1KGFZ": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:419687/one"
+  },
+  "B092KRS1XG": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:445491/one"
+  },
   "B07JWGDVFL": null,
   "B0BVRY2G7J": null,
   "B01N8UMFDI": null,
@@ -363,6 +1225,10 @@
   "B075VCTZ95": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/943191530"
+  },
+  "B004CWFASO": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=TITLE%3DPersonal%20Memoirs%20of%20Ulysses%20S.%20Grant&qu=AUTHOR%3Dgrant&te=ILS&lm=BOOK"
   },
   "B01GQQMVBW": {
    "library": "Smyrna",
@@ -378,13 +1244,21 @@
   },
   "B0BHJHG7NL": null,
   "B001KJ6YFU": null,
+  "B0CQ71WHDH": null,
   "B002CJ1FAG": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1260191911"
   },
   "B01DWMVYWU": null,
+  "B00DTO69D6": null,
+  "B01N1V2RQC": null,
+  "006184053X": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/534821"
+  },
   "0452298601": null,
   "0961392185": null,
+  "B003K20QJA": null,
   "B0BYTKB813": null,
   "B000OCZ2MA": {
    "library": "Smyrna",
@@ -404,10 +1278,24 @@
   },
   "0394729110": null,
   "B07D7ZV2DJ": null,
+  "B000QUEM6M": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/251392745"
+  },
   "B08ZJRPCH9": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/773020690"
   },
+  "0842326316": null,
+  "B075VG9PZ2": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1006759"
+  },
+  "B09XBXW6DQ": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/1088909762"
+  },
+  "B07L5T55D7": null,
   "B07N7VKJM6": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/525291114"
@@ -416,18 +1304,47 @@
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:439521/one"
   },
+  "B097CLV3QP": null,
   "B078NCGTD7": null,
+  "193318597X": null,
+  "B08HLW2JXD": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/718840207"
+  },
+  "163149905X": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=TITLE%3DJesus%20John%20Wayne&qu=AUTHOR%3Dmez&te=ILS&lm=BOOK"
+  },
+  "B09MJLR998": null,
   "B07JGBR2PF": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/575980783"
   },
+  "B01M1DYSHD": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/337782854"
+  },
   "B004TPAS5O": null,
+  "B08C8XFQMN": null,
+  "B0835YQDTQ": null,
+  "B00I3P36ZU": null,
   "B07TS51R9B": null,
   "B07BRB8V7D": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/323527"
   },
+  "B01GSO8F26": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/results?qu=TITLE%3DThe%20English%20Their%20History&qu=AUTHOR%3Dtombs&te=ILS&lm=BOOK"
+  },
+  "B00DTNW3QY": null,
   "B012HJK542": null,
+  "B06VWQTBZ9": null,
+  "B077PCDXVN": {
+   "library": "Cobb",
+   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:404984/one"
+  },
+  "B00DTO57ES": null,
   "B00GCG55EM": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/745530"
@@ -444,10 +1361,13 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/121161250"
   },
+  "B00ANYJ3NI": null,
+  "B008Y2ARWC": null,
   "isbn-9780268210458": null,
   "founders-constitution": null,
   "gutenberg-43409": null,
   "0140447644": null,
+  "B0GL4BKYR9": null,
   "0300097085": null,
   "0415935369": null,
   "0718091450": {
@@ -457,6 +1377,10 @@
   "0226848787": null,
   "0674284380": null,
   "0062095692": null,
-  "GR209604899": null
+  "GR209604899": null,
+  "B07NGXL5H5": {
+   "library": "Smyrna",
+   "url": "https://library.smyrnaga.gov/#/resource/207221225"
+  }
  }
 }
