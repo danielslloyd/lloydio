@@ -35,6 +35,13 @@ content stays **per-file**.
   `/api/books` (`order`) when rows are dragged in owner mode; books missing
   from it show on top. `owned: [book, audiobook]` in `books.yaml` outlines the
   Amazon / Audible icon.
+- `src/data/book-map.json` — the map view on `/books`: each book's `cluster`,
+  `themes` (tagged by Claude) and `pos`, by book id, drafts included. The map
+  itself is shared with Children's Books (`src/components/BookMap.astro`,
+  `src/scripts/book-map.js`). When you add books, add a `cluster` and `themes`
+  from the existing ones and omit `pos`: `src/lib/book-map.ts` places them.
+  Books with no entry sit beside the same author's, or stay off the map.
+  `scripts/book-map.py` redoes the whole layout.
 - `scripts/check-libraries.mjs` (catalog code in `_libraries.mjs`) — is each to-read book in a local library's
   catalog in print (not CD/ebook, checked out is fine) →
   `src/data/library-availability.json` (owner-mode green/gray icon). Libraries

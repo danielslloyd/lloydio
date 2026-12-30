@@ -11,7 +11,8 @@
 // A book is { title, x, y, cluster, cover, on }:
 //   x, y     0–1, left to right and top to bottom
 //   cluster  index into clusters
-//   cover    omit for a blank card, or { src } for a plain image. For a cover
+//   cover    omit for a blank card, or { src, small } for a plain image, where
+//            small (optional) is the same image scaled down. For a cover
 //            cut from a sheet: { src, small, crop: [x, y, w, h], sheet: [W, H] },
 //            with crop measured on src and small the same sheet scaled down.
 //   on       false = filtered out (drawn as a faint dot). Call map.redraw()
@@ -115,7 +116,7 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
       ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
       if (small) {
         const im = (c.small && h * dpr > ch * 0.55 && image(c.src)) || small;
-        const k = c.sheet ? im.naturalWidth / c.sheet[0] : 1;
+        const k = im.naturalWidth / (c.sheet?.[0] ?? cw);
         ctx.drawImage(im, cx * k, cy * k, cw * k, ch * k, x, y, w, h);
       } else {
         ctx.globalAlpha = 0.35;

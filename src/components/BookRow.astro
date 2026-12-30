@@ -110,7 +110,7 @@ const stateValue =
   status === 'finished' ? (rating ? `finished:${rating}` : 'finished') : status;
 ---
 
-<tr class="book-row" data-book-id={actions || editable ? id : undefined}>
+<tr class="book-row" data-book-id={actions || editable ? id : undefined} data-map-id={actions ? undefined : id}>
   <td class="book-cover">
     {editable && (
       <button

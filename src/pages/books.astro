@@ -6,6 +6,8 @@ import { getCollection } from 'astro:content';
 import { SHOW_DRAFTS, editUrl } from '../lib/site';
 import toReadOrder from '../data/to-read.json';
 import { libraryFor } from '../lib/library';
+import BookMap from '../components/BookMap.astro';
+import { clusters, placeBooks } from '../lib/book-map';
 
 // books now live in one src/content/books.yaml (file loader).
 const BOOKS_FILE = 'src/content/books.yaml';
@@ -39,6 +41,16 @@ const sections = [
   { status: 'to-read', label: 'to read' },
   { status: 'finished', label: 'read' },
 ] as const;
+
+// The map view. Books it can't place yet (added since the last tagging) are
+// only in the list.
+const spots = placeBooks(books);
+const mapThemes = [...new Set([...spots.values()].flatMap((s) => s.themes))].sort();
+const mapData = {
+  clusters,
+  books: [...spots].map(([id, s]) => [id, ...s.pos, s.cluster, s.themes]),
+};
+const offMap = books.length - spots.size;
 ---
 <Base title="Books">
   <h1 class="page-title">Books</h1>
@@ -52,6 +64,38 @@ const sections = [
   </p>
 
   {books.length === 0 && <p>No books yet.</p>}
+
+  <div id="my-books" data-show="list">
+  <div class="views" role="group" aria-label="View">
+    <button type="button" data-view="list" aria-pressed="true">list</button>
+    <button type="button" data-view="map" aria-pressed="false">map</button>
+  </div>
+
+  <div class="map-only">
+    <form class="map-filters" id="map-filters" role="search">
+      <input type="search" name="q" placeholder="search titles, authors, themes" aria-label="Search" autocomplete="off" />
+      <select name="status" aria-label="Status">
+        <option value="">any status</option>
+        {sections.map((s) => <option value={s.status}>{s.label}</option>)}
+      </select>
+      <select name="theme" aria-label="Theme">
+        <option value="">any theme</option>
+        {mapThemes.map((t) => <option value={t}>{t}</option>)}
+      </select>
+    </form>
+    <div class="map-bar">
+      <p role="status"><span id="map-count">{spots.size}</span> books</p>
+      <button type="button" id="map-clear" hidden>clear filters</button>
+      {SHOW_DRAFTS && offMap > 0 && <p>{offMap} not on the map yet</p>}
+    </div>
+    <BookMap>
+      <p>Books that share subjects, themes or an author sit close together. Pick a cover to see the book and its nearest neighbors.</p>
+      <p>Drag to move, scroll or pinch to zoom.</p>
+    </BookMap>
+    <div class="map-chips" id="map-chips" role="group" aria-label="Clusters"></div>
+  </div>
+
+  <div class="list-only">
 
   {sections.map(({ status, label }) => {
     const group = ordered(status, books.filter((b) => b.data.status === status));
@@ -164,6 +208,10 @@ const sections = [
     </details>
   )}
 
+  </div>
+  </div>
+  <script type="application/json" id="book-map-data" is:inline set:html={JSON.stringify(mapData).replace(/</g, '\\u003c')} />
+
   {SHOW_DRAFTS && draftBooks.length > 0 && (
     <dialog id="cleanup" aria-labelledby="cleanup-heading">
       <form method="dialog" class="cleanup-head">
@@ -185,6 +233,8 @@ const sections = [
     </dialog>
   )}
 </Base>
+
+<script src="../scripts/my-books-map.js"></script>
 
 {SHOW_DRAFTS && (
   <script is:inline>
@@ -875,6 +925,34 @@ const sections = [
 )}
 
 <style>
+  #my-books[data-show='map'] .list-only,
+  #my-books[data-show='list'] .map-only { display: none; }
+  .views { display: flex; justify-content: flex-end; }
+  .views button, .map-bar button, .map-chips :global(button) {
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .views button { padding: 0.25rem 0.9rem; }
+  .views button + button { border-left: none; }
+  .views button[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .map-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+  .map-filters input { flex: 1 1 14rem; width: auto; min-width: 0; }
+  .map-filters select { width: auto; }
+  .map-bar { display: flex; gap: 1rem; margin: 0.6rem 0; color: var(--muted); font-size: 0.85rem; }
+  .map-bar p { margin: 0; }
+  .map-bar button { border: none; padding: 0; color: var(--muted); text-decoration: underline; }
+  .map-only :global(.map-links) { margin: 0.5rem 0 0; }
+  .map-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
+  .map-chips :global(button) { padding: 0.25rem 0.6rem; }
+  .map-chips :global(button[aria-pressed='true']) { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+  .map-chips :global(.dim) { opacity: 0.45; }
+  .map-chips :global(i) { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.4em; }
+  .map-chips :global(small) { color: var(--muted); }
+
   .book-section {
     border: none;
     padding: 0;
