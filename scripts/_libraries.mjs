@@ -53,23 +53,27 @@ export function sameBook(book, title, creators) {
 const LS2_BOOK = /^(book|large print|paperback|hardcover|oversize.*)$/i;
 
 async function ls2(book, lib) {
-  const res = await fetch(`${lib.url}/search`, {
-    method: 'POST',
-    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      searchTerm: `${searchTitle(book.title)} ${surname(book.author)}`.trim(),
-      hitsPerPage: 24, startIndex: 0, sortCriteria: 'Relevancy',
-      facetFilters: [], branchFilters: [], audienceCharacteristicsFilters: [], addToHistory: false,
-    }),
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const { resources } = await res.json();
-  if (!Array.isArray(resources)) throw new Error('unexpected LS2 response');
-  const hit = resources.find(
-    (r) => LS2_BOOK.test(r.format || '') && !r.downloadable && r.holdingsInformations?.length && sameBook(book, r.shortTitle, [r.shortAuthor])
-  );
-  return hit ? `${lib.url}/#/resource/${hit.id}` : null;
+  // Adding the author can hide a title with small words in it ("God Is Not
+  // Great"), so a miss is tried once more by title alone.
+  for (const term of [`${searchTitle(book.title)} ${surname(book.author)}`.trim(), mainTitle(book.title)]) {
+    const res = await fetch(`${lib.url}/search`, {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        searchTerm: term, hitsPerPage: 24, startIndex: 0, sortCriteria: 'Relevancy',
+        facetFilters: [], branchFilters: [], audienceCharacteristicsFilters: [], addToHistory: false,
+      }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { resources } = await res.json();
+    if (!Array.isArray(resources)) throw new Error('unexpected LS2 response');
+    const hit = resources.find(
+      (r) => LS2_BOOK.test(r.format || '') && !r.downloadable && r.holdingsInformations?.length && sameBook(book, r.shortTitle, [r.shortAuthor])
+    );
+    if (hit) return `${lib.url}/#/resource/${hit.id}`;
+  }
+  return null;
 }
 
 // SirsiDynix Enterprise: title + author search limited to books. A search with
