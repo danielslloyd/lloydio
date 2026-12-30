@@ -30,6 +30,14 @@ content stays **per-file**.
 - `pipeline/backlogcast.mjs` — podcast queue viewer. Narration runs on the
   owner's desktop (BacklogCast + Henty), which writes back through
   `functions/api/episode.js` (mp3 → R2 `AUDIO` binding, article → git).
+- `src/data/to-read.json` — order of the to-read list, top first, with a
+  `predicted` rating per book (Claude's first-pass estimate). Rewritten by
+  `/api/books` (`order`) when rows are dragged in owner mode; books missing
+  from it show on top. `owned: [book, audiobook]` in `books.yaml` outlines the
+  Amazon / Audible icon.
+- `scripts/check-libraries.mjs` — public-library check for to-read books →
+  `src/data/library-availability.json` (owner-mode green/gray icon). Libraries
+  are configured in `src/data/libraries.json`.
 - `functions/api/reading.js` — owner-mode "add URL" for `/feed`; commits a
   podcast-tagged note (shared note builder: `functions/_note.js`).
 - `functions/api/capture.js` — Cloudflare Pages Function; commits captures.

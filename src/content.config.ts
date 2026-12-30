@@ -89,6 +89,8 @@ const books = defineCollection({
       .default({}),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    // Editions already bought; outlines the Amazon (book) / Audible (audiobook) icon.
+    owned: z.array(z.enum(['book', 'audiobook'])).default([]),
     source: z.string().optional(), // 'goodreads' | 'manual'
   }),
 });

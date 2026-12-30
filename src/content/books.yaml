@@ -4558,6 +4558,7 @@
   author: Garrett M. Graff
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/199797834-when-the-sea-came-alive
     amazon: https://www.amazon.com/dp/B0CLFQ4KP4
@@ -4569,6 +4570,7 @@
   author: David Hackett Fischer
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/32081.Albion_s_Seed
     amazon: https://www.amazon.com/dp/0195069056
@@ -4603,6 +4605,7 @@
   author: Eugene H. Peterson
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/989146.Like_Dew_Your_Youth
     amazon: https://www.amazon.com/dp/0802801161
@@ -4613,6 +4616,7 @@
   author: Dan B. Allender
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/1985900.How_Children_Raise_Parents
     amazon: https://www.amazon.com/dp/1578561108
@@ -4714,6 +4718,7 @@
   author: Garrett M. Graff
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/43821581-the-only-plane-in-the-sky
     amazon: https://www.amazon.com/dp/B07QGGSS3S
@@ -4852,6 +4857,7 @@
   author: Caroline Criado Perez
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/41104077-invisible-women
     amazon: https://www.amazon.com/dp/B07RCZ69GP
@@ -4863,6 +4869,7 @@
   author: Amanda H. Podany
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/58990314-weavers-scribes-and-kings
     amazon: https://www.amazon.com/dp/B0BYBB7C77
@@ -4874,6 +4881,7 @@
   author: Peter H. Wilson
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/6640471-the-thirty-years-war
     amazon: https://www.amazon.com/dp/B0C1TLFKR4
@@ -4885,6 +4893,7 @@
   author: Adam Tooze
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/711592.The_Wages_of_Destruction
     amazon: https://www.amazon.com/dp/B08RF19SJD
@@ -4896,6 +4905,7 @@
   author: Jonathan Aris
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/36447815-lenin
     amazon: https://www.amazon.com/dp/B074T2W1MR
@@ -4926,6 +4936,7 @@
   author: Antony Beevor
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/200436197-ardennes-1944
     amazon: https://www.amazon.com/dp/B0176KPPD8
@@ -5031,6 +5042,7 @@
   author: Walter Rodney
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B07JWGDVFL
   source: amazon
@@ -5040,6 +5052,7 @@
   author: Stuart A. Reid
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B0BVRY2G7J
   source: amazon
@@ -5059,6 +5072,7 @@
   author: Justo L. González
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B01N8UMFDI
   source: amazon
@@ -5078,6 +5092,7 @@
   author: John R. W. Stott
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B0033T5LPE
   source: amazon
@@ -5097,6 +5112,7 @@
   author: Alexander Werth
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B09KWQ3WSB
   source: amazon
@@ -5106,6 +5122,7 @@
   author: Norman Davies
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B093X35HJG
   source: amazon
@@ -5115,6 +5132,7 @@
   author: N.T. Wright
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B001T45I7Q
   source: amazon
@@ -5124,6 +5142,7 @@
   author: N.T. Wright
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B001SSV1A6
   source: amazon
@@ -5173,6 +5192,7 @@
   author: Oscar Wilde
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B075VCTZ95
   source: amazon
@@ -5192,6 +5212,7 @@
   author: Charles B. MacDonald
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B01GQQMVBW
   source: amazon
@@ -5241,6 +5262,7 @@
   author: Jean Edward Smith
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B07WT5WPKJ
   source: amazon
@@ -5250,6 +5272,7 @@
   author: Jean Edward Smith
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B01H5ZNG1W
   source: amazon
@@ -5269,6 +5292,7 @@
   author: Wendell Berry
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B0BHJHG7NL
   source: amazon
@@ -5288,6 +5312,7 @@
   author: Evan Wright
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/224413678-generation-kill
     amazon: https://www.amazon.com/dp/B001KJ6YFU
@@ -5309,6 +5334,7 @@
   author: Homer
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/1381.The_Odyssey
     amazon: https://www.amazon.com/dp/B002CJ1FAG
@@ -5370,6 +5396,7 @@
   author: Eugene Rogan
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B01DWMVYWU
   source: amazon
@@ -5543,6 +5570,7 @@
   author: Brooks Landon
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/16171217-building-great-sentences
     amazon: https://www.amazon.com/dp/0452298601
@@ -5554,6 +5582,7 @@
   author: Virginia Tufte
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/60029.Artful_Sentences
     amazon: https://www.amazon.com/dp/0961392185
@@ -5614,6 +5643,7 @@
   author: Peter H. Wilson
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/228573328-iron-and-blood
     amazon: https://www.amazon.com/dp/B0BYTKB813
@@ -5645,6 +5675,7 @@
   author: Cormac McCarthy
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/40540367-the-road
     amazon: https://www.amazon.com/dp/B000OCZ2MA
@@ -5676,6 +5707,7 @@
   author: Adrian Goldsworthy
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B01KMXAEMI
   source: amazon
@@ -5685,6 +5717,7 @@
   author: Adrian Goldsworthy
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B01BNV6BT8
   source: amazon
@@ -5694,6 +5727,7 @@
   author: Adrian Goldsworthy
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B0BWGHMJR5
   source: amazon
@@ -5823,6 +5857,7 @@
   author: Jane Jacobs
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     amazon: https://www.amazon.com/dp/0394729110
   source: amazon
@@ -5832,6 +5867,7 @@
   author: David Bentley Hart
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B07D7ZV2DJ
   source: amazon
@@ -5915,6 +5951,7 @@
   author: Dan Jones
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B08ZJRPCH9
   source: amazon
@@ -6049,6 +6086,7 @@
   author: Jay Cost
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/36342159-the-price-of-greatness
     amazon: https://www.amazon.com/dp/1541697464
@@ -6080,6 +6118,7 @@
   author: Steve Luxenberg
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/45894057-separate
     amazon: https://www.amazon.com/dp/B07N7VKJM6
@@ -6090,6 +6129,7 @@
   author: Marc Morris
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/52025940-the-anglo-saxons
     amazon: https://www.amazon.com/dp/B09251KMQ2
@@ -6142,6 +6182,7 @@
   author: Nancy R. Pearcey
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/228411076-love-thy-body
     amazon: https://www.amazon.com/dp/B078NCGTD7
@@ -6237,6 +6278,7 @@
   author: Adam Zamoyski
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B07JGBR2PF
   source: amazon
@@ -6256,6 +6298,7 @@
   author: Samuel Pepys
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     amazon: https://www.amazon.com/dp/B004TPAS5O
   source: amazon
@@ -6327,6 +6370,7 @@
   author: Theodore Dalrymple
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     amazon: https://www.amazon.com/dp/1566635055
   source: amazon
@@ -6440,6 +6484,7 @@
   author: Richard Pipes
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     amazon: https://www.amazon.com/dp/B07TS51R9B
   source: amazon
@@ -6459,6 +6504,7 @@
   author: Harold G. Moore
   date: 2026-07-10
   status: to-read
+  owned: [audiobook]
   links:
     goodreads: https://www.goodreads.com/book/show/42512.We_Were_Soldiers_Once_and_Young
     amazon: https://www.amazon.com/dp/B07BRB8V7D
@@ -6514,6 +6560,7 @@
   author: Holger Eckhertz
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/25973225-d-day-through-german-eyes-2
     amazon: https://www.amazon.com/dp/B012HJK542
@@ -6620,6 +6667,7 @@
   author: Bruce L. Shelley
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/19484693-church-history-in-plain-language
     amazon: https://www.amazon.com/dp/B00GCG55EM
@@ -6631,6 +6679,7 @@
   author: S. C. Gwynne
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/7648269-empire-of-the-summer-moon
     amazon: https://www.amazon.com/dp/1416591060
@@ -6672,6 +6721,7 @@
   author: William Zinsser
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/53343.On_Writing_Well
     amazon: https://www.amazon.com/dp/0060891548
@@ -6713,6 +6763,7 @@
   author: Daniel Okrent
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/7324357-last-call
     amazon: https://www.amazon.com/dp/074327704X
@@ -6734,6 +6785,7 @@
   author: George Packer
   date: 2026-07-10
   status: to-read
+  owned: [book]
   links:
     goodreads: https://www.goodreads.com/book/show/17139513-the-unwinding
     amazon: https://www.amazon.com/dp/0374102414

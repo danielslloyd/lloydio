@@ -7,6 +7,8 @@
 // delete an entry outright, add a new book from an
 // Amazon link (`add`, see addFromLink below), or clean up a wrong entry
 // (`search` for candidate listings, then `replace` it with the one picked),
+// mark which editions are owned (`update` with `owned`), or save the to-read
+// order (`order`, written to src/data/to-read.json, not books.yaml),
 // committing the change to GitHub — which triggers a rebuild. Edits are
 // line-scoped so the diff stays minimal and the rest of the hand-authored
 // file is preserved verbatim.
@@ -39,6 +41,8 @@ import {
 import { githubGetFile, githubPutFile } from '../_owner.js';
 
 const FILE = 'src/content/books.yaml';
+const ORDER_FILE = 'src/data/to-read.json';
+const EDITIONS = ['book', 'audiobook'];
 const STATUSES = new Set(['to-read', 'reading', 'finished']);
 const ACTIONS = new Set(['publish', 'update', 'delete', 'unpublish']);
 
@@ -73,6 +77,8 @@ export async function onRequestPost(context) {
   if (body.action === 'search') return searchCandidates(body);
   if (body.action === 'replace') return replaceEntry(body, env);
 
+  if (body.action === 'order') return saveOrder(body, env);
+
   // Accept a single op ({ action, id, ... }) or a batch ({ ops: [...] }).
   const ops = Array.isArray(body.ops) ? body.ops : [body];
   const clean = [];
@@ -90,7 +96,10 @@ export async function onRequestPost(context) {
           : undefined;
     // Only `update` may restamp the date (the day a book was rated/finished).
     const date = action === 'update' && /^\d{4}-\d{2}-\d{2}$/.test(op.date || '') ? op.date : undefined;
-    clean.push({ id, action, status, rating, date });
+    // `owned` replaces the whole list; [] clears it.
+    const owned =
+      action === 'update' && Array.isArray(op.owned) ? EDITIONS.filter((e) => op.owned.includes(e)) : undefined;
+    clean.push({ id, action, status, rating, date, owned });
   }
   if (!clean.length) return json({ error: 'no ops' }, 400);
 
@@ -143,6 +152,40 @@ export async function onRequestPost(context) {
   }
 
   return json({ ok: true, applied });
+}
+
+// ---- order: drag-to-reorder on the to-read list --------------------------
+//
+// `ids` is the list as shown, top first. Rows the page didn't know about (e.g.
+// saved from another tab) keep their place after the entry they followed.
+async function saveOrder(body, env) {
+  const ids = Array.isArray(body.ids) ? [...new Set(body.ids)] : [];
+  if (!ids.length || ids.length > 5000 || !ids.every((id) => typeof id === 'string' && /^[\w-]{1,100}$/.test(id))) {
+    return json({ error: 'bad ids' }, 400);
+  }
+  try {
+    const { text, sha } = await githubGetFile(env, ORDER_FILE);
+    const next = mergeOrder(text, ids);
+    if (next === text) return json({ ok: true, result: 'unchanged' });
+    await githubPutFile(env, ORDER_FILE, next, sha, 'books: reorder to-read');
+    return json({ ok: true, result: 'ordered' });
+  } catch (e) {
+    return json({ error: String(e.message || e) }, 502);
+  }
+}
+
+export function mergeOrder(text, ids) {
+  const old = JSON.parse(text);
+  const byId = new Map(old.map((e) => [e.id, e]));
+  const out = ids.map((id) => byId.get(id) || { id });
+  const shown = new Set(ids);
+  old.forEach((e, i) => {
+    if (shown.has(e.id)) return;
+    const prev = i > 0 ? out.findIndex((o) => o.id === old[i - 1].id) : -1;
+    out.splice(prev + 1, 0, e);
+  });
+  // One entry per line keeps diffs readable.
+  return '[\n' + out.map((e) => '  ' + JSON.stringify(e)).join(',\n') + '\n]\n';
 }
 
 // ---- add: book link → new entry ---------------------------------------
@@ -396,6 +439,15 @@ function applyOp(text, op) {
       const si = block.findIndex((l) => /^\s*status:/.test(l));
       const at = si !== -1 ? si + 1 : 1;
       block.splice(at, 0, `  rating: ${op.rating}`);
+    }
+  }
+
+  if (op.owned !== undefined) {
+    block = block.filter((l) => !/^  owned:/.test(l));
+    if (op.owned.length) {
+      let at = block.findIndex((l) => /^  rating:/.test(l));
+      if (at === -1) at = block.findIndex((l) => /^  status:/.test(l));
+      block.splice(at === -1 ? 1 : at + 1, 0, `  owned: [${op.owned.join(', ')}]`);
     }
   }
 

@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import BookRow from '../components/BookRow.astro';
 import { getCollection } from 'astro:content';
 import { SHOW_DRAFTS, editUrl } from '../lib/site';
+import toReadOrder from '../data/to-read.json';
+import { libraryFor } from '../lib/library';
 
 // books now live in one src/content/books.yaml (file loader).
 const BOOKS_FILE = 'src/content/books.yaml';
@@ -18,6 +20,15 @@ const books = all
 const draftBooks = all
   .filter((b) => b.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// To-read order, saved by dragging (owner mode). Books not in the file yet are
+// new, so they sit on top, newest first. Sort is stable, so date order holds.
+const rank = new Map(toReadOrder.map((e, i) => [e.id, i]));
+const predicted = new Map(toReadOrder.map((e) => [e.id, e.predicted]));
+const ordered = (status, group) =>
+  status === 'to-read'
+    ? [...group].sort((a, b) => (rank.get(a.id) ?? -1) - (rank.get(b.id) ?? -1))
+    : group;
 
 const counts = books.reduce((m, b) => ((m[b.data.status] = (m[b.data.status] ?? 0) + 1), m), {});
 
@@ -41,7 +52,7 @@ const sections = [
   {books.length === 0 && <p>No books yet.</p>}
 
   {sections.map(({ status, label }) => {
-    const group = books.filter((b) => b.data.status === status);
+    const group = ordered(status, books.filter((b) => b.data.status === status));
     // Owner mode renders every section, even an empty one, so the inline editor
     // has somewhere to move a row to.
     if (group.length === 0 && !SHOW_DRAFTS) return null;
@@ -86,6 +97,9 @@ const sections = [
                   cover={b.data.cover}
                   review={b.data.review}
                   links={b.data.links}
+                  owned={b.data.owned}
+                  library={status === 'to-read' && SHOW_DRAFTS ? libraryFor(b.id) : undefined}
+                  predicted={predicted.get(b.id)}
                   editable={SHOW_DRAFTS}
                 />
               ))}
@@ -99,7 +113,10 @@ const sections = [
   {SHOW_DRAFTS && (
     <p class="owner-help">
       Owner mode: hover a row and hit <strong>✎</strong> to change its status or
-      rating. Rating a book files it under <strong>read</strong>.
+      rating, or mark the book or audiobook as owned. Rating a book files it
+      under <strong>read</strong>. Drag the dots beside a to-read cover to
+      reorder; the order saves a few seconds after your last move.
+      <span id="order-msg" role="status"></span>
     </p>
   )}
 
@@ -334,6 +351,7 @@ const sections = [
 
         sel.addEventListener('change', async () => {
           if (sel.value === 'draft') return unpublish(row, sel);
+          if (sel.value.startsWith('own:')) return toggleOwned(row, sel);
           const [status, ratingVal] = sel.value.split(':');
           const rating = ratingVal ? Number(ratingVal) : null;
           const op = { action: 'update', id: row.getAttribute('data-book-id'), status, rating };
@@ -355,6 +373,130 @@ const sections = [
           }
         });
       });
+
+      // "☐ own the book / audiobook": toggle one edition and its icon outline.
+      async function toggleOwned(row, sel) {
+        const opts = Array.from(sel.querySelectorAll('option[data-owned]'));
+        const picked = sel.selectedOptions[0];
+        const ed = (o) => o.value.slice(4);
+        const has = (o) => (o === picked) !== (o.dataset.owned === 'true');
+        const owned = opts.filter(has).map(ed);
+        row.classList.add('saving');
+        try {
+          await enqueue(() => send([{ action: 'update', id: row.getAttribute('data-book-id'), owned }]));
+          opts.forEach((o) => {
+            const on = owned.includes(ed(o));
+            o.dataset.owned = String(on);
+            o.textContent = (on ? '☑' : '☐') + ' own the ' + ed(o);
+            const icon = row.querySelector('.shop.' + (ed(o) === 'book' ? 'amazon' : 'audible'));
+            if (icon) {
+              icon.classList.toggle('owned', on);
+              icon.title = icon.title.replace(/ · (audio)?book owned$/, '') + (on ? ' · ' + ed(o) + ' owned' : '');
+            }
+          });
+        } catch (e) {
+          alert('save failed: ' + e.message);
+        } finally {
+          sel.value = sel.dataset.saved;
+          row.classList.remove('saving');
+          closeEditor(row);
+        }
+      }
+
+      // ---- drag to reorder the to-read list -------------------------------
+      // Pointer events, so mouse and touch behave the same. The dragged row
+      // stays in the DOM and its neighbours hop over it, which keeps a touch
+      // drag alive (moving the touched element would cancel it).
+      const toRead = document.querySelector('.book-section[data-status="to-read"] tbody');
+      if (toRead) {
+        const orderMsg = document.getElementById('order-msg');
+        const ids = () => Array.from(toRead.querySelectorAll('.book-row[data-book-id]'), (r) => r.getAttribute('data-book-id'));
+        let timer = 0;
+
+        // Every save is a commit and a site rebuild, so wait for a pause.
+        function orderChanged() {
+          clearTimeout(timer);
+          timer = setTimeout(saveOrder, 4000);
+          orderMsg.textContent = 'Order not saved yet…';
+        }
+        async function saveOrder() {
+          clearTimeout(timer);
+          timer = 0;
+          orderMsg.textContent = 'Saving order…';
+          try {
+            await enqueue(() => send([{ action: 'order', ids: ids() }]));
+            if (!timer) orderMsg.textContent = 'Order saved.';
+          } catch (e) {
+            orderMsg.textContent = 'Order not saved: ' + e.message + '. Move any book to try again.';
+          }
+        }
+        // Leaving within those few seconds still saves.
+        window.addEventListener('pagehide', () => {
+          if (!timer) return;
+          clearTimeout(timer);
+          timer = 0;
+          const headers = { 'Content-Type': 'application/json' };
+          const token = localStorage.getItem(TOKEN_KEY);
+          if (token) headers.Authorization = 'Bearer ' + token;
+          fetch(API, { method: 'POST', headers, credentials: 'include', keepalive: true, body: JSON.stringify({ action: 'order', ids: ids() }) });
+        });
+
+        toRead.addEventListener('pointerdown', (ev) => {
+          const handle = ev.target.closest('.drag-handle');
+          if (!handle || ev.button !== 0) return;
+          ev.preventDefault();
+          const row = handle.closest('.book-row');
+          let y = ev.clientY;
+          let moved = false;
+          let raf = 0;
+          row.classList.add('dragging');
+
+          function place() {
+            let sib;
+            while ((sib = row.previousElementSibling) && y < mid(sib)) { row.after(sib); moved = true; }
+            while ((sib = row.nextElementSibling) && y > mid(sib)) { row.before(sib); moved = true; }
+          }
+          const mid = (el) => { const b = el.getBoundingClientRect(); return b.top + b.height / 2; };
+          // Scroll while the pointer is near the top or bottom edge.
+          function tick() {
+            const edge = 90;
+            const over = y < edge ? y - edge : y > innerHeight - edge ? y - (innerHeight - edge) : 0;
+            if (over) { window.scrollBy({ top: over / 4, behavior: 'instant' }); place(); }
+            raf = requestAnimationFrame(tick);
+          }
+          const move = (e) => { if (e.pointerId === ev.pointerId) { y = e.clientY; place(); } };
+          const end = (e) => {
+            if (e.pointerId !== ev.pointerId) return;
+            cancelAnimationFrame(raf);
+            row.classList.remove('dragging');
+            window.removeEventListener('pointermove', move);
+            window.removeEventListener('pointerup', end);
+            window.removeEventListener('pointercancel', end);
+            if (moved) orderChanged();
+          };
+          window.addEventListener('pointermove', move);
+          window.addEventListener('pointerup', end);
+          window.addEventListener('pointercancel', end);
+          raf = requestAnimationFrame(tick);
+        });
+
+        toRead.addEventListener('keydown', (ev) => {
+          const handle = ev.target.closest('.drag-handle');
+          if (!handle) return;
+          const row = handle.closest('.book-row');
+          const prev = row.previousElementSibling;
+          const next = row.nextElementSibling;
+          if (ev.key === 'ArrowUp' && prev) row.after(prev);
+          else if (ev.key === 'ArrowDown' && next) row.before(next);
+          else if (ev.key === 'Home' && prev) toRead.prepend(row);
+          else if (ev.key === 'End' && next) toRead.append(row);
+          else return;
+          ev.preventDefault();
+          handle.focus({ preventScroll: true });
+          row.scrollIntoView({ block: 'nearest' });
+          orderChanged();
+        });
+      }
 
       // "↩ back to drafts": flag the entry `draft: true` again and move the
       // row into the drafts table now (rebuilt as a draft row: status picker,
@@ -425,7 +567,7 @@ const sections = [
             const shop = document.createElement(href ? 'a' : 'span');
             for (const at of el.attributes) shop.setAttribute(at.name, at.value);
             shop.innerHTML = el.innerHTML;
-            shop.classList.remove('search', 'missing');
+            shop.classList.remove('search', 'missing', 'owned');
             const name = kind[0].toUpperCase() + kind.slice(1);
             if (href) {
               shop.href = href;
@@ -441,6 +583,7 @@ const sections = [
             }
             el.replaceWith(shop);
           });
+          row.querySelectorAll('.library').forEach((el) => el.remove());
           let img = row.querySelector('.cover-image');
           if (entry.cover) {
             if (!img) {
@@ -760,6 +903,16 @@ const sections = [
   .col-cover { width: 44px; }
   .col-status { width: 5.2rem; }
   .col-links { width: 5.6rem; }
+  .book-table.owner .col-links { width: 7rem; }
+  /* Room for the to-read drag handle, in every section so columns line up. */
+  .book-table.owner .col-cover { width: 60px; }
+  .book-table.owner :global(.book-cover) { padding-left: 16px !important; }
+  @media (max-width: 40rem) {
+    .book-table.owner .col-status { width: 5rem; }
+    .book-table.owner .col-links { width: 6.1rem; }
+    .book-table.owner :global(.book-status),
+    .book-table.owner :global(.book-links) { padding-inline: 0.2em; }
+  }
   .book-table.owner .col-status { width: 6.6rem; }
 
   /* Per-section "add from link" box. */

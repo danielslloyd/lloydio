@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "backlogcast": "node pipeline/backlogcast.mjs",
     "ingest-keep": "node scripts/ingest-keep.mjs",
-    "inbox": "node scripts/inbox.mjs"
+    "inbox": "node scripts/inbox.mjs",
+    "check-libraries": "node scripts/check-libraries.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.11",
