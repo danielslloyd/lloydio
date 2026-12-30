@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Check which to-read books in books.yaml a local library has in print (no CDs
+// Check which books in books.yaml (drafts aside) a local library has in print (no CDs
 // or ebooks) and write src/data/library-availability.json, the green/gray icon
 // on /books. Being checked out doesn't matter, only being in the catalog.
 //
@@ -33,7 +33,7 @@ async function main() {
     if (!knownType(l.type) || !l.name || !l.url) throw new Error(`bad entry in ${LIBRARIES}: ${JSON.stringify(l)}`);
   }
 
-  const all = YAML.parse(await readFile(BOOKS, 'utf8')).filter((b) => b.status === 'to-read' && !b.draft);
+  const all = YAML.parse(await readFile(BOOKS, 'utf8')).filter((b) => !b.draft);
   const old = JSON.parse(await readFile(OUT, 'utf8')).books;
   // Carry old results over first; books no longer on the list drop out.
   const books = Object.fromEntries(all.filter((b) => b.id in old).map((b) => [b.id, old[b.id]]));

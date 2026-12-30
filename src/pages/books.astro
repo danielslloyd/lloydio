@@ -145,7 +145,7 @@ const offMap = books.length - spots.size;
                   links={b.data.links}
                   owned={b.data.owned}
                   library={libraryFor(b.id)}
-                  showLibrary={status === 'to-read' && SHOW_DRAFTS}
+                  showLibrary={SHOW_DRAFTS}
                   predicted={predicted.get(b.id)}
                   editable={SHOW_DRAFTS}
                 />

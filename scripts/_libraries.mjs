@@ -24,13 +24,20 @@ const surname = (author) =>
   words(String(author || '').split(',')[0].replace(/\b(Jr|Sr|I{2,3})\.?$/i, '')).pop() || '';
 
 const SMALL = new Set(['a', 'an', 'and', 'the', 'of', 'in', 'on', 'to', 'for', 'from', 'his', 'her', 'with']);
+// Catalog searches read these as operators ("God Is Not Great").
+const searchTitle = (t) => mainTitle(t).replace(/\b(and|or|not)\b/gi, ' ').replace(/\s+/g, ' ').trim();
 const oneWord = (t) => words(mainTitle(t)).length === 1;
 
 // Same title, and the first author's surname among the listed creators.
 export function sameBook(book, title, creators) {
   const name = surname(book.author);
-  if (name && !creators.flatMap(words).includes(name)) return false;
-  if (titleKey(title) === titleKey(book.title)) {
+  const listed = creators.flatMap(words);
+  // A record with no author at all must match on the long opening below.
+  if (name && listed.length && !listed.includes(name)) return false;
+  // Volumes of one work ("1889-1939" vs "1939-45") share everything but years.
+  const span = (t) => (String(t).match(/\b(1\d{3}|20\d\d)\s*[-–]\s*\d{2,4}\b/) || [])[1];
+  if (span(title) && span(book.title) && span(title) !== span(book.title)) return false;
+  if ((listed.length || !name) && titleKey(title) === titleKey(book.title)) {
     // One author can have two books called "Paul"; then the subtitles decide.
     const mine = words(subtitle(book.title)).filter((w) => !SMALL.has(w));
     const theirs = words(subtitle(title));
@@ -50,7 +57,7 @@ async function ls2(book, lib) {
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      searchTerm: `${mainTitle(book.title)} ${surname(book.author)}`.trim(),
+      searchTerm: `${searchTitle(book.title)} ${surname(book.author)}`.trim(),
       hitsPerPage: 24, startIndex: 0, sortCriteria: 'Relevancy',
       facetFilters: [], branchFilters: [], audienceCharacteristicsFilters: [], addToHistory: false,
     }),
@@ -97,7 +104,7 @@ async function enterprise(book, lib) {
   };
   const item = (r) => `${lib.url}/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:${r.hits[0].id}/one`;
 
-  const title = `TITLE=${mainTitle(book.title)}`;
+  const title = `TITLE=${searchTitle(book.title)}`;
   const author = `AUTHOR=${words(String(book.author || '').split(',')[0]).filter((w) => w.length > 1).join(' ')}`;
   const both = await search([title, ...(surname(book.author) ? [`AUTHOR=${surname(book.author)}`] : [])]);
   if (both.hits.length) return item(both);

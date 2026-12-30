@@ -42,7 +42,7 @@ content stays **per-file**.
   from the existing ones and omit `pos`: `src/lib/book-map.ts` places them.
   Books with no entry sit beside the same author's, or stay off the map.
   `scripts/book-map.py` redoes the whole layout.
-- `scripts/check-libraries.mjs` (catalog code in `_libraries.mjs`) — is each to-read book in a local library's
+- `scripts/check-libraries.mjs` (catalog code in `_libraries.mjs`) — is each published book in a local library's
   catalog in print (not CD/ebook, checked out is fine) →
   `src/data/library-availability.json` (owner-mode green/gray icon). Libraries
   are configured in `src/data/libraries.json`.
