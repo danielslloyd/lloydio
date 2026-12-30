@@ -41,6 +41,10 @@ content stays **per-file**.
   are configured in `src/data/libraries.json`.
 - `src/data/childrens-books.json` — the `/books/childrens` sub-tab
   (`src/pages/books/childrens.astro`; tabs in `src/components/BookTabs.astro`).
+  The map (`src/scripts/childrens-books.js`) uses each book's `cluster`,
+  `themes`, `pos` and `cover`, precomputed in the owner's "Book map" artifact;
+  a new book needs those fields too. Cluster labels: `childrens-clusters.json`;
+  cover sheets: `public/covers/childrens/`.
   Copied by hand from the owner's private sheet, so sheet edits don't sync.
   This repo is public: never add who a book is for, children's names or ages,
   or notes addressed to the family. Library links render in owner mode only.
