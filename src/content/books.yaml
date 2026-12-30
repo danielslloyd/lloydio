@@ -7473,3 +7473,14 @@
     audible: https://www.audible.com/pd/B0HSPMC5Z5
   source: amazon
   cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1717880499i/209604899.jpg
+- id: "B07NGXL5H5"
+  title: "The Edge of the World: A Cultural History of the North Sea and the Transformation of Europe"
+  author: "Michael Pye"
+  date: 2026-12-30
+  status: to-read
+  links:
+    amazon: https://www.amazon.com/dp/B07NGXL5H5
+    goodreads: https://www.goodreads.com/book/show/48983867-the-edge-of-the-world
+    audible: https://www.audible.com/pd/198258632X
+  source: amazon
+  cover: https://m.media-amazon.com/images/I/A1W8m0oNY0L._SY300_.jpg
