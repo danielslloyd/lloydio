@@ -39,6 +39,11 @@ content stays **per-file**.
   catalog in print (not CD/ebook, checked out is fine) →
   `src/data/library-availability.json` (owner-mode green/gray icon). Libraries
   are configured in `src/data/libraries.json`.
+- `src/data/childrens-books.json` — the `/books/childrens` sub-tab
+  (`src/pages/books/childrens.astro`; tabs in `src/components/BookTabs.astro`).
+  Copied by hand from the owner's private sheet, so sheet edits don't sync.
+  This repo is public: never add who a book is for, children's names or ages,
+  or notes addressed to the family. Library links render in owner mode only.
 - `functions/api/reading.js` — owner-mode "add URL" for `/feed`; commits a
   podcast-tagged note (shared note builder: `functions/_note.js`).
 - `functions/api/capture.js` — Cloudflare Pages Function; commits captures.

@@ -1,0 +1,34 @@
+---
+// Sub-tabs shared by the pages under /books.
+interface Props {
+  current: 'mine' | 'childrens';
+}
+const { current } = Astro.props;
+const tabs = [
+  { key: 'mine', href: '/books', label: 'My Books' },
+  { key: 'childrens', href: '/books/childrens', label: "Children's Books" },
+];
+---
+<nav class="book-tabs" aria-label="Book lists">
+  {tabs.map((t) => (
+    <a href={t.href} aria-current={t.key === current ? 'page' : undefined}>{t.label}</a>
+  ))}
+</nav>
+
+<style>
+  .book-tabs {
+    display: flex;
+    gap: 1.2rem;
+    margin: 0 0 1.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .book-tabs a {
+    padding: 0.2rem 0;
+    margin-bottom: -1px;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .book-tabs a:hover { color: var(--fg); }
+  .book-tabs a[aria-current] { color: var(--fg); border-bottom-color: var(--fg); }
+</style>

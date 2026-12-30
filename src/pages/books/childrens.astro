@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookTabs from '../../components/BookTabs.astro';
+import { SHOW_DRAFTS } from '../../lib/site';
+import data from '../../data/childrens-books.json';
+
+interface ChildrensBook {
+  title: string;
+  author?: string;
+  illustrator?: string;
+  ages: string; // "4–8", "6+" or "All ages"
+  category: string;
+  format: string;
+  top?: boolean;
+  note?: string;
+  like?: string[];
+  amazon?: string;
+  library?: { name: string; url: string };
+}
+const books = data as ChildrensBook[];
+
+// File order is the list's own order, so categories appear as first seen.
+const categories = [...new Set(books.map((b) => b.category))];
+const formats = [...new Set(books.map((b) => b.format))].sort();
+
+function ageRange(ages: string): [number, number] {
+  const range = ages.match(/^(\d+)–(\d+)$/);
+  if (range) return [Number(range[1]), Number(range[2])];
+  const from = ages.match(/^(\d+)\+$/);
+  return [from ? Number(from[1]) : 0, 99];
+}
+
+const credit = (b: ChildrensBook) => {
+  if (!b.illustrator || b.illustrator === b.author) return b.author ?? '';
+  return [b.author, `illustrated by ${b.illustrator}`].filter(Boolean).join(', ');
+};
+
+const searchText = (b: ChildrensBook) =>
+  [b.title, b.author, b.illustrator, b.note, ...(b.like ?? [])].filter(Boolean).join(' ').toLowerCase();
+---
+<Base title="Children's Books" description="Picture books, read-alouds and early readers worth finding.">
+  <h1 class="page-title">Books</h1>
+  <BookTabs current="childrens" />
+
+  <form class="kid-filters" id="kid-filters" role="search">
+    <input type="search" name="q" placeholder="search titles, authors, illustrators" aria-label="Search" autocomplete="off" />
+    <select name="age" aria-label="Age">
+      <option value="">any age</option>
+      {Array.from({ length: 14 }, (_, i) => i + 1).map((n) => <option value={n}>age {n}</option>)}
+    </select>
+    <select name="format" aria-label="Format">
+      <option value="">any format</option>
+      {formats.map((f) => <option value={f}>{f.toLowerCase()}</option>)}
+    </select>
+    <label><input type="checkbox" name="top" /> ★ top picks</label>
+  </form>
+  <p class="kid-count" role="status"><span id="kid-count">{books.length}</span> books</p>
+
+  {categories.map((category) => {
+    const group = books.filter((b) => b.category === category);
+    return (
+      <details class="kid-section">
+        <summary>{category} <span class="count">{group.length}</span></summary>
+        <ul>
+          {group.map((b) => {
+            const [min, max] = ageRange(b.ages);
+            return (
+              <li data-min={min} data-max={max} data-format={b.format} data-top={b.top ? '1' : undefined} data-text={searchText(b)}>
+                <div class="line">
+                  <span class="title">{b.title}{b.top && <span class="top" title="Top pick"> ★</span>}</span>
+                  <span class="ages">{b.ages === 'All ages' ? 'all ages' : `ages ${b.ages}`}</span>
+                </div>
+                <div class="credit">{credit(b)}</div>
+                {b.note && <div class="note-text">{b.note}</div>}
+                <div class="foot">
+                  <span>{b.format.toLowerCase()}</span>
+                  {b.like && <span>if you like {b.like.join(', ')}</span>}
+                  {b.amazon && <a href={b.amazon}>{b.amazon.includes('/dp/') ? 'Amazon' : 'Amazon search'}</a>}
+                  {/* Owner mode only: local library names hint at where the owner lives. */}
+                  {SHOW_DRAFTS && b.library && <a href={b.library.url}>{b.library.name} library</a>}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+    );
+  })}
+  <p id="kid-none" hidden>No books match. Try a different age or format.</p>
+</Base>
+
+<script is:inline>
+  (function () {
+    const form = document.getElementById('kid-filters');
+    const total = document.getElementById('kid-count');
+    const none = document.getElementById('kid-none');
+    const sections = Array.from(document.querySelectorAll('.kid-section'), (el) => ({
+      el,
+      count: el.querySelector('.count'),
+      items: Array.from(el.querySelectorAll('li')),
+    }));
+    let wasActive = false;
+
+    function apply() {
+      const words = form.q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const age = Number(form.age.value);
+      const format = form.format.value;
+      const top = form.top.checked;
+      const active = Boolean(words.length || age || format || top);
+      let shown = 0;
+      sections.forEach(({ el, count, items }) => {
+        let n = 0;
+        items.forEach((li) => {
+          const d = li.dataset;
+          const ok =
+            (!age || (age >= Number(d.min) && age <= Number(d.max))) &&
+            (!format || d.format === format) &&
+            (!top || d.top) &&
+            words.every((w) => d.text.includes(w));
+          li.hidden = !ok;
+          if (ok) n++;
+        });
+        count.textContent = n;
+        el.hidden = n === 0;
+        // Open the matches when filtering starts and close again when it ends;
+        // in between, leave sections the reader has toggled alone.
+        if (active !== wasActive) el.open = active;
+        shown += n;
+      });
+      wasActive = active;
+      total.textContent = shown;
+      none.hidden = shown > 0;
+    }
+
+    form.addEventListener('input', apply);
+    form.addEventListener('submit', (ev) => ev.preventDefault());
+    // The browser may restore filter values on back/forward.
+    window.addEventListener('pageshow', apply);
+  })();
+</script>
+
+<style>
+  .kid-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .kid-filters input[type='search'] { flex: 1 1 14rem; width: auto; min-width: 0; }
+  .kid-filters select { width: auto; }
+  .kid-filters label { margin: 0; white-space: nowrap; font-variant: normal; font-size: 0.95rem; }
+  .kid-filters input[type='checkbox'] { width: auto; }
+  .kid-count { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.85rem; }
+
+  .kid-section { border: none; padding: 0; margin: 1.2rem 0; }
+  .kid-section > summary {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--fg);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.2rem;
+    list-style: none;
+  }
+  .kid-section > summary::-webkit-details-marker { display: none; }
+  .kid-section > summary::before { content: '▸ '; color: var(--muted); font-size: 0.8em; }
+  .kid-section[open] > summary::before { content: '▾ '; }
+  .count { color: var(--faint); font-size: 0.85rem; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 0.55rem 0; border-bottom: 1px dotted var(--border); line-height: 1.4; }
+  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .title { font-weight: 600; min-width: 0; }
+  .ages { flex: none; color: var(--muted); font-size: 0.85rem; }
+  .credit { color: var(--muted); font-size: 0.9rem; }
+  .note-text { font-size: 0.92rem; margin-top: 0.15rem; }
+  .foot { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 0.15rem; color: var(--muted); font-size: 0.8rem; }
+  .foot a { color: var(--muted); }
+</style>
