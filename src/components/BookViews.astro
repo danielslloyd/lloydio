@@ -3,7 +3,7 @@
 // in BookTabs.astro; behavior is in src/scripts/book-views.js.
 //   default slot  the list
 //   slot "intro"  what the map's side panel says before a book is picked
-//   slot "map"    extras under the map (map view only)
+//   slot "map"    extras under the cluster buttons (map view only)
 import BookMap from './BookMap.astro';
 interface Props {
   view: 'list' | 'map' | 'both'; // shown until the visitor picks one
@@ -11,18 +11,23 @@ interface Props {
 ---
 <div class="book-views" data-show={Astro.props.view}>
   <div class="map-pane">
-    <BookMap><slot name="intro" /></BookMap>
-    <div class="map-chips" role="group" aria-label="Clusters"></div>
-    <div class="map-extra"><slot name="map" /></div>
+    <BookMap>
+      <slot name="intro" />
+      <Fragment slot="side">
+        <div class="map-chips" role="group" aria-label="Clusters"></div>
+        <slot name="map" />
+      </Fragment>
+    </BookMap>
   </div>
   <div class="list-pane"><slot /></div>
 </div>
 
 <style>
   .book-views[data-show='map'] .list-pane,
-  .book-views[data-show='list'] .map-pane,
-  .book-views[data-show='both'] .map-chips,
-  .book-views[data-show='both'] .map-extra { display: none; }
+  .book-views[data-show='list'] .map-pane { display: none; }
+
+  /* --map-top is how far down the page the map starts (book-views.js). */
+  .book-views { --map-h: max(260px, calc(100svh - var(--map-top, 13rem) - 1rem)); }
 
   .map-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
   .map-chips :global(button) {
@@ -48,14 +53,14 @@ interface Props {
     background: var(--bg);
   }
   .book-views[data-show='both'] :global(.book-map) { display: block; width: 100%; height: 100%; margin: 0; }
-  .book-views[data-show='both'] :global(.book-map .stage) { height: 100%; min-height: 0; touch-action: auto; }
+  .book-views[data-show='both'] :global(.book-map .stage) { height: 100%; max-height: none; aspect-ratio: auto; touch-action: auto; }
   .book-views[data-show='both'] :global(.book-map canvas) { cursor: pointer; }
-  .book-views[data-show='both'] :global(.book-map .panel),
+  .book-views[data-show='both'] :global(.book-map .side),
   .book-views[data-show='both'] :global(.book-map .zoom) { display: none; }
   @media (min-width: 60rem) {
     .book-views[data-show='both'] {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-columns: minmax(0, 1fr) min(54%, var(--map-h) * 1.05);
       gap: 1.5rem;
       width: min(94vw, 1400px);
       margin-left: calc(50% - min(94vw, 1400px) / 2);
@@ -65,7 +70,9 @@ interface Props {
       grid-area: 1 / 2;
       align-self: start;
       top: 3.4rem;
-      height: calc(100vh - 4.6rem);
+      height: auto;
+      aspect-ratio: 1;
+      max-height: var(--map-h);
       padding: 0;
     }
   }

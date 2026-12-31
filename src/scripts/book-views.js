@@ -53,9 +53,17 @@ export function setupBookViews({ key, load, describe }) {
     map.redraw();
   }
 
+  // The map's height is what is left of the window below this point.
+  function place() {
+    root.style.setProperty('--map-top', `${Math.round(root.getBoundingClientRect().top + scrollY)}px`);
+  }
+  window.addEventListener('resize', place);
+  document.fonts?.ready.then(place);
+
   function show(next) {
     view = next;
     root.dataset.show = view;
+    place();
     tabs.forEach((t) => t.setAttribute('aria-pressed', t.dataset.view === view));
     if (view === 'list') return;
     if (!map) build();
@@ -109,4 +117,23 @@ export function setupBookViews({ key, load, describe }) {
     if (VIEWS.includes(saved)) view = saved;
   } catch {}
   show(view);
+}
+
+/** What the map's panel says about a book: a copy of its row, then `where`. */
+export function describeRow(row, where) {
+  const copy = document.createElement('div');
+  copy.className = 'copy';
+  const title = document.createElement('strong');
+  title.textContent = row.querySelector('.title').textContent;
+  const author = document.createElement('div');
+  author.textContent = row.querySelector('.author').textContent;
+  const state = row.querySelector('.state-label').cloneNode(true);
+  const links = document.createElement('p');
+  links.className = 'map-links';
+  links.append(...Array.from(row.querySelectorAll('.book-links > *'), (n) => n.cloneNode(true)));
+  copy.append(title, author, state, links);
+  const p = document.createElement('p');
+  p.className = 'where';
+  p.textContent = where.join(' · ');
+  return [copy, p];
 }

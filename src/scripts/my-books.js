@@ -1,7 +1,7 @@
 // /books. The map takes positions from the JSON in #book-map-data. Title,
 // author, cover, rating and links come from the book's row in the list, so an
 // inline edit made this session shows on the map too.
-import { setupBookViews } from './book-views.js';
+import { setupBookViews, describeRow } from './book-views.js';
 
 const data = JSON.parse(document.getElementById('book-map-data').textContent);
 
@@ -28,21 +28,5 @@ setupBookViews({
     }
     return { clusters: data.clusters, books };
   },
-  describe(b) {
-    const copy = document.createElement('div');
-    copy.className = 'copy';
-    const title = document.createElement('strong');
-    title.textContent = b.title;
-    const author = document.createElement('div');
-    author.textContent = b.author;
-    const state = b.el.querySelector('.state-label')?.cloneNode(true) ?? '';
-    const links = document.createElement('p');
-    links.className = 'map-links';
-    links.append(...Array.from(b.el.querySelectorAll('.book-links > *'), (n) => n.cloneNode(true)));
-    copy.append(title, author, state, links);
-    const where = document.createElement('p');
-    where.className = 'where';
-    where.textContent = [data.clusters[b.cluster].name, ...b.themes].join(' · ');
-    return [copy, where];
-  },
+  describe: (b) => describeRow(b.el, [data.clusters[b.cluster].name, ...b.themes]),
 });

@@ -44,14 +44,18 @@ content stays **per-file**.
   `scripts/book-map.py` redoes the whole layout.
 - `scripts/check-libraries.mjs` (catalog code in `_libraries.mjs`) — is each published book in a local library's
   catalog in print (not CD/ebook, checked out is fine) →
-  `src/data/library-availability.json` (owner-mode green/gray icon). Libraries
+  `src/data/library-availability.json` (owner-mode icon: light green Cobb, dark green Smyrna, gray neither). Libraries
   are configured in `src/data/libraries.json`.
 - `src/data/childrens-books.json` — the `/books/childrens` sub-tab
   (`src/pages/books/childrens.astro`; tabs in `src/components/BookTabs.astro`).
   The map itself is shared: `src/components/BookMap.astro` (markup, styles) +
   `src/scripts/book-map.js` (data shape documented at the top), and so is the
   list / map / both switch (`BookViews.astro`, `src/scripts/book-views.js`).
-  The list is grouped by cluster. The page script is `src/scripts/childrens-books.js`. It uses each book's `cluster`,
+  The list is grouped by cluster, in the My Books table (`BookTable.astro`,
+  `BookRow.astro` with `childrens`: no "reading" status). Every book needs a
+  unique, permanent `id`: owner-mode ratings, read state and owned editions
+  are saved by it to `src/data/childrens-status.json`
+  (`functions/api/childrens-books.js`). The page script is `src/scripts/childrens-books.js`. It uses each book's `cluster`,
   `themes`, `pos` and `cover`, precomputed in the owner's "Book map" artifact;
   a new book needs those fields too. Cluster labels: `childrens-clusters.json`;
   cover sheets: `public/covers/childrens/`.

@@ -1,0 +1,46 @@
+---
+// The list table under /books: cover, title and author, status or rating,
+// links. The slot takes published <BookRow>s. Fixed layout and explicit column
+// widths, so every section's columns line up whatever is in them.
+import { SHOW_DRAFTS } from '../lib/site';
+interface Props {
+  handles?: boolean; // owner mode: leave room for the drag handle
+}
+const { handles } = Astro.props;
+---
+<div style="overflow-x:auto">
+  <table class:list={['book-table', { owner: SHOW_DRAFTS, handles: SHOW_DRAFTS && handles }]}>
+    <colgroup>
+      <col class="col-cover" />
+      <col />
+      <col class="col-status" />
+      <col class="col-links" />
+    </colgroup>
+    <tbody><slot /></tbody>
+  </table>
+</div>
+
+<style>
+  /* Every list shares one column grid. The title column takes whatever
+     the fixed columns leave. Status fits five stars (owner mode: plus the ✎
+     button); the edit dropdown shrinks to fit rather than widening it. */
+  .book-table {
+    margin-top: 0.4rem;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .col-cover { width: 44px; }
+  .col-status { width: 5.2rem; }
+  .col-links { width: 5.6rem; }
+  .book-table.owner .col-status { width: 6.6rem; }
+  .book-table.owner .col-links { width: 7rem; }
+  /* Room for the to-read drag handle, in every section so columns line up. */
+  .book-table.handles .col-cover { width: 60px; }
+  .book-table.handles :global(.book-cover) { padding-left: 16px !important; }
+  @media (max-width: 40rem) {
+    .book-table.owner .col-status { width: 5rem; }
+    .book-table.owner .col-links { width: 6.1rem; }
+    .book-table.owner :global(.book-status),
+    .book-table.owner :global(.book-links) { padding-inline: 0.2em; }
+  }
+</style>

@@ -8,8 +8,10 @@ interface Props {
   author: string;
   status: 'to-read' | 'reading' | 'finished';
   rating?: number;
-  date: Date;
+  date?: Date;
   cover?: string;
+  // Inline style for a cover cut from a sheet, instead of `cover`.
+  sprite?: string;
   review?: string;
   links: {
     goodreads?: string;
@@ -19,7 +21,7 @@ interface Props {
   // Editions already bought: outlines the matching shop icon.
   owned?: ('book' | 'audiobook')[];
   // Public-library result (see scripts/check-libraries.mjs).
-  // Shown only with `showLibrary`: green = a library has it in print.
+  // Shown only with `showLibrary`: green = a library has it in print (a shade per library).
   library?: LibraryResult;
   showLibrary?: boolean;
   predicted?: number;
@@ -31,9 +33,12 @@ interface Props {
   // Owner mode, published rows: a small edit button that swaps the
   // status/rating label for a dropdown (wired client-side in books.astro).
   editable?: boolean;
+  // Children's list: no "reading" status, no drafts, no reordering.
+  childrens?: boolean;
+  // The slot "about" holds text that opens from the author line.
 }
 
-const { id, title, author, status, rating, date, cover, review, links, owned = [], library, showLibrary, predicted, actions, editHref, editable } =
+const { id, title, author, status, rating, date, cover, sprite, review, links, owned = [], library, showLibrary, predicted, actions, editHref, editable, childrens } =
   Astro.props;
 
 const stars = (n?: number) => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '');
@@ -112,7 +117,7 @@ const stateValue =
 
 <tr class="book-row" data-book-id={actions || editable ? id : undefined} data-book={actions ? undefined : id}>
   <td class="book-cover">
-    {editable && (
+    {editable && !childrens && (
       <button
         type="button"
         class="drag-handle"
@@ -125,12 +130,20 @@ const stateValue =
     {cover && (
       <img src={cover} alt="" loading="lazy" class="cover-image" onerror="this.remove()" />
     )}
+    {sprite && <span class="cover-image" style={sprite} />}
   </td>
   <td class="book-title-author">
     {/* Published tables are fixed-width, so CSS clips the title to the
         column; the auto-width drafts table still gets a character cap. */}
     <div class="title" title={title}>{actions ? truncateTitle(title) : title}</div>
-    <div class="author">{author}</div>
+    {Astro.slots.has('about') ? (
+      <details class="about">
+        <summary class="author" title="About this book">{author}</summary>
+        <div class="review-body"><slot name="about" /></div>
+      </details>
+    ) : (
+      <div class="author">{author}</div>
+    )}
     {review && (
       <details class="book-review">
         <summary>review</summary>
@@ -139,7 +152,7 @@ const stateValue =
     )}
   </td>
   {!actions && (
-    <td class="book-status" title={`Added ${formatDate(date)}${editable && predicted ? ` · predicted rating ${predicted.toFixed(1)}` : ''}`}>
+    <td class="book-status" title={date && `Added ${formatDate(date)}${editable && predicted ? ` · predicted rating ${predicted.toFixed(1)}` : ''}`}>
       <span class="state-label">
         {showStars ? (
           rating ? (
@@ -163,7 +176,7 @@ const stateValue =
       {editable && (
         <select class="row-state" aria-label="Status and rating" hidden>
           <option value="to-read" selected={stateValue === 'to-read'}>to read</option>
-          <option value="reading" selected={stateValue === 'reading'}>reading</option>
+          {!childrens && <option value="reading" selected={stateValue === 'reading'}>reading</option>}
           <option value="finished" selected={stateValue === 'finished'}>read</option>
           <option value="finished:1" selected={stateValue === 'finished:1'}>read ★</option>
           <option value="finished:2" selected={stateValue === 'finished:2'}>read ★★</option>
@@ -173,8 +186,8 @@ const stateValue =
           <option disabled>──────────</option>
           <option value="own:book" data-owned={String(owned.includes('book'))}>{owned.includes('book') ? '☑' : '☐'} own the book</option>
           <option value="own:audiobook" data-owned={String(owned.includes('audiobook'))}>{owned.includes('audiobook') ? '☑' : '☐'} own the audiobook</option>
-          <option disabled>──────────</option>
-          <option value="draft">↩ back to drafts</option>
+          {!childrens && <option disabled>──────────</option>}
+          {!childrens && <option value="draft">↩ back to drafts</option>}
         </select>
       )}
     </td>
@@ -199,7 +212,7 @@ const stateValue =
       {lib && (
         <Fragment>
           {lib.url ? (
-            <a class:list={['library', { found: lib.found }]} href={lib.url} title={lib.title} aria-label={lib.title}>
+            <a class:list={['library', lib.kind]} href={lib.url} title={lib.title} aria-label={lib.title}>
               <svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d={BOOK_5} /></svg>
             </a>
           ) : (
@@ -293,6 +306,12 @@ const stateValue =
   .book-review summary::before { content: '▸ '; }
   .book-review[open] summary::before { content: '▾ '; }
   .book-review[open] summary { color: var(--muted); }
+  .about { margin: 0; border: none; padding: 0; }
+  .about > summary { cursor: pointer; margin: 0.1em 0 0; border: none; font-variant: normal; list-style: none; }
+  .about > summary::-webkit-details-marker { display: none; }
+  .about > summary::before { content: '▸ '; color: var(--faint); font-size: 0.8em; }
+  .about[open] > summary::before { content: '▾ '; }
+  .about > summary:hover { color: var(--fg); }
   .review-body {
     margin-top: 0.35em;
     font-size: 0.9em;
@@ -386,7 +405,8 @@ const stateValue =
   .shop.owned.search .icon { opacity: 0.65; }
   .shop.owned.missing .icon { opacity: 0.35; }
 
-  /* Public library: green = in the catalog in print, gray = not. */
+  /* Public library: light green = Cobb has it in print, dark
+     green = Smyrna does, gray = neither. */
   .library {
     display: inline-block;
     margin: 0 0.18em;
@@ -394,8 +414,8 @@ const stateValue =
     color: var(--faint);
     text-decoration: none;
   }
-  .library.found { color: #2e8b57; }
-  :root[data-theme='dark'] .library.found { color: #5cc48a; }
+  .library.cobb { color: #92d050; }
+  .library.smyrna { color: #00b151; }
 
   /* Reorder grip: only in the to-read section, faint until the row is hovered. */
   .drag-handle { display: none; }

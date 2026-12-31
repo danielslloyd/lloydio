@@ -1,12 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BookTabs from '../../components/BookTabs.astro';
+import BookRow from '../../components/BookRow.astro';
+import BookTable from '../../components/BookTable.astro';
 import BookViews from '../../components/BookViews.astro';
 import { SHOW_DRAFTS } from '../../lib/site';
 import data from '../../data/childrens-books.json';
+import status from '../../data/childrens-status.json';
 import clusters from '../../data/childrens-clusters.json';
 
 interface ChildrensBook {
+  id: string; // the ASIN, or a slug of the title
   title: string;
   author?: string;
   illustrator?: string;
@@ -24,6 +28,14 @@ interface ChildrensBook {
 }
 const books = data as unknown as ChildrensBook[];
 
+// Saved from owner mode by /api/childrens-books. A book not in it is to-read.
+interface Saved {
+  status?: 'finished';
+  rating?: number;
+  owned?: ('book' | 'audiobook')[];
+}
+const saved = status as Record<string, Saved>;
+
 const themes = [...new Set(books.flatMap((b) => b.themes))].sort();
 
 const credit = (b: ChildrensBook) => {
@@ -32,18 +44,47 @@ const credit = (b: ChildrensBook) => {
 };
 
 // Covers are cut from sheets in public/covers/childrens (N.webp is 1800×2400,
-// N-s.webp half that). Thumbnails fit a 45×60 box, a quarter of a full cell.
-const thumb = ([n, x, y, w, h]: number[]) =>
-  `width:${w / 4}px;height:${h / 4}px;background:url(/covers/childrens/${n}-s.webp) ${-x / 4}px ${-y / 4}px / 450px 600px`;
+// N-s.webp half that). Thumbnails fit the list's cover box.
+const thumb = ([n, x, y, w, h]: number[]) => {
+  const k = Math.min(35 / w, 52 / h);
+  const px = (v: number) => `${+(v * k).toFixed(2)}px`;
+  return `box-sizing:content-box;width:${px(w)};height:${px(h)};background:url(/covers/childrens/${n}-s.webp) ${px(-x)} ${px(-y)} / ${px(1800)} ${px(2400)}`;
+};
 
-// What the map script needs, in the same order as data-book on each <li>.
+// Only the Amazon link is known, so the others are searches (gray icons), as
+// for a new book on My Books.
+const links = (b: ChildrensBook) => {
+  const q = encodeURIComponent([b.title.replace(/:.*$/, ''), (b.author ?? '').split(',')[0]].filter(Boolean).join(' '));
+  return {
+    goodreads: `https://www.goodreads.com/search?q=${q}`,
+    amazon: b.amazon,
+    audible: `https://www.audible.com/search?keywords=${q}`,
+  };
+};
+
+// "Cobb (other edition)" is still Cobb.
+const library = ({ library: l }: ChildrensBook) => {
+  if (!l) return undefined;
+  const [name, note] = l.name.split(/ (?=\()/);
+  return { library: name, url: l.url, title: [`In the ${name} library catalog`, note].filter(Boolean).join(' ') };
+};
+
+const about = (b: ChildrensBook) =>
+  [
+    b.top && 'Top pick',
+    b.ages === 'All ages' ? 'All ages' : `Ages ${b.ages}`,
+    b.format.toLowerCase(),
+    b.like && `if you like ${b.like.join(', ')}`,
+  ].filter(Boolean).join(' · ');
+
+// What the map script needs, by book id.
 const mapData = {
   clusters,
   themes,
   books: books.map((b) => {
     const cluster = clusters.findIndex((c) => c.name === b.cluster);
     if (cluster < 0) throw new Error(`Unknown cluster for ${b.title}: ${b.cluster}`);
-    return [...b.pos, cluster, b.themes.map((t) => themes.indexOf(t)), b.cover ?? 0];
+    return [b.id, ...b.pos, cluster, b.themes.map((t) => themes.indexOf(t)), b.cover ?? 0];
   }),
 };
 ---
@@ -59,30 +100,31 @@ const mapData = {
   {clusters.map(({ name }) => {
     const group = books.filter((b) => b.cluster === name);
     return (
-      <details class="kid-section">
+      <details class="kid-section" open>
         <summary>{name} <span class="count">{group.length}</span></summary>
-        <ul>
+        <BookTable>
           {group.map((b) => (
-              <li data-book={books.indexOf(b)}>
-                {b.cover ? <span class="kid-cover" style={thumb(b.cover)} /> : <span class="kid-cover blank" />}
-                <div class="body">
-                <div class="line">
-                  <span class="title">{b.title}{b.top && <span class="top" title="Top pick"> ★</span>}</span>
-                  <span class="ages">{b.ages === 'All ages' ? 'all ages' : `ages ${b.ages}`}</span>
-                </div>
-                <div class="credit">{credit(b)}</div>
-                {b.note && <div class="note-text">{b.note}</div>}
-                <div class="foot">
-                  <span>{b.format.toLowerCase()}</span>
-                  {b.like && <span>if you like {b.like.join(', ')}</span>}
-                  {b.amazon && <a href={b.amazon}>{b.amazon.includes('/dp/') ? 'Amazon' : 'Amazon search'}</a>}
-                  {/* Owner mode only: local library names hint at where the owner lives. */}
-                  {SHOW_DRAFTS && b.library && <a href={b.library.url}>{b.library.name} library</a>}
-                </div>
-                </div>
-              </li>
+            <BookRow
+              id={b.id}
+              title={b.title}
+              author={credit(b)}
+              status={saved[b.id]?.status ?? 'to-read'}
+              rating={saved[b.id]?.rating}
+              owned={saved[b.id]?.owned}
+              sprite={b.cover && thumb(b.cover)}
+              links={links(b)}
+              library={library(b)}
+              showLibrary={SHOW_DRAFTS}
+              editable={SHOW_DRAFTS}
+              childrens
+            >
+              <Fragment slot="about">
+                {b.note && <div>{b.note}</div>}
+                <div class="facts">{about(b)}</div>
+              </Fragment>
+            </BookRow>
           ))}
-        </ul>
+        </BookTable>
       </details>
     );
   })}
@@ -93,9 +135,6 @@ const mapData = {
 <script src="../../scripts/childrens-books.js"></script>
 
 <style>
-  .kid-cover { flex: none; background-color: var(--surface); }
-  .kid-cover.blank { width: 45px; height: 60px; border: 1px solid var(--border); }
-
   .kid-section { border: none; padding: 0; margin: 1.2rem 0; }
   .kid-section > summary {
     font-size: 1.15rem;
@@ -111,15 +150,5 @@ const mapData = {
   .kid-section[open] > summary::before { content: '▾ '; }
   .count { color: var(--faint); font-size: 0.85rem; }
 
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; gap: 0.8rem; padding: 0.55rem 0; border-bottom: 1px dotted var(--border); line-height: 1.4; }
-  li .kid-cover { align-self: flex-start; margin-top: 0.15rem; }
-  .body { flex: 1; min-width: 0; }
-  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-  .title { font-weight: 600; min-width: 0; }
-  .ages { flex: none; color: var(--muted); font-size: 0.85rem; }
-  .credit { color: var(--muted); font-size: 0.9rem; }
-  .note-text { font-size: 0.92rem; margin-top: 0.15rem; }
-  .foot { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 0.15rem; color: var(--muted); font-size: 0.8rem; }
-  .foot a { color: var(--muted); }
+  .facts { color: var(--muted); }
 </style>

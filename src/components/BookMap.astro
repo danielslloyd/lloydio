@@ -1,7 +1,11 @@
 ---
 // Markup and styles for the book map. The page's own script calls
 // createBookMap (src/scripts/book-map.js) on `.book-map` with its data.
-// The slot is what the side panel says before a book is picked.
+// The default slot is what the side panel says before a book is picked; the
+// slot "side" goes under the panel.
+// The stage is sized to be wholly visible without scrolling: --map-h, set by
+// BookViews.astro, is the room between the top of the map and the window's
+// bottom edge.
 interface Props {
   label?: string;
 }
@@ -17,17 +21,20 @@ const { label = 'Book covers placed by theme. The list view has the same books a
     </div>
     <div class="tip" hidden></div>
   </div>
-  <aside class="panel" aria-live="polite">
-    <button type="button" class="close" aria-label="Close">✕</button>
-    <div class="detail"><slot /></div>
-  </aside>
+  <div class="side">
+    <aside class="panel" aria-live="polite">
+      <button type="button" class="close" aria-label="Close">✕</button>
+      <div class="detail"><slot /></div>
+    </aside>
+    <slot name="side" />
+  </div>
 </div>
 
 <style>
   .book-map { display: grid; gap: 1rem; }
   .book-map button { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); cursor: pointer; }
   .book-map button:hover { border-color: var(--fg); }
-  .stage { position: relative; height: 62vh; min-height: 340px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; touch-action: none; }
+  .stage { position: relative; aspect-ratio: 0.9; max-height: var(--map-h); width: 100%; border: 1px solid var(--border); background: var(--surface); overflow: hidden; touch-action: none; }
   canvas { display: block; width: 100%; height: 100%; cursor: grab; }
   canvas:active { cursor: grabbing; }
   .zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; }
@@ -39,6 +46,7 @@ const { label = 'Book covers placed by theme. The list view has the same books a
   .book-map .close { display: none; float: right; width: 38px; height: 38px; border: none; }
   .panel.open .close { display: block; }
   .panel :global(.copy) { margin-top: 0.7rem; }
+  .panel :global(.map-links) { margin: 0.5rem 0 0; }
   .panel :global(.where) { margin: 0.6rem 0; color: var(--muted); font-size: 0.8rem; }
   .panel :global(h2) { font-size: 0.95rem; margin: 0.8rem 0 0.5rem; }
   .panel :global(.near) { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.4rem; }
@@ -52,10 +60,11 @@ const { label = 'Book covers placed by theme. The list view has the same books a
     .book-map {
       width: min(94vw, 1400px);
       margin-left: calc(50% - min(94vw, 1400px) / 2);
-      grid-template-columns: minmax(0, 1fr) 19rem;
+      grid-template-columns: min(100% - 20rem, var(--map-h) * 1.1) minmax(19rem, 27rem);
+      justify-content: center;
     }
-    .stage { height: min(74vh, 820px); }
-    .panel { max-height: min(74vh, 820px); overflow-y: auto; }
+    .stage { aspect-ratio: 1.1; }
+    .side { max-height: var(--map-h); overflow-y: auto; }
   }
   /* Elsewhere the picked book slides up from the bottom. */
   @media (max-width: 59.99rem) {
