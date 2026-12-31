@@ -85,6 +85,7 @@ const books = defineCollection({
         amazon: z.string().url().optional(),
         audible: z.string().url().optional(),
         goodreads: z.string().url().optional(),
+        thriftbooks: z.string().url().optional(), // work page (/w/…); a search when missing
       })
       .default({}),
     tags: z.array(z.string()).default([]),

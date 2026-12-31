@@ -1,6 +1,7 @@
 ---
 import { formatDate } from '../lib/site';
 import { libraryView, type LibraryResult } from '../lib/library';
+import { thriftbooksSearch } from '../lib/thriftbooks.js';
 
 interface Props {
   id: string;
@@ -17,6 +18,7 @@ interface Props {
     goodreads?: string;
     amazon?: string;
     audible?: string;
+    thriftbooks?: string; // a search when missing
   };
   // Editions already bought: outlines the matching shop icon.
   owned?: ('book' | 'audiobook')[];
@@ -52,8 +54,9 @@ const showStars = status !== 'to-read' && status !== 'reading';
 
 // A "live/specific" link points at one product; a search link just runs a
 // keyword query. Specific links show in brand color, search links are grayed.
-const isSpecific = (url: string, kind: 'goodreads' | 'amazon' | 'audible') => {
+const isSpecific = (url: string, kind: 'goodreads' | 'amazon' | 'audible' | 'thriftbooks') => {
   if (kind === 'goodreads') return url.includes('/book/show/');
+  if (kind === 'thriftbooks') return url.includes('/w/');
   if (kind === 'amazon') return url.includes('/dp/') || url.includes('/gp/');
   // Audiobook edition: audible.com/pd/… or the Amazon "Audible Audio Edition"
   // page (…/dp/…). Anything with a keyword query is just a search.
@@ -83,12 +86,17 @@ const LOGO: Record<string, { viewBox: string; inner: string }> = {
     inner:
       '<path d="M666.66 715.71l666.67-418.69v113.09L666.66 828.84 0 410.11V297.02l666.66 418.69zm-.18-523.5c150.16 0 282.43 76.98 359.89 193.83h-.11l-98.13 61.68c-147.61-197.58-417.65-231.81-604.72-75.96-5.49 4.56-10.79 9.28-16.02 14.05l-.61-.07c77.46-116.67 209.65-193.54 359.7-193.54zm0 192.21c81.75 0 154 40.97 197.53 103.57h-.04l-94.67 59.48c-44.14-61.09-108.44-99.62-180.05-99.62-43.56 0-84.36 14.29-119.64 39.15 43.64-62.04 115.54-102.57 196.88-102.57zm-450.6-168.84c-23.98 19.07-50.72 46.42-71.35 68.25C256.82 111.95 450.94-.01 666.44-.01c218.62 0 410.9 113.06 522.23 284.25v-.04l-101.62 63.61-1.39-2.11C878.8 55.69 490.35-2.81 215.88 215.59z" fill="#f7991c"/>',
   },
+  // The books from the ThriftBooks header logo.
+  thriftbooks: {
+    viewBox: '1 0.5 38.9 43.6',
+    inner: '<path d="M13.68,17.64l1.98-11.89c.1-.4-.2-.79-.59-.89l-7.43-1.29s-.1,0-.1.1l-2.08,12.29,8.22,1.68ZM5.26,17.64L1,42.61s0,.1.1.1l7.43,1.39c.4,0,.69-.3.79-.69l4.16-24.37s-8.22-1.39-8.22-1.39ZM39.84,42.51l-3.37-29.63-6.34.79.59,4.76,2.87-.3.3,2.18-2.87.3,2.68,23.38,5.65-.69c.2,0,.5-.4.5-.79h0ZM15.57,33.89l11.79.2v-1.59h-11.79s0,1.39,0,1.39ZM27.36,36.96v-1.59h-11.79v1.49l11.79.1ZM27.36,44v-5.45l-11.79-.4v5.85h11.79ZM27.36.5v30.72h-11.79l.1-30.42,11.69-.3Z" fill="#008575"/>',
+  },
 };
 
-// Always render all three marks; a book without a link for a given shop shows
+// Always render all four marks; a book without a link for a given shop shows
 // a grayed-out, non-clickable placeholder rather than a gap.
-const shops = (['goodreads', 'amazon', 'audible'] as const).map((k) => {
-  const url = links[k];
+const shops = (['goodreads', 'amazon', 'audible', 'thriftbooks'] as const).map((k) => {
+  const url = links[k] ?? (k === 'thriftbooks' ? thriftbooksSearch({ title, author, amazon: links.amazon }) : undefined);
   return {
     kind: k,
     url: url ?? null,
@@ -106,7 +114,7 @@ const isOwned = (kind: string) => owned.includes(EDITION[kind]);
 
 const lib = showLibrary ? libraryView(library) : null;
 
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const cap = (s: string) => (s === 'thriftbooks' ? 'ThriftBooks' : s[0].toUpperCase() + s.slice(1));
 
 // The owner-mode controls use one combined status+rating value. A rating only
 // applies to finished books, so the option list flattens the two dimensions

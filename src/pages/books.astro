@@ -568,17 +568,18 @@ const offMap = books.length - spots.size;
           // Re-point the cloned shop icons at this book's links, with the
           // same specific-vs-search styling BookRow applies.
           row.querySelectorAll('.book-links .shop').forEach((el) => {
-            const kind = ['goodreads', 'amazon', 'audible'].find((k) => el.classList.contains(k));
+            const kind = ['goodreads', 'amazon', 'audible', 'thriftbooks'].find((k) => el.classList.contains(k));
             const href = entry.links && entry.links[kind];
             const shop = document.createElement(href ? 'a' : 'span');
             for (const at of el.attributes) shop.setAttribute(at.name, at.value);
             shop.innerHTML = el.innerHTML;
             shop.classList.remove('search', 'missing', 'owned');
-            const name = kind[0].toUpperCase() + kind.slice(1);
+            const name = kind === 'thriftbooks' ? 'ThriftBooks' : kind[0].toUpperCase() + kind.slice(1);
             if (href) {
               shop.href = href;
               const specific =
                 kind === 'goodreads' ? href.includes('/book/show/')
+                : kind === 'thriftbooks' ? href.includes('/w/')
                 : kind === 'amazon' ? /\/(dp|gp)\//.test(href)
                 : !/[?&]keywords=|\/search\b/.test(href);
               if (!specific) shop.classList.add('search');

@@ -13,6 +13,8 @@
 // 'high' | 'low' | 'none' ('none' = no title found; caller should queue), or
 // null when no ASIN can be extracted at all.
 
+import { thriftbooksSearch } from '../src/lib/thriftbooks.js';
+
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36';
 
@@ -158,6 +160,7 @@ export function bookLinks({ asin, title, author, goodreads, audible }) {
     amazon: `https://www.amazon.com/dp/${asin}`,
     goodreads: goodreads || `https://www.goodreads.com/search?q=${q}`,
     audible: audible || `https://www.audible.com/search?keywords=${q}`,
+    thriftbooks: thriftbooksSearch({ title, author, amazon: `/dp/${asin}` }),
   };
 }
 

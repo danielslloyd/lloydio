@@ -20,6 +20,7 @@ interface ChildrensBook {
   note?: string;
   like?: string[];
   amazon?: string;
+  thriftbooks?: string;
   library?: { name: string; url: string };
   cluster: string; // a name in childrens-clusters.json
   themes: string[];
@@ -51,13 +52,14 @@ const thumb = ([n, x, y, w, h]: number[]) => {
   return `box-sizing:content-box;width:${px(w)};height:${px(h)};background:url(/covers/childrens/${n}-s.webp) ${px(-x)} ${px(-y)} / ${px(1800)} ${px(2400)}`;
 };
 
-// Only the Amazon link is known, so the others are searches (gray icons), as
-// for a new book on My Books.
+// Goodreads and Audible pages aren't known, so those are searches (gray icons),
+// as for a new book on My Books.
 const links = (b: ChildrensBook) => {
   const q = encodeURIComponent([b.title.replace(/:.*$/, ''), (b.author ?? '').split(',')[0]].filter(Boolean).join(' '));
   return {
     goodreads: `https://www.goodreads.com/search?q=${q}`,
     amazon: b.amazon,
+    thriftbooks: b.thriftbooks,
     audible: `https://www.audible.com/search?keywords=${q}`,
   };
 };

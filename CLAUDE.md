@@ -62,6 +62,12 @@ content stays **per-file**.
   Copied by hand from the owner's private sheet, so sheet edits don't sync.
   This repo is public: never add who a book is for, children's names or ages,
   or notes addressed to the family. Library links render in owner mode only.
+- ThriftBooks icon (both book lists): `thriftbooks` holds the work page
+  (`/w/<slug>/<id>/`), in `links` in `books.yaml` and beside `amazon` in
+  `childrens-books.json`. Books without one get a gray search link
+  (`src/lib/thriftbooks.js`). To find a page, open
+  `thriftbooks.com/browse/?b.search=<ISBN-10>`: it redirects to the book. Slugs
+  can be odd or in another language; the id is what counts.
 - `functions/api/reading.js` — owner-mode "add URL" for `/feed`; commits a
   podcast-tagged note (shared note builder: `functions/_note.js`).
 - `functions/api/capture.js` — Cloudflare Pages Function; commits captures.
