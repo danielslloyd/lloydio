@@ -45,10 +45,10 @@ task is ever recreated, update `FIRE_URL` in `functions/api/feedback.js`.
 
 ## Adding it to a self-hosted app
 
-First in `<head>`:
+In `<head>` (`async`, so the app still loads if the site is unreachable):
 
 ```html
-<script src="https://lloyd.studio/feedback.js"></script>
+<script async src="https://lloyd.studio/feedback.js"></script>
 ```
 
 It does nothing unless the page is on a `*.lloyd.studio` host, so it is safe in
