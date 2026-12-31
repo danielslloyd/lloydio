@@ -38,6 +38,7 @@ export const REPOS = {
   mapdraw: 'mapdraw',
   mathtower: 'Mathtower',
   natac: 'Natac',
+  numberquizzer: 'Numberquizzer',
   paterfamilias: 'Paterfamilias',
   pennycheckers: 'PennyCheckers',
   planerts: 'Planerts',
@@ -77,7 +78,7 @@ export const APPS = [
     blurb: 'Place positive and negative charges to steer 100 particles through the gates.' },
 
   // Learning
-  { group: 'Learning', title: 'Numberquizzer', href: null, // TODO: Netlify address
+  { group: 'Learning', title: 'Numberquizzer', href: '/apps/numberquizzer/',
     blurb: 'Elementary maths and English, drilled and assessed.' },
   { group: 'Learning', title: 'Mathtower', href: '/apps/mathtower/main.html',
     blurb: 'Tower defense where you plot the curves your bombers fly.' },
