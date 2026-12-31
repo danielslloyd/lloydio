@@ -7,7 +7,9 @@
 (() => {
   const script = document.currentScript;
   const { hostname } = location;
-  const local = hostname === 'localhost' || hostname === '127.0.0.1';
+  // This site's own dev server, not a self-hosted app opened on the PC itself:
+  // from there the login on drafts.lloyd.studio can't be used.
+  const local = ['localhost', '127.0.0.1'].includes(hostname) && new URL(script.src).origin === location.origin;
   const owner = hostname === 'drafts.lloyd.studio' || local;
   // Never on the public site, on someone else's copy of an app, or in a frame.
   if (window.top !== window || window.__feedbackBox) return;
