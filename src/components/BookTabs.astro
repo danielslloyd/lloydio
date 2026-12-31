@@ -1,27 +1,39 @@
 ---
-// Sub-tabs shared by the pages under /books.
+// Sub-tabs shared by the pages under /books, with the list / map / both switch
+// (src/scripts/book-views.js) at the end of the row.
 interface Props {
   current: 'mine' | 'childrens';
+  view: 'list' | 'map' | 'both'; // the page's default view
 }
-const { current } = Astro.props;
+const { current, view } = Astro.props;
 const tabs = [
   { key: 'mine', href: '/books', label: 'My Books' },
   { key: 'childrens', href: '/books/childrens', label: "Children's Books" },
 ];
 ---
-<nav class="book-tabs" aria-label="Book lists">
-  {tabs.map((t) => (
-    <a href={t.href} aria-current={t.key === current ? 'page' : undefined}>{t.label}</a>
-  ))}
-</nav>
+<div class="book-tabs">
+  <nav aria-label="Book lists">
+    {tabs.map((t) => (
+      <a href={t.href} aria-current={t.key === current ? 'page' : undefined}>{t.label}</a>
+    ))}
+  </nav>
+  <div class="view-switch" role="group" aria-label="View">
+    {['list', 'map', 'both'].map((v) => (
+      <button type="button" data-view={v} aria-pressed={String(v === view)}>{v}</button>
+    ))}
+  </div>
+</div>
 
 <style>
   .book-tabs {
     display: flex;
-    gap: 1.2rem;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.6rem;
     margin: 0 0 1.4rem;
     border-bottom: 1px solid var(--border);
   }
+  nav { display: flex; gap: 1.2rem; white-space: nowrap; }
   .book-tabs a {
     padding: 0.2rem 0;
     margin-bottom: -1px;
@@ -31,4 +43,20 @@ const tabs = [
   }
   .book-tabs a:hover { color: var(--fg); }
   .book-tabs a[aria-current] { color: var(--fg); border-bottom-color: var(--fg); }
+  .view-switch { display: flex; margin-bottom: 0.3rem; }
+  .view-switch button {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.15rem 0.8rem;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .view-switch button + button { border-left: none; }
+  .view-switch button[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  @media (max-width: 30rem) {
+    nav { gap: 0.8rem; font-size: 0.92rem; }
+    .view-switch button { padding: 0.15rem 0.45rem; font-size: 0.8rem; }
+  }
 </style>

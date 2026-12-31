@@ -6,7 +6,10 @@
 //     books,        // see below; the map keeps this array and reads it live
 //     describe,     // (book, index) => Node[]: what the panel says about a book
 //     litClusters,  // optional () => Set of cluster indexes; empty = all
+//     onPick,       // optional (index) => void: a pick while the map is still
 //   });
+//   map.setStill(true)     whole map, no panning, zooming or panel
+//   map.highlight([3, 7])  bring these books forward and fade the rest; null = off
 //
 // A book is { title, x, y, cluster, cover, on }:
 //   x, y     0–1, left to right and top to bottom
@@ -41,7 +44,7 @@ export function coverEl(cover, width, height, large) {
   return el;
 }
 
-export function createBookMap(root, { books, clusters, describe, litClusters = () => new Set() }) {
+export function createBookMap(root, { books, clusters, describe, litClusters = () => new Set(), onPick }) {
   const q = (sel) => root.querySelector(sel);
   const canvas = q('canvas');
   const ctx = canvas.getContext('2d');
@@ -51,6 +54,8 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
   const intro = Array.from(q('.detail').childNodes);
   let selected = -1;
   let hovered = -1;
+  let still = false;
+  let lit = null; // Set of highlighted book indexes
   let W = 0, H = 0, dpr = 1;
   let T = { s: 1, x: 0, y: 0 };
   let rects = [];
@@ -96,13 +101,14 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
     }
     ctx.globalAlpha = 1;
 
-    const front = (i) => (i === selected ? 2 : i === hovered ? 1 : 0);
+    const lone = lit?.size === 1 ? [...lit][0] : -1;
+    const front = (i) => (lone === i ? 4 : lit?.has(i) ? 3 : i === selected ? 2 : i === hovered ? 1 : 0);
     const order = books.map((_, i) => i).filter((i) => books[i].on !== false)
       .sort((a, b) => front(a) - front(b) || books[a].y - books[b].y);
     rects = [];
-    for (const i of order) {
+    const drawBook = (i) => {
       const b = books[i];
-      const size = base * (front(i) ? 1.9 : 1);
+      const size = base * (lone === i ? 3.4 : i === selected || i === hovered ? 1.9 : 1);
       const c = b.cover;
       // Shape: a sheet crop knows its size; a plain image once it has loaded.
       const small = c && image(c.small ?? c.src);
@@ -110,8 +116,15 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
       let h = size * 1.32;
       let w = (h * cw) / ch;
       if (w > size * 1.9) { h *= (size * 1.9) / w; w = size * 1.9; }
-      const x = toX(b.x) - w / 2, y = toY(b.y) - h / 2;
-      if (x > W || y > H || x + w < 0 || y + h < 0) continue;
+      let x = toX(b.x) - w / 2, y = toY(b.y) - h / 2;
+      if (x > W || y > H || x + w < 0 || y + h < 0) return;
+      if (lone === i) {
+        // Enlarged, so keep it whole at the edges.
+        x = Math.max(5, Math.min(W - w - 5, x));
+        y = Math.max(5, Math.min(H - h - 5, y));
+      }
+      const alpha = lit && !lit.has(i) ? 0.22 : 1;
+      ctx.globalAlpha = alpha;
       ctx.fillStyle = clusterColor(b.cluster);
       ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
       if (small) {
@@ -119,18 +132,19 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
         const k = im.naturalWidth / (c.sheet?.[0] ?? cw);
         ctx.drawImage(im, cx * k, cy * k, cw * k, ch * k, x, y, w, h);
       } else {
-        ctx.globalAlpha = 0.35;
+        ctx.globalAlpha = 0.35 * alpha;
         ctx.fillStyle = bg;
         ctx.fillRect(x, y, w, h);
-        ctx.globalAlpha = 1;
       }
-      if (i === selected) {
+      ctx.globalAlpha = 1;
+      if (i === selected || i === lone) {
         ctx.strokeStyle = fg;
         ctx.lineWidth = 2;
         ctx.strokeRect(x - 4, y - 4, w + 8, h + 8);
       }
       rects.push([i, x - 2, y - 2, w + 4, h + 4]);
-    }
+    };
+    order.forEach((i) => { if (i !== lone) drawBook(i); });
 
     // Cluster names, nudged up or down where two would overlap.
     const fs = Math.round(Math.min(17, Math.max(W < 500 ? 10 : 12, W / 70)));
@@ -139,10 +153,19 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const placed = [];
-    const lit = litClusters();
+    // A highlight inside one cluster needs only that cluster's name.
+    const within = new Set(lit && [...lit].map((i) => books[i].cluster));
+    const labeled = within.size === 1 ? within : litClusters();
     clusters.forEach((c, k) => {
-      if (lit.size && !lit.has(k)) return;
-      const x = toX(c.x), y0 = toY(c.y);
+      if (labeled.size && !labeled.has(k)) return;
+      let x = toX(c.x), y0 = toY(c.y);
+      if (lone >= 0) {
+        // Under the enlarged cover, or over it near the bottom edge.
+        const gap = base * 2.3 + lh * 0.7;
+        x = toX(books[lone].x);
+        y0 = toY(books[lone].y);
+        y0 += y0 + gap + lh / 2 > H ? -gap : gap;
+      }
       if (x < -80 || x > W + 80 || y0 < -20 || y0 > H + 20) return;
       const w = ctx.measureText(c.name).width + 20;
       const cx = T.s === 1 ? Math.min(W - w / 2 - 4, Math.max(w / 2 + 4, x)) : x;
@@ -158,6 +181,7 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
       ctx.fillStyle = fg;
       ctx.fillText(c.name, cx + 2, y + 1);
     });
+    if (lone >= 0 && books[lone].on !== false) drawBook(lone);
   }
 
   function resize() {
@@ -220,13 +244,13 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
   });
   canvas.addEventListener('pointermove', (ev) => {
     if (pointers.has(ev.pointerId)) pointers.set(ev.pointerId, { x: ev.offsetX, y: ev.offsetY });
-    if (pinch && pointers.size === 2) {
+    if (pinch && !still && pointers.size === 2) {
       const [a, b] = [...pointers.values()];
       zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, (pinch.s * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.d / T.s);
     } else if (drag) {
       const dx = ev.offsetX - drag.x, dy = ev.offsetY - drag.y;
       moved = Math.max(moved, Math.hypot(dx, dy));
-      if (moved > 4) { T.x = drag.tx + dx; T.y = drag.ty + dy; hover(-1); redraw(); }
+      if (moved > 4 && !still) { T.x = drag.tx + dx; T.y = drag.ty + dy; hover(-1); redraw(); }
     } else if (ev.pointerType === 'mouse') {
       hover(hit(ev.offsetX, ev.offsetY), ev.offsetX, ev.offsetY);
     }
@@ -236,7 +260,7 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
     if (pointers.size < 2) pinch = null;
     if (ev.type === 'pointerup' && drag && moved <= 4) {
       const i = hit(ev.offsetX, ev.offsetY);
-      if (i >= 0) select(i);
+      if (i >= 0) still ? onPick?.(i) : select(i);
     }
     const [p] = [...pointers.values()];
     drag = p ? { x: p.x, y: p.y, tx: T.x, ty: T.y } : null;
@@ -245,6 +269,7 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
   canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('pointerleave', () => hover(-1));
   canvas.addEventListener('wheel', (ev) => {
+    if (still) return; // let the page scroll
     ev.preventDefault();
     zoomAt(ev.offsetX, ev.offsetY, Math.exp(-ev.deltaY * 0.0018));
   }, { passive: false });
@@ -277,12 +302,24 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
     if (center) centerOn(i);
     redraw();
   }
-  q('.close').addEventListener('click', () => {
+  function close() {
     selected = -1;
     panel.classList.remove('open');
     q('.detail').replaceChildren(...intro);
     redraw();
-  });
+  }
+  q('.close').addEventListener('click', close);
 
-  return { redraw, resize, select };
+  function setStill(on) {
+    if (on === still) return;
+    still = on;
+    T = { s: 1, x: 0, y: 0 };
+    close();
+  }
+  function highlight(indexes) {
+    lit = indexes?.length ? new Set(indexes) : null;
+    redraw();
+  }
+
+  return { redraw, resize, select, setStill, highlight };
 }

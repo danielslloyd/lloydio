@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import BookMap from '../../components/BookMap.astro';
 import BookTabs from '../../components/BookTabs.astro';
+import BookViews from '../../components/BookViews.astro';
 import { SHOW_DRAFTS } from '../../lib/site';
 import data from '../../data/childrens-books.json';
 import clusters from '../../data/childrens-clusters.json';
@@ -11,7 +11,6 @@ interface ChildrensBook {
   author?: string;
   illustrator?: string;
   ages: string; // "4–8", "6+" or "All ages"
-  category: string;
   format: string;
   top?: boolean;
   note?: string;
@@ -25,35 +24,21 @@ interface ChildrensBook {
 }
 const books = data as unknown as ChildrensBook[];
 
-// File order is the list's own order, so categories appear as first seen.
-const categories = [...new Set(books.map((b) => b.category))];
 const themes = [...new Set(books.flatMap((b) => b.themes))].sort();
-const formats = [...new Set(books.map((b) => b.format))].sort();
-
-function ageRange(ages: string): [number, number] {
-  const range = ages.match(/^(\d+)–(\d+)$/);
-  if (range) return [Number(range[1]), Number(range[2])];
-  const from = ages.match(/^(\d+)\+$/);
-  return [from ? Number(from[1]) : 0, 99];
-}
 
 const credit = (b: ChildrensBook) => {
   if (!b.illustrator || b.illustrator === b.author) return b.author ?? '';
   return [b.author, `illustrated by ${b.illustrator}`].filter(Boolean).join(', ');
 };
 
-const searchText = (b: ChildrensBook) =>
-  [b.title, b.author, b.illustrator, b.note, b.cluster, ...b.themes, ...(b.like ?? [])].filter(Boolean).join(' ').toLowerCase();
-
 // Covers are cut from sheets in public/covers/childrens (N.webp is 1800×2400,
 // N-s.webp half that). Thumbnails fit a 45×60 box, a quarter of a full cell.
 const thumb = ([n, x, y, w, h]: number[]) =>
   `width:${w / 4}px;height:${h / 4}px;background:url(/covers/childrens/${n}-s.webp) ${-x / 4}px ${-y / 4}px / 450px 600px`;
 
-// What the map script needs, in the same order as data-i on each <li>.
+// What the map script needs, in the same order as data-book on each <li>.
 const mapData = {
   clusters,
-  categories,
   themes,
   books: books.map((b) => {
     const cluster = clusters.findIndex((c) => c.name === b.cluster);
@@ -64,59 +49,21 @@ const mapData = {
 ---
 <Base title="Children's Books" description="Picture books, read-alouds and early readers worth finding.">
   <h1 class="page-title">Books</h1>
-  <BookTabs current="childrens" />
+  <BookTabs current="childrens" view="map" />
 
-  <div id="kids" data-show="map">
-  <form class="kid-filters" id="kid-filters" role="search">
-    <input type="search" name="q" placeholder="search titles, authors, themes" aria-label="Search" autocomplete="off" />
-    <select name="age" aria-label="Age">
-      <option value="">any age</option>
-      {Array.from({ length: 14 }, (_, i) => i + 1).map((n) => <option value={n}>age {n}</option>)}
-    </select>
-    <select name="format" aria-label="Format">
-      <option value="">any format</option>
-      {formats.map((f) => <option value={f}>{f.toLowerCase()}</option>)}
-    </select>
-    <select name="theme" aria-label="Theme">
-      <option value="">any theme</option>
-      {themes.map((t, i) => <option value={i}>{t}</option>)}
-    </select>
-    <label><input type="checkbox" name="top" /> ★ top picks</label>
-    <label class="list-only">group by
-      <select name="group">
-        <option value="category">category</option>
-        <option value="cluster">cluster</option>
-      </select>
-    </label>
-  </form>
-  <div class="kid-bar">
-    <p role="status"><span id="kid-count">{books.length}</span> books</p>
-    <button type="button" id="kid-clear" hidden>clear filters</button>
-    <div class="views" role="group" aria-label="View">
-      <button type="button" data-view="map" aria-pressed="true">map</button>
-      <button type="button" data-view="list" aria-pressed="false">list</button>
-    </div>
-  </div>
-
-  <div class="map-only">
-    <BookMap>
-      <p>Books that share themes, settings or style sit close together. Pick a cover to see the book and its nearest neighbors.</p>
-      <p>Drag to move, scroll or pinch to zoom.</p>
-    </BookMap>
-  </div>
-  <div class="kid-chips" id="kid-chips" role="group" aria-label="Clusters"></div>
-
-  <div id="kid-list" class="list-only">
-  {categories.map((category) => {
-    const group = books.filter((b) => b.category === category);
+  <BookViews view="map">
+  <Fragment slot="intro">
+    <p>Books that share themes, settings or style sit close together. Pick a cover to see the book and its nearest neighbors.</p>
+    <p>Drag to move, scroll or pinch to zoom.</p>
+  </Fragment>
+  {clusters.map(({ name }) => {
+    const group = books.filter((b) => b.cluster === name);
     return (
       <details class="kid-section">
-        <summary>{category} <span class="count">{group.length}</span></summary>
+        <summary>{name} <span class="count">{group.length}</span></summary>
         <ul>
-          {group.map((b) => {
-            const [min, max] = ageRange(b.ages);
-            return (
-              <li data-i={books.indexOf(b)} data-category={b.category} data-min={min} data-max={max} data-format={b.format} data-top={b.top ? '1' : undefined} data-text={searchText(b)}>
+          {group.map((b) => (
+              <li data-book={books.indexOf(b)}>
                 {b.cover ? <span class="kid-cover" style={thumb(b.cover)} /> : <span class="kid-cover blank" />}
                 <div class="body">
                 <div class="line">
@@ -134,49 +81,20 @@ const mapData = {
                 </div>
                 </div>
               </li>
-            );
-          })}
+          ))}
         </ul>
       </details>
     );
   })}
-  </div>
-  <p id="kid-none" hidden>No books match. Try a different age or theme.</p>
-  </div>
+  </BookViews>
   <script type="application/json" id="kid-data" is:inline set:html={JSON.stringify(mapData).replace(/</g, '\\u003c')} />
 </Base>
 
 <script src="../../scripts/childrens-books.js"></script>
 
 <style>
-  .kid-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-  .kid-filters input[type='search'] { flex: 1 1 14rem; width: auto; min-width: 0; }
-  .kid-filters select { width: auto; }
-  .kid-filters label { margin: 0; white-space: nowrap; font-variant: normal; font-size: 0.95rem; }
-  .kid-filters input[type='checkbox'] { width: auto; }
-  .kid-filters label select { margin-left: 0.3rem; }
-  #kids[data-show='map'] .list-only,
-  #kids[data-show='list'] .map-only { display: none; }
-
-  .kid-bar { display: flex; align-items: center; gap: 1rem; margin: 0.6rem 0; color: var(--muted); font-size: 0.85rem; }
-  .kid-bar p { margin: 0; }
-  #kids button { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); cursor: pointer; }
-  #kids button:hover { border-color: var(--fg); }
-  #kids #kid-clear { border: none; padding: 0; color: var(--muted); text-decoration: underline; }
-  .views { display: flex; margin-left: auto; }
-  #kids .views button { padding: 0.25rem 0.9rem; }
-  #kids .views button + button { border-left: none; }
-  #kids .views button[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-
   .kid-cover { flex: none; background-color: var(--surface); }
   .kid-cover.blank { width: 45px; height: 60px; border: 1px solid var(--border); }
-
-  .kid-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
-  #kids .kid-chips :global(button) { font: inherit; font-size: 0.82rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); padding: 0.25rem 0.6rem; cursor: pointer; }
-  #kids .kid-chips :global(button[aria-pressed='true']) { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
-  .kid-chips :global(.dim) { opacity: 0.45; }
-  .kid-chips :global(i) { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.4em; }
-  .kid-chips :global(small) { color: var(--muted); }
 
   .kid-section { border: none; padding: 0; margin: 1.2rem 0; }
   .kid-section > summary {
@@ -195,7 +113,6 @@ const mapData = {
 
   ul { list-style: none; margin: 0; padding: 0; }
   li { display: flex; gap: 0.8rem; padding: 0.55rem 0; border-bottom: 1px dotted var(--border); line-height: 1.4; }
-  li[hidden] { display: none; }
   li .kid-cover { align-self: flex-start; margin-top: 0.15rem; }
   .body { flex: 1; min-width: 0; }
   .line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }

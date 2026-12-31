@@ -1,0 +1,112 @@
+// The list / map / both switch on the pages under /books, and what ties the
+// list to the map: hovering a book or a section heading lights it up on the
+// map, and picking a cover in the "both" view jumps to the book in the list.
+// Markup and styles: BookViews.astro; the switch itself is in BookTabs.astro.
+import { createBookMap, clusterColor } from './book-map.js';
+
+const VIEWS = ['list', 'map', 'both'];
+
+/**
+ * key       localStorage name for the visitor's choice
+ * load      () => { books, clusters }, called when a map is first shown. Each
+ *           book has what book-map.js needs plus `el`, its element in the list.
+ * describe  see book-map.js
+ */
+export function setupBookViews({ key, load, describe }) {
+  const root = document.querySelector('.book-views');
+  const list = root.querySelector('.list-pane');
+  const tabs = Array.from(document.querySelectorAll('.view-switch [data-view]'));
+  const picked = new Set(); // clusters lit up from the chips (map view)
+  let view = root.dataset.show;
+  let books = [];
+  let indexOf = new Map(); // list element → book index
+  let map = null;
+
+  function build() {
+    const data = load();
+    books = data.books;
+    indexOf = new Map(books.map((b, i) => [b.el, i]));
+    map = createBookMap(root.querySelector('.book-map'), {
+      clusters: data.clusters, books, describe, litClusters: () => (view === 'map' ? picked : new Set()), onPick: jump,
+    });
+    data.clusters.forEach((c, k) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.setAttribute('aria-pressed', 'false');
+      const swatch = document.createElement('i');
+      swatch.style.background = clusterColor(k);
+      const count = document.createElement('small');
+      count.textContent = books.filter((b) => b.cluster === k).length;
+      chip.append(swatch, c.name + ' ', count);
+      chip.addEventListener('click', () => {
+        if (!picked.delete(k)) picked.add(k);
+        chip.setAttribute('aria-pressed', picked.has(k));
+        refresh();
+      });
+      root.querySelector('.map-chips').append(chip);
+    });
+  }
+
+  // Rows can leave the list while the page is open (owner mode).
+  function refresh() {
+    for (const b of books) b.on = b.el.isConnected && (view !== 'map' || !picked.size || picked.has(b.cluster));
+    map.redraw();
+  }
+
+  function show(next) {
+    view = next;
+    root.dataset.show = view;
+    tabs.forEach((t) => t.setAttribute('aria-pressed', t.dataset.view === view));
+    if (view === 'list') return;
+    if (!map) build();
+    map.setStill(view === 'both');
+    map.resize();
+    refresh();
+  }
+
+  /* ---- list → map ---- */
+  let lit = null;
+  function light(ev) {
+    if (view !== 'both') return;
+    const summary = ev.target.closest('summary');
+    const section = summary?.parentElement;
+    const item = ev.target.closest('[data-book]');
+    const over = item ?? (section?.querySelector('[data-book]') ? summary : null);
+    if (over === lit) return;
+    lit = over;
+    if (item) map.highlight(indexOf.has(item) ? [indexOf.get(item)] : null);
+    else if (over) map.highlight(Array.from(section.querySelectorAll('[data-book]'), (el) => indexOf.get(el)).filter((i) => i !== undefined));
+    else map.highlight(null);
+  }
+  function unlight() {
+    lit = null;
+    map?.highlight(null);
+  }
+  list.addEventListener('mouseover', light);
+  list.addEventListener('focusin', light);
+  list.addEventListener('mouseleave', unlight);
+
+  /* ---- map → list ---- */
+  function jump(i) {
+    const { el } = books[i];
+    const section = el.closest('details');
+    if (section) section.open = true;
+    el.scrollIntoView({ block: 'center' });
+    list.querySelectorAll('.jumped').forEach((o) => o.classList.remove('jumped'));
+    el.classList.add('jumped');
+    lit = el;
+    map.highlight([i]);
+    setTimeout(() => el.classList.remove('jumped'), 2500);
+  }
+
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    unlight();
+    show(t.dataset.view);
+    try { localStorage.setItem(key, view); } catch {}
+  }));
+  try {
+    const saved = localStorage.getItem(key);
+    if (VIEWS.includes(saved)) view = saved;
+  } catch {}
+  show(view);
+}
