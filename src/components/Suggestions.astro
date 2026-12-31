@@ -1,9 +1,9 @@
 ---
-// Owner-mode list of book suggestions from visitors, on /inbox. Loaded in the
+// Owner-mode list of suggestions from visitors, on /inbox. Loaded in the
 // browser from the private database: never build this data into the page.
 ---
 <section id="suggestions">
-  <h2>Book suggestions</h2>
+  <h2>Suggestions</h2>
   <p class="meta"><span class="sg-summary"></span> <button type="button" class="sg-toggle" hidden></button></p>
   <div class="sg-list"></div>
 </section>
@@ -13,8 +13,8 @@
 <style is:global>
   .sg-who, .sg-from { font-size: 0.85rem; color: var(--muted); }
   .sg-who strong { color: var(--fg); }
-  .sg-book, .sg-note { overflow-wrap: anywhere; }
-  .sg-note { white-space: pre-wrap; color: var(--muted); }
+  .sg-book, .sg-note { overflow-wrap: anywhere; white-space: pre-wrap; }
+  .sg-note { color: var(--muted); }
   .sg-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; margin-top: 0.4rem; }
   .sg-act, .sg-toggle, .sg-device {
     font: inherit; font-size: 0.85rem; color: var(--fg); background: none;

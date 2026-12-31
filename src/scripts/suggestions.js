@@ -1,4 +1,4 @@
-// Owner-mode book suggestions on /inbox (src/components/Suggestions.astro).
+// Owner-mode suggestions on /inbox (src/components/Suggestions.astro).
 // Everything shown here was typed by strangers: text goes in via textContent,
 // and links only if they parse as http(s).
 const root = document.getElementById('suggestions');
@@ -77,7 +77,7 @@ function card(s) {
   const picks = el('div', 'sg-picks');
 
   const who = el('div', 'sg-who');
-  who.append(el('strong', '', s.name), ` · ${new Date(s.created_at).toLocaleString()}`);
+  who.append(el('span', 'draft-chip', s.kind.replace('childrens-', "children's ")), ' ', el('strong', '', s.name), ` · ${new Date(s.created_at).toLocaleString()}`);
   if (s.status !== 'new') who.append(` · ${s.status}`);
 
   const from = el('div', 'sg-from', `IP ${s.ip} · `);
@@ -121,8 +121,13 @@ function card(s) {
     });
 
   if (s.status === 'new') {
-    if (link) button('add to to-read', () => add({ url: link.href }));
-    button(link ? 'search instead' : 'find and add', () => showSearch(s, link, picks, run, say, add));
+    // Only books have somewhere to go in one click; the rest are filed by hand.
+    if (s.kind === 'book') {
+      if (link) button('add to to-read', () => add({ url: link.href }));
+      button(link ? 'search instead' : 'find and add', () => showSearch(s, link, picks, run, say, add));
+    } else {
+      button('done', () => mark('done', 'done'));
+    }
     button('dismiss', () => mark('dismissed', 'dismissed'));
   } else {
     button('move back to new', () => mark('new', 'moved back'));

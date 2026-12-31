@@ -1,4 +1,4 @@
-// Storage for the public "suggest a book" box (D1 binding SUGGESTIONS_DB).
+// Storage for the public suggestion box (D1 binding SUGGESTIONS_DB).
 //
 // Suggestions carry names, IPs and device ids, and this repo is public, so they
 // live only in D1 — never in a commit, commit message or build output.
@@ -26,6 +26,13 @@ export async function openDb(env) {
   const db = env.SUGGESTIONS_DB;
   if (!ready) {
     await db.batch(SCHEMA.map((sql) => db.prepare(sql)));
+    // Added after the box went live as books only; older rows are all books.
+    // (`book` holds the main text whatever the kind.)
+    try {
+      await db.prepare("ALTER TABLE suggestions ADD COLUMN kind TEXT NOT NULL DEFAULT 'book'").run();
+    } catch (e) {
+      if (!/duplicate column/i.test(String(e.message))) throw e;
+    }
     ready = true;
   }
   return db;

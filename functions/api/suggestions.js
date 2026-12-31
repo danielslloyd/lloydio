@@ -1,8 +1,8 @@
 // Cloudflare Pages Function: POST /api/suggestions — owner-only inbox for the
-// public "suggest a book" box (src/scripts/suggestions.js on /inbox).
+// public suggestion box (src/scripts/suggestions.js on /inbox).
 //
 //   { action: 'list', handled? }     new suggestions, or the last 200 handled
-//   { action: 'set', id, status }    status: new | added | dismissed
+//   { action: 'set', id, status }    status: new | added | done | dismissed
 //   { action: 'delete', id }         erase one for good (name, IP and all)
 //   { action: 'label', device, label }  name a device; '' clears it
 //
@@ -24,7 +24,7 @@ export async function onRequestPost({ request, env }) {
     if (body.action === 'list') {
       const { results } = await db
         .prepare(
-          `SELECT s.id, s.created_at, s.name, s.book, s.note, s.ip, s.device_id, s.status,
+          `SELECT s.id, s.created_at, s.name, s.kind, s.book, s.note, s.ip, s.device_id, s.status,
                   COALESCE(d.label, '') AS label
            FROM suggestions s LEFT JOIN devices d ON d.id = s.device_id
            WHERE ${body.handled === true ? "s.status <> 'new'" : "s.status = 'new'"}
@@ -49,7 +49,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!Number.isInteger(body.id)) return reply({ error: 'bad id' }, 400);
     let res;
-    if (body.action === 'set' && ['new', 'added', 'dismissed'].includes(body.status)) {
+    if (body.action === 'set' && ['new', 'added', 'done', 'dismissed'].includes(body.status)) {
       res = await db.prepare('UPDATE suggestions SET status = ?2 WHERE id = ?1').bind(body.id, body.status).run();
     } else if (body.action === 'delete') {
       res = await db.prepare('DELETE FROM suggestions WHERE id = ?1').bind(body.id).run();

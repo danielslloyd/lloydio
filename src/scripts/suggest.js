@@ -1,4 +1,4 @@
-// The public "suggest a book" form (src/components/SuggestBook.astro).
+// The public suggestion form (src/components/SuggestBox.astro).
 const $ = (id) => document.getElementById(id);
 const dialog = $('suggest-dialog');
 const form = $('suggest-form');

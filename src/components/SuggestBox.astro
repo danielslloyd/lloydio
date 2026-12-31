@@ -1,17 +1,21 @@
 ---
-// "Suggest a book" button + form, on every page of the public site (Base.astro).
+// "Suggest a ..." button + form, on every page of the public site (Base.astro).
+// The title fits the page: src/data/suggest-kinds.js.
 // Hidden until /api/suggest says the database and Turnstile keys are set up.
 // Suggestions go to a private database, reviewed on the owner's /inbox.
+import { suggestFor } from '../data/suggest-kinds.js';
+const { kind, title, label } = suggestFor(new URL(Astro.request.url).pathname);
 ---
-<button type="button" id="suggest-open" class="suggest-open" hidden>Suggest a book</button>
+<button type="button" id="suggest-open" class="suggest-open" hidden>{title}</button>
 <dialog id="suggest-dialog" class="suggest-dialog" aria-labelledby="suggest-title">
   <form id="suggest-form">
-    <h2 id="suggest-title">Suggest a book</h2>
+    <input type="hidden" name="kind" value={kind} />
+    <h2 id="suggest-title">{title}</h2>
     <label for="suggest-name">your name</label>
     <input id="suggest-name" name="name" required maxlength="80" autocomplete="name" />
-    <label for="suggest-book">book (link or title)</label>
-    <input id="suggest-book" name="book" required maxlength="1000" autocomplete="off" />
-    <label for="suggest-note">note (optional)</label>
+    <label for="suggest-book">{label}</label>
+    <textarea id="suggest-book" name="book" rows="2" required maxlength="2000"></textarea>
+    <label for="suggest-note">comment (optional)</label>
     <textarea id="suggest-note" name="note" rows="3" maxlength="2000"></textarea>
     <div class="suggest-extra" aria-hidden="true">
       <label for="suggest-extra">leave this empty</label>

@@ -1,10 +1,11 @@
-# Book suggestion box
+# Suggestion box
 
-Visitors press **Suggest a book** (every page of lloyd.studio; not the games
+Visitors press **Suggest a book**, **a quote**, **an episode**… (every page of lloyd.studio; not the games
 under `/apps/<slug>/`, which are separate sites) and send a name, a link or
-title, and an optional note. Dan reviews them on
-[drafts.lloyd.studio/inbox](https://drafts.lloyd.studio/inbox): add to to-read,
-dismiss, or name the device. Nothing is published until it's added.
+text, and an optional comment. The wording and the kind saved follow the page:
+`src/data/suggest-kinds.js`. Dan reviews them on
+[drafts.lloyd.studio/inbox](https://drafts.lloyd.studio/inbox): add a book to to-read,
+mark anything else done, dismiss it, or name the device. Nothing is published until it's added.
 
 Suggestions hold names and IP addresses, so they live in a private Cloudflare
 D1 database. **Never commit them: this repo is public.** Adding a book commits
@@ -12,13 +13,13 @@ only the book (or, for a link that can't be read, the link).
 
 | piece | file |
 | --- | --- |
-| button + form | `src/components/SuggestBook.astro`, `src/scripts/suggest.js` |
+| button + form | `src/components/SuggestBox.astro`, `src/scripts/suggest.js` |
 | public endpoint | `functions/api/suggest.js` |
 | owner inbox | `src/components/Suggestions.astro`, `src/scripts/suggestions.js` |
 | owner endpoint | `functions/api/suggestions.js` |
 | tables, shared helpers | `functions/_suggestions.js` |
 
-## Setup
+## Setup (done 2026-12-31)
 
 The button stays hidden until all of this is in place. Everything is on
 Cloudflare's free plan.

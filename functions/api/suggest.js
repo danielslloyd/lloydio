@@ -1,8 +1,8 @@
-// Cloudflare Pages Function: /api/suggest — the public "suggest a book" box
-// (src/components/SuggestBook.astro).
+// Cloudflare Pages Function: /api/suggest — the public suggestion box
+// (src/components/SuggestBox.astro). What it asks for depends on the page.
 //
 //   GET  → { enabled, siteKey }; the button stays hidden until enabled
-//   POST { name, book, note, token, extra } → saves one suggestion to D1
+//   POST { kind, name, book, note, token, extra } → saves one suggestion to D1
 //
 // Nothing here is published: the owner reviews suggestions on /inbox
 // (functions/api/suggestions.js).
@@ -13,6 +13,7 @@
 //   TURNSTILE_SECRET_KEY — its secret key
 
 import { openDb, reply, readJson, ipKey } from '../_suggestions.js';
+import { SUGGEST_KINDS } from '../../src/data/suggest-kinds.js';
 
 const COOKIE = 'lloydio_device';
 const COOKIE_AGE = 400 * 24 * 60 * 60; // the longest browsers allow
@@ -39,11 +40,14 @@ export async function onRequestPost({ request, env }) {
   if (body.extra) return reply({ error: 'Could not send that.' }, 400);
 
   const name = line(body.name);
-  const book = line(body.book);
-  const note = typeof body.note === 'string' ? body.note.trim() : '';
+  const book = text(body.book); // the main text, whatever the kind
+  const note = text(body.note);
+  // Pages cached from before kinds existed send none; they only took books.
+  const kind = body.kind === undefined ? 'book' : body.kind;
+  if (!SUGGEST_KINDS.some((k) => k.kind === kind)) return reply({ error: 'Bad request.' }, 400);
   if (!name) return reply({ error: 'Please add your name.' }, 400);
-  if (!book) return reply({ error: 'Please add a book: a link or a title.' }, 400);
-  if (name.length > 80 || book.length > 1000 || note.length > 2000) {
+  if (!book) return reply({ error: 'Please add your suggestion.' }, 400);
+  if (name.length > 80 || book.length > 2000 || note.length > 2000) {
     return reply({ error: 'That is too long.' }, 400);
   }
 
@@ -60,13 +64,13 @@ export async function onRequestPost({ request, env }) {
     // Checked and written in one statement, so parallel posts can't slip past.
     const res = await db
       .prepare(
-        `INSERT INTO suggestions (created_at, name, book, note, ip, ip_key, device_id)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7
+        `INSERT INTO suggestions (created_at, name, book, note, ip, ip_key, device_id, kind)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?13
          WHERE (SELECT COUNT(*) FROM suggestions WHERE ip_key = ?6 AND created_at > ?8) < ?10
            AND (SELECT COUNT(*) FROM suggestions WHERE ip_key = ?6 AND created_at > ?9) < ?11
            AND (SELECT COUNT(*) FROM suggestions WHERE created_at > ?9) < ?12`
       )
-      .bind(now, name, book, note, ip, key, device, now - HOUR, now - 24 * HOUR, PER_IP_HOUR, PER_IP_DAY, ALL_PER_DAY)
+      .bind(now, name, book, note, ip, key, device, now - HOUR, now - 24 * HOUR, PER_IP_HOUR, PER_IP_DAY, ALL_PER_DAY, kind)
       .run();
     if (!res.meta.changes) return reply({ error: 'Too many suggestions for now. Please try later.' }, 429);
   } catch (e) {
@@ -79,6 +83,7 @@ export async function onRequestPost({ request, env }) {
   });
 }
 
+const text = (v) => (typeof v === 'string' ? v.trim() : '');
 const line = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '');
 
 function readDevice(request) {
