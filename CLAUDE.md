@@ -84,6 +84,9 @@ content stays **per-file**.
   `src/data/suggest-kinds.js`) and its review list on
   `/inbox`. Data (names, IPs, device ids) lives only in the D1 database
   `SUGGESTIONS_DB`: never commit it. Setup and details: `docs/SUGGESTIONS.md`.
+- `public/feedback.js` + `functions/api/feedback.js` — the owner's feedback box
+  (drafts pages, games, self-hosted apps); each note starts a Claude thread.
+  Screenshots live only in D1. Details: `docs/FEEDBACK.md`.
 - `src/data/apps.js` — the `/apps` list (built-in tools, games, self-hosted
   tools). `drafts: true` hides an entry outside owner mode. Games are GitHub
   Pages project sites served at `/apps/<slug>/` by

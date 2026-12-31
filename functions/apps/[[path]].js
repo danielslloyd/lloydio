@@ -4,6 +4,9 @@
 //
 // Anything that isn't a game slug (/apps, /apps/pomodoro, ...) falls through to
 // the static site. Games marked `drafts: true` 404 on the public site.
+//
+// In owner mode, pages opened in a tab also get the feedback box
+// (public/feedback.js, docs/FEEDBACK.md). Everything else passes unchanged.
 
 import { REPOS, GAME_ORIGIN, publicSlugs } from '../../src/data/apps.js';
 
@@ -36,9 +39,15 @@ export async function onRequest(context) {
     return Response.redirect(`${url.origin}/apps/${slug}/${url.search}`, 301);
   }
 
+  // Only whole pages: not frames, nor HTML a game fetches for itself.
+  const addBox = ownerMode(url, env) && request.method === 'GET' && request.headers.get('sec-fetch-dest') === 'document';
+
   const upstream = `${GAME_ORIGIN}/${repo}/${rest.join('/')}${url.search}`;
   const fwd = new Headers();
-  for (const h of ['accept', 'accept-language', 'if-none-match', 'if-modified-since', 'range']) {
+  const pass = ['accept', 'accept-language'];
+  // A "not modified" or partial answer would leave nothing to add the box to.
+  if (!addBox) pass.push('if-none-match', 'if-modified-since', 'range');
+  for (const h of pass) {
     const v = request.headers.get(h);
     if (v) fwd.set(h, v);
   }
@@ -80,5 +89,30 @@ export async function onRequest(context) {
     }
   }
 
-  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  const boxed = addBox && res.ok && /^text\/html\b/i.test(headers.get('content-type') || '');
+  if (!boxed) return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  headers.delete('etag'); // they describe the page without the box
+  headers.delete('last-modified');
+  return withFeedbackBox(new Response(res.body, { status: res.status, statusText: res.statusText, headers }));
+}
+
+// First in <head>, so the box can keep its keystrokes from the game's own
+// listeners. Pages with no <head> tag get it at the end.
+function withFeedbackBox(res) {
+  const tag = '<script src="/feedback.js"></script>';
+  let added = false;
+  return new HTMLRewriter()
+    .on('head', {
+      element(el) {
+        if (added) return;
+        el.prepend(tag, { html: true });
+        added = true;
+      },
+    })
+    .onDocument({
+      end(end) {
+        if (!added) end.append(tag, { html: true });
+      },
+    })
+    .transform(res);
 }
