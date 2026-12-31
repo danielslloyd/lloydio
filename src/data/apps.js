@@ -36,6 +36,7 @@ export const REPOS = {
   grahampunchesliam: 'Grahampunchesliam',
   isolines: 'Isolines',
   mapdraw: 'mapdraw',
+  mathtower: 'Mathtower',
   natac: 'Natac',
   paterfamilias: 'Paterfamilias',
   pennycheckers: 'PennyCheckers',
@@ -61,7 +62,7 @@ export const APPS = [
 
   // Quick games
   { group: 'Quick games', title: 'Bugtower', href: '/apps/bugtower/main.html',
-    blurb: 'Defend the core from bug swarms with math. Hit the same spot twice and they start routing around it.' },
+    blurb: 'Drill wells and hold off a bug swarm that routes around its own dead.' },
   { group: 'Quick games', title: 'Graham Throws Veggies at Liam', href: '/apps/grahampunchesliam/BugKillerTD_0_1_9.html',
     blurb: 'Tower defense, with vegetables.' },
   { group: 'Quick games', title: 'Space Flier', href: '/apps/spaceflier/',
@@ -78,6 +79,8 @@ export const APPS = [
   // Learning
   { group: 'Learning', title: 'Numberquizzer', href: null, // TODO: Netlify address
     blurb: 'Elementary maths and English, drilled and assessed.' },
+  { group: 'Learning', title: 'Mathtower', href: null, // TODO: '/apps/mathtower/main.html' once GitHub Pages is on
+    blurb: 'Tower defense where you plot the curves your bombers fly.' },
   { group: 'Learning', title: 'Geoquiz', href: '/apps/geoquiz/',
     blurb: 'Twenty-odd geography quizzes on a 3D globe and regional maps.' },
   { group: 'Learning', title: 'Vocabulary', href: '/apps/sandbox/Vocab/',
