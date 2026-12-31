@@ -57,7 +57,7 @@ content stays **per-file**.
   are saved by it to `src/data/childrens-status.json`
   (`functions/api/childrens-books.js`). The page script is `src/scripts/childrens-books.js`. It uses each book's `cluster`,
   `themes`, `pos` and `cover`, precomputed in the owner's "Book map" artifact;
-  a new book needs those fields too. Cluster labels: `childrens-clusters.json`;
+  a new book needs those fields too (`cover` can be an image URL). Cluster labels: `childrens-clusters.json`;
   cover sheets: `public/covers/childrens/`.
   Copied by hand from the owner's private sheet, so sheet edits don't sync.
   This repo is public: never add who a book is for, children's names or ages,

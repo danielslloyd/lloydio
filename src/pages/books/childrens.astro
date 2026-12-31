@@ -24,7 +24,7 @@ interface ChildrensBook {
   cluster: string; // a name in childrens-clusters.json
   themes: string[];
   pos: [number, number]; // place on the map, 0–1
-  cover?: [number, number, number, number, number]; // sheet, x, y, w, h
+  cover?: string | [number, number, number, number, number]; // image URL, or sheet, x, y, w, h
 }
 const books = data as unknown as ChildrensBook[];
 
@@ -111,7 +111,8 @@ const mapData = {
               status={saved[b.id]?.status ?? 'to-read'}
               rating={saved[b.id]?.rating}
               owned={saved[b.id]?.owned}
-              sprite={b.cover && thumb(b.cover)}
+              cover={typeof b.cover === 'string' ? b.cover : undefined}
+              sprite={Array.isArray(b.cover) ? thumb(b.cover) : undefined}
               links={links(b)}
               library={library(b)}
               showLibrary={SHOW_DRAFTS}

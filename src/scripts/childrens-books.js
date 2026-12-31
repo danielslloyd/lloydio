@@ -5,6 +5,12 @@ import { setupBookViews, describeRow } from './book-views.js';
 
 const data = JSON.parse(document.getElementById('kid-data').textContent);
 const sheet = (n) => `/covers/childrens/${n}.webp`;
+// A cover is a cut from a sheet or, for books added later, an image URL.
+// Amazon's and Open Library's have a small version by name.
+const image = (c) =>
+  typeof c === 'string'
+    ? { src: c, small: c.replace('_SCLZZZZZZZ_', '_SCMZZZZZZZ_').replace(/-L\.jpg$/, '-M.jpg') }
+    : { src: sheet(c[0]), small: sheet(`${c[0]}-s`), crop: c.slice(1), sheet: [1800, 2400] };
 
 setupBookViews({
   key: 'kids-view',
@@ -17,7 +23,7 @@ setupBookViews({
         return {
           x, y, cluster, themes, el, on: true,
           title: el.querySelector('.title').textContent,
-          cover: cover ? { src: sheet(cover[0]), small: sheet(`${cover[0]}-s`), crop: cover.slice(1), sheet: [1800, 2400] } : null,
+          cover: cover ? image(cover) : null,
         };
       }),
     };
