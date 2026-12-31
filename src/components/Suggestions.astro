@@ -1,0 +1,34 @@
+---
+// Owner-mode list of book suggestions from visitors, on /inbox. Loaded in the
+// browser from the private database: never build this data into the page.
+---
+<section id="suggestions">
+  <h2>Book suggestions</h2>
+  <p class="meta"><span class="sg-summary"></span> <button type="button" class="sg-toggle" hidden></button></p>
+  <div class="sg-list"></div>
+</section>
+
+<script src="../scripts/suggestions.js"></script>
+
+<style is:global>
+  .sg-who, .sg-from { font-size: 0.85rem; color: var(--muted); }
+  .sg-who strong { color: var(--fg); }
+  .sg-book, .sg-note { overflow-wrap: anywhere; }
+  .sg-note { white-space: pre-wrap; color: var(--muted); }
+  .sg-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; margin-top: 0.4rem; }
+  .sg-act, .sg-toggle, .sg-device {
+    font: inherit; font-size: 0.85rem; color: var(--fg); background: none;
+    border: 1px solid var(--border); padding: 0.1rem 0.5rem; cursor: pointer;
+  }
+  .sg-device { border: 0; padding: 0; color: inherit; text-decoration: underline dotted; }
+  .sg-act:hover, .sg-pick:hover { border-color: var(--fg); }
+  .sg-msg { font-size: 0.85rem; color: var(--muted); }
+  .sg-done { opacity: 0.6; }
+  .sg-search { display: flex; gap: 0.5rem; margin: 0.6rem 0; }
+  .sg-pick {
+    display: flex; gap: 0.6rem; width: 100%; text-align: left; font: inherit; font-size: 0.9rem;
+    color: var(--fg); background: none; border: 1px solid var(--border); padding: 0.4rem; margin-top: 0.3rem; cursor: pointer;
+  }
+  .sg-pick img { width: 2.2rem; object-fit: contain; }
+  .sg-pick small { display: block; color: var(--muted); }
+</style>

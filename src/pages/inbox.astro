@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import NoteCard from '../components/NoteCard.astro';
+import Suggestions from '../components/Suggestions.astro';
 import { getCollection } from 'astro:content';
 import { SHOW_DRAFTS } from '../lib/site';
 
@@ -10,6 +11,8 @@ const inbox = (
 ---
 <Base title="Inbox" article={true}>
   <h1 class="page-title">Inbox</h1>
+  {SHOW_DRAFTS && <Suggestions />}
+  {SHOW_DRAFTS && <h2>Notes</h2>}
   <p class="meta">
     {inbox.length} unprocessed item{inbox.length === 1 ? '' : 's'} · run the
     <code>process-inbox</code> skill (or <code>node scripts/inbox.mjs</code>) to work through them

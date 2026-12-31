@@ -73,6 +73,10 @@ content stays **per-file**.
   Draft rows also get **clean up** (`search` → pick one → `replace`): up to 10
   listings from Open Library (print; ISBN-10 = ASIN) + Audible's catalog API
   (audiobooks; authors vs narrators), since Amazon blocks automated search.
+- `functions/api/suggest.js` (public) + `functions/api/suggestions.js` (owner) —
+  the "suggest a book" box on every public page and its review list on
+  `/inbox`. Data (names, IPs, device ids) lives only in the D1 database
+  `SUGGESTIONS_DB`: never commit it. Setup and details: `docs/SUGGESTIONS.md`.
 - `src/data/apps.js` — the `/apps` list (built-in tools, games, self-hosted
   tools). `drafts: true` hides an entry outside owner mode. Games are GitHub
   Pages project sites served at `/apps/<slug>/` by

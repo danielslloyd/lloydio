@@ -1,0 +1,68 @@
+---
+// "Suggest a book" button + form, on every page of the public site (Base.astro).
+// Hidden until /api/suggest says the database and Turnstile keys are set up.
+// Suggestions go to a private database, reviewed on the owner's /inbox.
+---
+<button type="button" id="suggest-open" class="suggest-open" hidden>Suggest a book</button>
+<dialog id="suggest-dialog" class="suggest-dialog" aria-labelledby="suggest-title">
+  <form id="suggest-form">
+    <h2 id="suggest-title">Suggest a book</h2>
+    <label for="suggest-name">your name</label>
+    <input id="suggest-name" name="name" required maxlength="80" autocomplete="name" />
+    <label for="suggest-book">book (link or title)</label>
+    <input id="suggest-book" name="book" required maxlength="1000" autocomplete="off" />
+    <label for="suggest-note">note (optional)</label>
+    <textarea id="suggest-note" name="note" rows="3" maxlength="2000"></textarea>
+    <div class="suggest-extra" aria-hidden="true">
+      <label for="suggest-extra">leave this empty</label>
+      <input id="suggest-extra" name="extra" tabindex="-1" autocomplete="off" />
+    </div>
+    <div id="suggest-check"></div>
+    <p class="suggest-notice">Only the site's owner sees this. We log your IP and a device cookie.</p>
+    <p id="suggest-status" role="status"></p>
+    <div class="suggest-buttons">
+      <button type="submit" class="btn">send</button>
+      <button type="button" class="btn" id="suggest-close">close</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="../scripts/suggest.js"></script>
+
+<style>
+  .suggest-open {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 15;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--fg);
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+  }
+  .suggest-open:hover { background: var(--fg); color: var(--bg); }
+  .suggest-open[hidden] { display: none; }
+  .suggest-dialog {
+    width: min(26rem, calc(100vw - 1rem));
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--fg);
+    padding: 1rem 0.9rem 1.2rem;
+  }
+  .suggest-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+  .suggest-dialog h2 { margin: 0; font-size: 1.2rem; }
+  /* 16px keeps iPhones from zooming in on focus. */
+  .suggest-dialog input, .suggest-dialog textarea { font-size: 16px; }
+  .suggest-extra { position: absolute; left: -9999px; }
+  #suggest-check { margin-top: 1rem; }
+  .suggest-notice { margin: 0.8rem 0 0; font-size: 0.8rem; color: var(--muted); }
+  #suggest-status { margin: 0.6rem 0 0; font-size: 0.9rem; }
+  #suggest-status:empty { display: none; }
+  .suggest-buttons { display: flex; gap: 0.6rem; }
+  @media print { .suggest-open { display: none; } }
+</style>

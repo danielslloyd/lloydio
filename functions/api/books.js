@@ -71,7 +71,7 @@ export async function onRequestPost(context) {
   }
 
   // `add` has no id yet — it's a link to turn into a new entry.
-  if (body.action === 'add') return addFromLink(body, env);
+  if (body.action === 'add') return body.pick ? addFromPick(body, env) : addFromLink(body, env);
   // Clean-up picker: list candidate listings (read-only), then rewrite the
   // entry as the one the owner chose.
   if (body.action === 'search') return searchCandidates(body);
@@ -235,6 +235,24 @@ async function addFromLink(body, env) {
   }
 }
 
+// `add` with a `pick` from `search` instead of a link (book suggestions that
+// arrive as a title, on /inbox): the owner chose the listing, so it's published.
+async function addFromPick(body, env) {
+  const pick = readPick(body.pick);
+  if (pick.error) return json({ error: pick.error }, 400);
+  const status = STATUSES.has(body.status) ? body.status : 'to-read';
+  try {
+    const { text, sha } = await githubGetFile(env, FILE);
+    const dupe = findDuplicate(text, pick.asin);
+    if (dupe !== null) return json({ ok: true, result: 'duplicate', title: dupe || pick.asin });
+    const entry = { ...(await entryFromPick(pick)), date: new Date().toISOString().slice(0, 10), status };
+    await githubPutFile(env, FILE, appendEntry(text, entry), sha, `books: add ${pick.asin}`);
+    return json({ ok: true, result: 'added', entry });
+  } catch (e) {
+    return json({ error: String(e.message || e) }, 502);
+  }
+}
+
 // One note per queued link (per-file, like /api/capture) so process-inbox
 // never races the hand-edited books.yaml.
 async function queueLink(env, url, status, asDraft = false) {
@@ -287,15 +305,10 @@ const COVER_HOSTS = /^https:\/\/(m\.media-amazon\.com|images-na\.ssl-images-amaz
 
 async function replaceEntry(body, env) {
   const id = typeof body.id === 'string' ? body.id.trim() : '';
-  const pick = body.pick || {};
-  const asin = String(pick.asin || '').trim().toUpperCase();
-  const format = pick.format === 'print' ? 'print' : 'audiobook';
-  const title = clip(pick.title, 300);
-  const author = clip(pick.author, 200);
   if (!/^[A-Za-z0-9_-]+$/.test(id)) return json({ error: 'missing id' }, 400);
-  if (!/^[A-Z0-9]{10}$/.test(asin)) return json({ error: 'bad asin' }, 400);
-  if (!title) return json({ error: 'missing title' }, 400);
-  const pickedCover = COVER_HOSTS.test(pick.cover || '') ? pick.cover : '';
+  const pick = readPick(body.pick);
+  if (pick.error) return json({ error: pick.error }, 400);
+  const { asin } = pick;
 
   try {
     const { text, sha } = await githubGetFile(env, FILE);
@@ -307,19 +320,7 @@ async function replaceEntry(body, env) {
       if (dupe !== null) return json({ ok: true, result: 'duplicate', title: dupe || asin });
     }
 
-    // Links: the listing's own store is the specific link. A print ISBN is an
-    // Amazon ASIN; an Audible ASIN often isn't, so Amazon stays a search there.
-    const [goodreads, audible, cover] = await Promise.all([
-      goodreadsPage(asin),
-      format === 'audiobook' ? `https://www.audible.com/pd/${asin}` : audiblePage(title, author),
-      format === 'print' ? amazonCover(asin).then((c) => c || pickedCover) : pickedCover,
-    ]);
-    const links = bookLinks({ asin, title, author, goodreads, audible });
-    if (format === 'audiobook') {
-      const q = encodeURIComponent([title.replace(/:.*$/, ''), author.split(',')[0]].filter(Boolean).join(' '));
-      links.amazon = `https://www.amazon.com/s?k=${q}&i=audible`;
-    }
-    const entry = { id: asin, title, author, cover, links };
+    const entry = await entryFromPick(pick);
 
     const next = rewriteEntry(text, id, entry);
     if (next === null) return json({ error: 'id not found', missing: [id] }, 404);
@@ -330,6 +331,38 @@ async function replaceEntry(body, env) {
   } catch (e) {
     return json({ error: String(e.message || e) }, 502);
   }
+}
+
+// Validates a listing sent back by the client; { error } if it's unusable.
+function readPick(raw) {
+  const pick = raw || {};
+  const asin = String(pick.asin || '').trim().toUpperCase();
+  const title = clip(pick.title, 300);
+  if (!/^[A-Z0-9]{10}$/.test(asin)) return { error: 'bad asin' };
+  if (!title) return { error: 'missing title' };
+  return {
+    asin,
+    title,
+    author: clip(pick.author, 200),
+    format: pick.format === 'print' ? 'print' : 'audiobook',
+    cover: COVER_HOSTS.test(pick.cover || '') ? pick.cover : '',
+  };
+}
+
+// Links: the listing's own store is the specific link. A print ISBN is an
+// Amazon ASIN; an Audible ASIN often isn't, so Amazon stays a search there.
+async function entryFromPick({ asin, title, author, format, cover: pickedCover }) {
+  const [goodreads, audible, cover] = await Promise.all([
+    goodreadsPage(asin),
+    format === 'audiobook' ? `https://www.audible.com/pd/${asin}` : audiblePage(title, author),
+    format === 'print' ? amazonCover(asin).then((c) => c || pickedCover) : pickedCover,
+  ]);
+  const links = bookLinks({ asin, title, author, goodreads, audible });
+  if (format === 'audiobook') {
+    const q = encodeURIComponent([title.replace(/:.*$/, ''), author.split(',')[0]].filter(Boolean).join(' '));
+    links.amazon = `https://www.amazon.com/s?k=${q}&i=audible`;
+  }
+  return { id: asin, title, author, cover, links };
 }
 
 // Rewrite one entry's id/title/author/cover/links in place; every other line
