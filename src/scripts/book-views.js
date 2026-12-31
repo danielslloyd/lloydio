@@ -67,7 +67,7 @@ export function setupBookViews({ key, load, describe }) {
     tabs.forEach((t) => t.setAttribute('aria-pressed', t.dataset.view === view));
     if (view === 'list') return;
     if (!map) build();
-    map.setStill(view === 'both');
+    map.setPanel(view === 'map');
     map.resize();
     refresh();
   }
@@ -104,7 +104,11 @@ export function setupBookViews({ key, load, describe }) {
     el.classList.add('jumped');
     lit = el;
     map.highlight([i]);
-    setTimeout(() => el.classList.remove('jumped'), 2500);
+    setTimeout(() => {
+      el.classList.remove('jumped');
+      // Bring the rest of the map back, unless the list has the mouse by now.
+      if (lit === el && !el.matches(':hover')) unlight();
+    }, 2500);
   }
 
   tabs.forEach((t) => t.addEventListener('click', () => {

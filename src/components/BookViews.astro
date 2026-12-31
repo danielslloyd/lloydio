@@ -43,7 +43,7 @@ interface Props {
   .map-chips :global(i) { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.4em; }
   .map-chips :global(small) { color: var(--muted); }
 
-  /* Both: the whole map holds still while the list scrolls past it. */
+  /* Both: the map stays in place while the list scrolls past it. */
   .book-views[data-show='both'] .map-pane {
     position: sticky;
     top: 2.7rem;
@@ -53,10 +53,8 @@ interface Props {
     background: var(--bg);
   }
   .book-views[data-show='both'] :global(.book-map) { display: block; width: 100%; height: 100%; margin: 0; }
-  .book-views[data-show='both'] :global(.book-map .stage) { height: 100%; max-height: none; aspect-ratio: auto; touch-action: auto; }
-  .book-views[data-show='both'] :global(.book-map canvas) { cursor: pointer; }
-  .book-views[data-show='both'] :global(.book-map .side),
-  .book-views[data-show='both'] :global(.book-map .zoom) { display: none; }
+  .book-views[data-show='both'] :global(.book-map .stage) { height: 100%; max-height: none; aspect-ratio: auto; }
+  .book-views[data-show='both'] :global(.book-map .side) { display: none; }
   @media (min-width: 60rem) {
     .book-views[data-show='both'] {
       display: grid;
