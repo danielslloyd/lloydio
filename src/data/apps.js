@@ -79,7 +79,7 @@ export const APPS = [
   // Learning
   { group: 'Learning', title: 'Numberquizzer', href: null, // TODO: Netlify address
     blurb: 'Elementary maths and English, drilled and assessed.' },
-  { group: 'Learning', title: 'Mathtower', href: null, // TODO: '/apps/mathtower/main.html' once GitHub Pages is on
+  { group: 'Learning', title: 'Mathtower', href: '/apps/mathtower/main.html',
     blurb: 'Tower defense where you plot the curves your bombers fly.' },
   { group: 'Learning', title: 'Geoquiz', href: '/apps/geoquiz/',
     blurb: 'Twenty-odd geography quizzes on a 3D globe and regional maps.' },
