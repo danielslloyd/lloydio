@@ -144,7 +144,7 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
       }
       rects.push([i, x - 2, y - 2, w + 4, h + 4]);
     };
-    order.forEach((i) => { if (i !== lone) drawBook(i); });
+    order.forEach(drawBook); // a lone highlight sorts last, so it lands on top
 
     // Cluster names, nudged up or down where two would overlap.
     const fs = Math.round(Math.min(17, Math.max(W < 500 ? 10 : 12, W / 70)));
@@ -159,11 +159,12 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
     clusters.forEach((c, k) => {
       if (labeled.size && !labeled.has(k)) return;
       let x = toX(c.x), y0 = toY(c.y);
-      if (lone >= 0) {
+      if (lone >= 0 && rects.at(-1)?.[0] === lone) {
         // Under the enlarged cover, or over it near the bottom edge.
-        const gap = base * 2.3 + lh * 0.7;
+        const [, , ry, , rh] = rects.at(-1);
+        const gap = rh / 2 + lh * 0.7;
         x = toX(books[lone].x);
-        y0 = toY(books[lone].y);
+        y0 = ry + rh / 2;
         y0 += y0 + gap + lh / 2 > H ? -gap : gap;
       }
       if (x < -80 || x > W + 80 || y0 < -20 || y0 > H + 20) return;
@@ -181,7 +182,6 @@ export function createBookMap(root, { books, clusters, describe, litClusters = (
       ctx.fillStyle = fg;
       ctx.fillText(c.name, cx + 2, y + 1);
     });
-    if (lone >= 0 && books[lone].on !== false) drawBook(lone);
   }
 
   function resize() {
