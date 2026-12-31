@@ -36,7 +36,7 @@ export const REPOS = {
   grahampunchesliam: 'Grahampunchesliam',
   isolines: 'Isolines',
   mapdraw: 'mapdraw',
-  mathtower: 'Mathtower',
+  mathtower: 'mathtower',
   natac: 'Natac',
   numberquizzer: 'Numberquizzer',
   paterfamilias: 'Paterfamilias',
