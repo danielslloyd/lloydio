@@ -371,32 +371,6 @@
     thriftbooks: https://www.thriftbooks.com/w/the-once-and-future-king_th-white/245752/
   source: goodreads
   cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1338741283i/43545.jpg
-- id: "4263752"
-  title: The Stephen Cartwright ABC
-  author: J. Tyler
-  date: 2025-07-07
-  status: finished
-  rating: 5
-  links:
-    goodreads: https://www.goodreads.com/book/show/4263752-the-stephen-cartwright-abc
-    amazon: https://www.amazon.com/dp/0746004346
-    audible: https://www.audible.com/search?keywords=The%20Stephen%20Cartwright%20ABC%20J.%20Tyler
-    thriftbooks: https://www.thriftbooks.com/w/stephen-cartwrights-abc_heather-amery/597107/
-  source: goodreads
-  cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1387702213i/4263752.jpg
-- id: "2096296"
-  title: The Story of D-Day
-  author: Bruce Bliven Jr.
-  date: 2025-07-07
-  status: finished
-  rating: 5
-  links:
-    goodreads: https://www.goodreads.com/book/show/2096296.The_Story_of_D_Day
-    amazon: https://www.amazon.com/dp/0394848861
-    audible: https://www.audible.com/search?keywords=The%20Story%20of%20D-Day%20Bruce%20Bliven%20Jr.
-    thriftbooks: https://www.thriftbooks.com/w/the-story-of-d-day-june-6-1944_bruce-bliven-jr/499843/
-  source: goodreads
-  cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1708451376i/2096296.jpg
 - id: "33223266"
   title: The Things They Carried
   author: Tim O’Brien
@@ -409,32 +383,6 @@
     thriftbooks: https://www.thriftbooks.com/w/the-things-they-carried-by-tim-obrien/248200/
   source: goodreads
   cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1480635766i/33223266.jpg
-- id: "1082105"
-  title: The Usborne Book of Castle Tales
-  author: Heather Amery
-  date: 2025-07-07
-  status: finished
-  rating: 5
-  links:
-    goodreads: https://www.goodreads.com/book/show/1082105.The_Usborne_Book_of_Castle_Tales
-    amazon: https://www.amazon.com/dp/0746025165
-    audible: https://www.audible.com/search?keywords=The%20Usborne%20Book%20of%20Castle%20Tales%20Heather%20Amery
-    thriftbooks: https://www.thriftbooks.com/w/castle-tales_heather-amery/348708/
-  source: goodreads
-  cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1180832552i/1082105.jpg
-- id: "6438524"
-  title: The Usborne First Story Book
-  author: Heather Amery
-  date: 2025-07-07
-  status: finished
-  rating: 5
-  links:
-    goodreads: https://www.goodreads.com/book/show/6438524-the-usborne-first-story-book
-    amazon: https://www.amazon.com/dp/0746002580
-    audible: https://www.audible.com/search?keywords=The%20Usborne%20First%20Story%20Book%20Heather%20Amery
-    thriftbooks: https://www.thriftbooks.com/w/first-story-book_heather-amery/1015709/
-  source: goodreads
-  cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1404310748i/6438524.jpg
 - id: "26568656"
   title: "You Are What You Love: The Spiritual Power of Habit | Examining How Culture Shapes Us | Deepening Discipleship through Christian Practices"
   author: James K.A. Smith
@@ -1861,19 +1809,6 @@
     thriftbooks: https://www.thriftbooks.com/w/the-god-delusion_richard-dawkins/248257/
   source: goodreads
   cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1347220693i/14743.jpg
-- id: "1205591"
-  title: The Great Redwall Feast
-  author: Brian Jacques
-  date: 2023-08-24
-  status: finished
-  rating: 5
-  links:
-    goodreads: https://www.goodreads.com/book/show/1205591.The_Great_Redwall_Feast
-    amazon: https://www.amazon.com/dp/0399227075
-    audible: https://www.audible.com/search?keywords=The%20Great%20Redwall%20Feast%20Brian%20Jacques
-    thriftbooks: https://www.thriftbooks.com/w/the-great-redwall-feast-redwall_brian-jacques/295725/
-  source: goodreads
-  cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1348630420i/1205591.jpg
 - id: "16044941"
   title: "The Guns at Last Light: The War in Western Europe, 1944-1945 (World War II Liberation Trilogy, #3)"
   author: Rick Atkinson
@@ -4537,19 +4472,6 @@
     thriftbooks: https://www.thriftbooks.com/w/team-of-rivals-the-political-genius-of-abraham-lincoln-by-doris-kearns-goodwin/245762/
   source: goodreads
   cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1676201263i/2199.jpg
-- id: "577195"
-  title: "The Adventures of Tintin: Collector's Gift Set"
-  author: Hergé
-  date: 2021-10-08
-  status: finished
-  rating: 5
-  links:
-    goodreads: https://www.goodreads.com/book/show/577195.The_Adventures_of_Tintin
-    amazon: https://www.amazon.com/dp/0316006688
-    audible: https://www.audible.com/search?keywords=The%20Adventures%20of%20Tintin%3A%20Collector's%20Gift%20Set%20Herg%C3%A9
-    thriftbooks: https://www.thriftbooks.com/w/tintin-boxed-set-of-8_herg/1860094/
-  source: goodreads
-  cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1348570840i/577195.jpg
 - id: "145660"
   title: The Captive Mind
   author: Czesław Miłosz
@@ -5150,54 +5072,6 @@
     thriftbooks: https://www.thriftbooks.com/w/can-we-trust-the-gospels_peter-j-williams/18787492/
   source: amazon
   cover: https://m.media-amazon.com/images/I/916oeghfz2L._SY300_.jpg
-- id: "0316587508"
-  title: "Knight Owl's Little Christmas (The Knight Owl Series)"
-  author: Christopher Denise
-  date: 2026-07-10
-  status: finished
-  rating: 5
-  links:
-    goodreads: https://www.goodreads.com/book/show/225819293-knight-owl-s-little-christmas
-    amazon: https://www.amazon.com/dp/0316587508
-    thriftbooks: https://www.thriftbooks.com/w/knight-owls-little-christmas/55790702/
-  source: amazon
-  cover: https://m.media-amazon.com/images/I/91FUzighKuL._SY300_.jpg
-- id: "0316564524"
-  title: Knight Owl and Early Bird (The Knight Owl Series, 2)
-  author: Christopher Denise
-  date: 2026-07-10
-  status: finished
-  rating: 5
-  links:
-    goodreads: https://www.goodreads.com/book/show/204593706-knight-owl-and-early-bird
-    amazon: https://www.amazon.com/dp/0316564524
-    thriftbooks: https://www.thriftbooks.com/w/knight-owl-and-early-bird_christopher-denise/51962374/
-  source: amazon
-  cover: https://m.media-amazon.com/images/I/91kJsBZ-9-L._SY300_.jpg
-- id: "0746012330"
-  title: "Usborne Book of the Ancient World: Combined Volume : Early Civilization/the Greeks/the Romans/ (Illustrated World History)"
-  author: J. Chisolm
-  date: 2026-07-10
-  status: finished
-  rating: 5
-  links:
-    goodreads: https://www.goodreads.com/book/show/786177.Usborne_Book_of_the_Ancient_World
-    amazon: https://www.amazon.com/dp/0746012330
-    thriftbooks: https://www.thriftbooks.com/w/usborne-book-of-the-ancient-world-combined-volume--early-civilizationthe-greeksthe-romans-illustrated-world-history_j-chisolm/348507/
-  source: amazon
-  cover: https://m.media-amazon.com/images/I/61ANSZYMRAL._SY300_.jpg
-- id: "1836051387"
-  title: "See Inside The Ancient World: A Fascinating Flap Book About Egyptian Temples, Roman Armies, and Greek City-States for Kids (Ages 6-9)"
-  author: Rob Lloyd Jones
-  date: 2026-07-10
-  status: finished
-  rating: 5
-  links:
-    goodreads: https://www.goodreads.com/book/show/16693098-see-inside-the-ancient-world
-    amazon: https://www.amazon.com/dp/1836051387
-    thriftbooks: https://www.thriftbooks.com/w/see-inside-the-ancient-world_rob-lloyd-jones/53889833/
-  source: amazon
-  cover: https://m.media-amazon.com/images/I/71CcAEZxFsL._SY300_.jpg
 - id: "B0CY8W5DFX"
   title: RED VOLCANO - THE RING OF FIRE
   author: Quinn Haber
@@ -6148,17 +6022,6 @@
   source: amazon
   draft: true
   cover: https://m.media-amazon.com/images/I/A1RNx5goypL._SY300_.jpg
-- id: "B07JZJQDF5"
-  title: "The Anne of Green Gables Collection: Anne Shirley Books 1-6 and Avonlea Short Stories"
-  author: "L. M. Montgomery"
-  date: 2026-07-10
-  status: to-read
-  links:
-    amazon: https://www.amazon.com/dp/B07JZJQDF5
-    thriftbooks: https://www.thriftbooks.com/w/the-anne-of-green-gables-collection_lm-montgomery/28186880/
-  source: amazon
-  draft: true
-  cover: https://m.media-amazon.com/images/I/81v12pht0dL._SY300_.jpg
 - id: "B000OCZ2MA"
   title: The Road
   author: Cormac McCarthy
@@ -6473,18 +6336,6 @@
     thriftbooks: https://www.thriftbooks.com/w/powers-and-thrones-a-new-history-of-the-middle-ages_dan-jones/28487552/
   source: amazon
   cover: https://m.media-amazon.com/images/I/91sRJXMmwfL._SY300_.jpg
-- id: "0842326316"
-  title: The One Year Bible Story Book
-  author: Virginia Muir
-  date: 2026-07-10
-  status: finished
-  rating: 5
-  links:
-    goodreads: https://www.goodreads.com/book/show/2977936-the-one-year-bible-story-book
-    amazon: https://www.amazon.com/dp/0842326316
-    thriftbooks: https://www.thriftbooks.com/w/one-year-bible-story-book/358159/
-  source: amazon
-  cover: https://m.media-amazon.com/images/I/51syW+0pwhL._SY300_.jpg
 - id: "B089KTSWBZ"
   title: "Hercule Poirot: The Complete Short Stories"
   author: Agatha Christie
@@ -6599,17 +6450,6 @@
   source: amazon
   draft: true
   cover: https://m.media-amazon.com/images/I/71aBUXzXUyL._SY300_.jpg
-- id: "0763678228"
-  title: The Christmas Miracle of Jonathan Toomey
-  author: Susan Wojciechowski
-  date: 2026-07-10
-  status: to-read
-  links:
-    amazon: https://www.amazon.com/dp/0763678228
-    thriftbooks: https://www.thriftbooks.com/w/the-christmas-miracle-of-jonathan-toomey-by-susan-wojciechowski/265644/
-  source: amazon
-  draft: true
-  cover: https://m.media-amazon.com/images/I/81F52uJXXHL._SY300_.jpg
 - id: "1541697464"
   title: "The Price of Greatness: Alexander Hamilton, James Madison, and the Creation of American Oligarchy"
   author: Jay Cost
@@ -6703,17 +6543,6 @@
   source: amazon
   draft: true
   cover: https://m.media-amazon.com/images/I/81InoQC18SL._SY300_.jpg
-- id: "0064432998"
-  title: "The Right Number of Elephants"
-  author: Jeff Sheppard
-  date: 2026-07-10
-  status: to-read
-  links:
-    amazon: https://www.amazon.com/dp/0064432998
-    thriftbooks: https://www.thriftbooks.com/w/the-right-number-of-elephants_jeff-sheppard/891062/
-  source: amazon
-  draft: true
-  cover: https://m.media-amazon.com/images/I/81flfsrSN+L._SY300_.jpg
 - id: "B078NCGTD7"
   title: "Love Thy Body: Answering Hard Questions About Life and Sexuality"
   author: Nancy R. Pearcey
@@ -7007,17 +6836,6 @@
   source: amazon
   draft: true
   cover: https://m.media-amazon.com/images/I/7152ecjAtML._SY300_.jpg
-- id: "1465445072"
-  title: The Big Book of Airplanes (DK Big Books)
-  author: DK
-  date: 2026-07-10
-  status: to-read
-  links:
-    amazon: https://www.amazon.com/dp/1465445072
-    thriftbooks: https://www.thriftbooks.com/w/the-big-book-of-airplanes_dk-publishing/10750354/
-  source: amazon
-  draft: true
-  cover: https://m.media-amazon.com/images/I/71VlAnBMFcL._SY300_.jpg
 - id: "B07XY96B85"
   title: "My Vanishing Country: A Memoir"
   author: Bakari Sellers
@@ -10332,54 +10150,6 @@
     thriftbooks: https://www.thriftbooks.com/w/the-culture-of-narcissism-american-life-in-an-age-of-diminishing-expectations_christopher-lasch/268222/
   source: amazon
   cover: https://m.media-amazon.com/images/I/417DAbjKh8L._SY300_.jpg
-- id: "0395520193"
-  title: "Mill"
-  author: "David Macaulay"
-  date: 2026-12-30
-  status: to-read
-  links:
-    amazon: https://www.amazon.com/dp/0395520193
-    goodreads: https://www.goodreads.com/book/show/352874
-    audible: https://www.audible.com/search?keywords=Mill%20David%20Macaulay
-    thriftbooks: https://www.thriftbooks.com/w/mill_david-macaulay/318867/
-  source: amazon
-  cover: https://m.media-amazon.com/images/I/51o11YlfN2L._SY300_.jpg
-- id: "0395321212"
-  title: "Pyramid"
-  author: "David Macaulay"
-  date: 2026-12-30
-  status: to-read
-  links:
-    amazon: https://www.amazon.com/dp/0395321212
-    goodreads: https://www.goodreads.com/book/show/64239
-    audible: https://www.audible.com/search?keywords=Pyramid%20David%20Macaulay
-    thriftbooks: https://www.thriftbooks.com/w/pyramid_david-macaulay/262430/
-  source: amazon
-  cover: https://m.media-amazon.com/images/I/51h5h1e56aL._SY300_.jpg
-- id: "0395454255"
-  title: "Unbuilding"
-  author: "David Macaulay"
-  date: 2026-12-30
-  status: to-read
-  links:
-    amazon: https://www.amazon.com/dp/0395454255
-    goodreads: https://www.goodreads.com/book/show/109544
-    audible: https://www.audible.com/search?keywords=Unbuilding%20David%20Macaulay
-    thriftbooks: https://www.thriftbooks.com/w/unbuilding-sandpiper_david-macaulay/375255/
-  source: amazon
-  cover: https://m.media-amazon.com/images/I/51+ntDC+VjL._SY300_.jpg
-- id: "0618465278"
-  title: "Building Big"
-  author: "David Macaulay"
-  date: 2026-12-30
-  status: to-read
-  links:
-    amazon: https://www.amazon.com/dp/0618465278
-    goodreads: https://www.goodreads.com/book/show/109547
-    audible: https://www.audible.com/search?keywords=Building%20Big%20David%20Macaulay
-    thriftbooks: https://www.thriftbooks.com/w/building-big_david-macaulay/265521/
-  source: amazon
-  cover: https://m.media-amazon.com/images/I/51NwMTHp5QL._SY300_.jpg
 - id: "1910376094"
   title: "Bismarck"
   author: "Volker Ullrich"

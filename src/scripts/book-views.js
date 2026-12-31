@@ -141,3 +141,10 @@ export function describeRow(row, where) {
   p.textContent = where.join(' · ');
   return [copy, p];
 }
+
+/** The small version of a cover: Amazon and Open Library size them by name. */
+export function smallCover(src) {
+  if (src.includes('covers.openlibrary.org')) return src.replace(/-L\.jpg$/, '-M.jpg');
+  if (src.includes('/images/P/')) return src.replace('_SCLZZZZZZZ_', '_SCMZZZZZZZ_');
+  return src.replace(/(\._[^/]*_)?\.jpg$/, '._SY160_.jpg');
+}

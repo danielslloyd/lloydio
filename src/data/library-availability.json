@@ -332,7 +332,6 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/159548932"
   },
-  "577195": null,
   "661208": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:176053/one"
@@ -361,8 +360,6 @@
    "url": "https://library.smyrnaga.gov/#/resource/2086538"
   },
   "875109": null,
-  "1082105": null,
-  "1205591": null,
   "1206073": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/533280"
@@ -374,7 +371,6 @@
    "url": "https://library.smyrnaga.gov/#/resource/1474374"
   },
   "1986565": null,
-  "2096296": null,
   "2359414": null,
   "2455549": null,
   "2556998": null,
@@ -390,7 +386,6 @@
   "3206011": null,
   "3514309": null,
   "3761596": null,
-  "4263752": null,
   "4839382": {
    "library": "Cobb",
    "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:320410/one"
@@ -406,7 +401,6 @@
   },
   "6403690": null,
   "6407183": null,
-  "6438524": null,
   "6515834": null,
   "6884693": null,
   "6947702": null,
@@ -1239,7 +1233,6 @@
   "1783271205": null,
   "1788216636": null,
   "1800756178": null,
-  "1836051387": null,
   "1843839733": null,
   "1846774977": null,
   "1849047995": null,
@@ -1293,15 +1286,6 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/581676098"
   },
-  "0316587508": {
-   "library": "Smyrna",
-   "url": "https://library.smyrnaga.gov/#/resource/1159183644"
-  },
-  "0316564524": {
-   "library": "Smyrna",
-   "url": "https://library.smyrnaga.gov/#/resource/1071600510"
-  },
-  "0746012330": null,
   "0671631985": null,
   "B07RCZ69GP": {
    "library": "Smyrna",
@@ -1396,7 +1380,6 @@
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/773020690"
   },
-  "0842326316": null,
   "B075VG9PZ2": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/1006759"
@@ -1706,19 +1689,6 @@
   "0241445299": null,
   "0310119480": null,
   "0393307387": null,
-  "0395520193": {
-   "library": "Cobb",
-   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:15094/one"
-  },
-  "0395321212": {
-   "library": "Cobb",
-   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:130519/one"
-  },
-  "0395454255": null,
-  "0618465278": {
-   "library": "Cobb",
-   "url": "https://cbpl.ent.sirsi.net/client/en_US/default/search/detailnonmodal/ent:$002f$002fSD_ILS$002f0$002fSD_ILS:188068/one"
-  },
   "B07TRVW6VX": {
    "library": "Smyrna",
    "url": "https://library.smyrnaga.gov/#/resource/712940978"

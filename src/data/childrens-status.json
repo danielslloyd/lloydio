@@ -1,5 +1,15 @@
 {
+  "0316006688": {"status":"finished","rating":5},
   "031631062X": {"status":"finished","rating":5,"owned":["book"]},
   "0316564524": {"status":"finished","rating":5,"owned":["book"]},
-  "0395257840": {"status":"finished","rating":5,"owned":["book"]}
+  "0316587508": {"status":"finished","rating":5},
+  "0394848861": {"status":"finished","rating":5},
+  "0395257840": {"status":"finished","rating":5,"owned":["book"]},
+  "0746002580": {"status":"finished","rating":5},
+  "0746004346": {"status":"finished","rating":5},
+  "0746012330": {"status":"finished","rating":5},
+  "0746025165": {"status":"finished","rating":5},
+  "0842326316": {"status":"finished","rating":5},
+  "1836051387": {"status":"finished","rating":5},
+  "the-great-redwall-feast": {"status":"finished","rating":5}
 }
