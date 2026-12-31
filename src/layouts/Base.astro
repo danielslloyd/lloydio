@@ -89,6 +89,8 @@ const getNavLabel = (href: string) => {
     </footer>
     {/* The owner adds things directly, so owner mode has no suggestion box. */}
     {!SHOW_DRAFTS && <SuggestBox />}
+    {/* It has a feedback box instead, which goes to Claude: docs/FEEDBACK.md. */}
+    {SHOW_DRAFTS && <script is:inline src="/feedback.js"></script>}
     <script is:inline>
       document.getElementById('theme-toggle').addEventListener('click', function () {
         var root = document.documentElement;
