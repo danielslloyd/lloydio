@@ -91,6 +91,8 @@ content stays **per-file**.
   tools). `drafts: true` hides an entry outside owner mode. Games are GitHub
   Pages project sites served at `/apps/<slug>/` by
   `functions/apps/[[path]].js` (slug → repo in `REPOS`).
+- `functions/api/canyon-planes.js` — speed and bank rate per plane in Canyon Flight:
+  anyone reads, the owner sets them with sliders in the game on drafts. In D1, not git.
 - `scripts/ingest-keep.mjs`, `scripts/inbox.mjs` — ingestion + inbox listing.
 
 ## Commands
