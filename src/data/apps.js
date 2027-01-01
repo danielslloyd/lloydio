@@ -47,6 +47,7 @@ export const REPOS = {
   spaceflier: 'SpaceFlier',
   statecraft: 'Statecraft',
   tycoon: 'Tycoon',
+  wordquizzer: 'wordquizzer',
   wormhole: 'Wormhole',
 };
 
@@ -79,7 +80,9 @@ export const APPS = [
 
   // Learning
   { group: 'Learning', title: 'Numberquizzer', href: '/apps/numberquizzer/',
-    blurb: 'Elementary maths and English, drilled and assessed.' },
+    blurb: 'Elementary maths, drilled and assessed.' },
+  { group: 'Learning', title: 'Wordquizzer', href: '/apps/wordquizzer/',
+    blurb: 'Elementary English, drilled and assessed: phonics, spelling, vocabulary and grammar.' },
   { group: 'Learning', title: 'Mathtower', href: '/apps/mathtower/main.html',
     blurb: 'Tower defense where you plot the curves your bombers fly.' },
   { group: 'Learning', title: 'Geoquiz', href: '/apps/geoquiz/',
