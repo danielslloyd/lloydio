@@ -38,6 +38,8 @@ public: never commit a note, a screenshot or its link.
 
 ## Connecting a project
 
+Connected so far: Lloydio, Lloydio Apps and Canyon (Canyon Flight).
+
 Each project needs its own task, because a task's threads open in the project
 it was created in.
 
