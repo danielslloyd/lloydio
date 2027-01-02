@@ -93,6 +93,9 @@ content stays **per-file**.
   `functions/apps/[[path]].js` (slug → repo in `REPOS`).
 - `functions/api/canyon-planes.js` — speed and bank rate per plane in Canyon Flight:
   anyone reads, the owner sets them with sliders in the game on drafts. In D1, not git.
+- `functions/api/canyon-flights.js` — Canyon Flight's scores and ghosts of the day: recorded
+  flights, whose time and score are worked out on the server. In D1, never in git. The owner
+  can remove a flight from the Scores list on drafts.
 - `scripts/ingest-keep.mjs`, `scripts/inbox.mjs` — ingestion + inbox listing.
 
 ## Commands
