@@ -15,7 +15,7 @@
 // Time, distance and score are worked out from it here, and flights faster than the
 // plane are refused, so a made-up score takes a made-up flight.
 //
-// rules: "<revision>-<course length>-<speed>-<bank rate>", and "-hard" when turns cost more. Flights under different
+// rules: "<revision>-<course length>-<speed>-<bank rate>-t<speed loss in turns>-c<in climbs>". Flights under different
 // rules are never compared, so retuning a plane starts a new list.
 //
 // Kept in D1 (SUGGESTIONS_DB). player is a random id from the browser and is never
@@ -134,7 +134,7 @@ export async function onRequestPost({ request, env }) {
 // [day, canyon, plane, rules], or null if any of it is off.
 export function parseBoard({ day, canyon, plane, rules }) {
   const ok = /^\d{4}-\d\d-\d\d$/.test(day) && /^[a-z]{1,20}$/.test(canyon)
-    && /^[a-z][a-z0-9]{0,19}$/.test(plane) && /^\d{1,3}-\d{4,5}-\d{1,2}(\.\d)?-\d{2,3}(-hard)?$/.test(rules);
+    && /^[a-z][a-z0-9]{0,19}$/.test(plane) && /^\d{1,3}-\d{4,5}-\d{1,2}(\.\d)?-\d{2,3}-t\d(\.\d)?-c\d(\.\d)?$/.test(rules);
   return ok ? [day, canyon, plane, rules] : null;
 }
 
@@ -164,7 +164,8 @@ export function judge(track, time, rules) {
   if (last < -0.001 || last > 1 / HZ + 0.001) return null;
 
   const [, course, speed] = rules.split('-').map(Number);
-  if (speed > 10 || course > 32000) return null;
+  const climbLoss = Number(rules.split('-c')[1]);
+  if (speed > 10 || course > 32000 || climbLoss > 2) return null;
   const view = new DataView(bytes.buffer);
   const at = (i) => ({
     x: view.getInt16(i * SAMPLE, true) * 0.05,
@@ -174,7 +175,8 @@ export function judge(track, time, rules) {
   let p = at(0);
   if (p.d > 1) return null;
   let score = 0;
-  const top = speed * 50 * 1.15; // a dive gains a little
+  // A dive turns height into speed: 0.8 per unit (CLIMB_DRAG) from 135 down to the water.
+  const top = speed * 50 * 1.05 + climbLoss * 0.8 * 130;
   for (let i = 1; i < n; i++) {
     const q = at(i);
     const dt = i === n - 1 ? Math.max(0, last) : 1 / HZ;
