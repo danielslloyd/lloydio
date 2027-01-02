@@ -85,7 +85,8 @@ content stays **per-file**.
   `/inbox`. Data (names, IPs, device ids) lives only in the D1 database
   `SUGGESTIONS_DB`: never commit it. Setup and details: `docs/SUGGESTIONS.md`.
 - `public/feedback.js` + `functions/api/feedback.js` — the owner's feedback box
-  (drafts pages, games, self-hosted apps); each note starts a Claude thread.
+  (drafts pages, games, self-hosted apps); each note starts a Claude thread, in
+  the project `src/data/feedback-projects.js` gives for that page.
   Screenshots live only in D1. Details: `docs/FEEDBACK.md`.
 - `src/data/apps.js` — the `/apps` list (built-in tools, games, self-hosted
   tools). `drafts: true` hides an entry outside owner mode. Games are GitHub

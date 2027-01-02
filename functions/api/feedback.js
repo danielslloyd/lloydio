@@ -1,9 +1,10 @@
 // Cloudflare Pages Function: /api/feedback — the owner's feedback box
 // (public/feedback.js). Setup and details: docs/FEEDBACK.md.
 //
-//   POST { note, page, title, view, screenshot? }  owner only. Starts the
-//        "Drafts feedback box" scheduled task, which opens a thread in the
-//        Lloydio project with the note. → { ok, url }
+//   POST { note, page, title, view, screenshot? }  owner only. Starts a
+//        scheduled task that opens a thread with the note, in the Claude
+//        project for that page (src/data/feedback-projects.js).
+//        → { ok, url, project }
 //   GET  ?shot=<key>  one screenshot, for the Claude working on that note. It
 //        can't sign in, so the long random key is the only way in, and it
 //        stops working after a week.
@@ -12,14 +13,16 @@
 // live only in D1: never in this (public) repo.
 //
 // Environment:
-//   FEEDBACK_TOKEN — owner project, Secret: the scheduled task's API token
+//   FEEDBACK_TOKEN, FEEDBACK_TOKEN_... — owner project, Secrets: one API token
+//                    per scheduled task, named in feedback-projects.js
 //   SUGGESTIONS_DB — both projects: D1 database, for screenshots
 
 import { authorized } from '../_owner.js';
 import { reply } from '../_suggestions.js';
 import { APPS, REPOS } from '../../src/data/apps.js';
+import { PROJECTS, projectFor } from '../../src/data/feedback-projects.js';
 
-const FIRE_URL = 'https://api.anthropic.com/v1/claude_code/routines/trig_01KeWPckPeJgFgPDdFauJyyV/fire';
+const ROUTINES = 'https://api.anthropic.com/v1/claude_code/routines';
 // Behind no login, unlike the drafts host.
 const SHOT_URL = 'https://lloyd.studio/api/feedback?shot=';
 const SHOT_DAYS = 7;
@@ -86,12 +89,22 @@ export async function onRequestPost({ request, env }) {
     message.screenshot = SHOT_URL + key;
   }
 
-  const fired = await fire(env, JSON.stringify(message));
+  // A project that isn't connected, or refuses the note, must not lose it: the
+  // site's own project takes it instead.
+  const meant = PROJECTS[projectFor(page)] || PROJECTS.apps;
+  const home = PROJECTS.lloydio;
+  let to = meant.task && env[meant.token] ? meant : home;
+  const send = () => fire(to, env, JSON.stringify(to === meant ? message : { ...message, project: meant.name }));
+  let fired = await send();
+  if (fired.refused && to !== home) {
+    to = home;
+    fired = await send();
+  }
   if (fired.error) {
     if (key) await env.SUGGESTIONS_DB.prepare('DELETE FROM feedback_shots WHERE key = ?1').bind(key).run().catch(() => {});
     return say({ error: fired.error }, 502);
   }
-  return say({ ok: true, url: fired.url }, 200);
+  return say({ ok: true, url: fired.url, project: to.name }, 200);
 }
 
 export async function onRequestGet({ request, env }) {
@@ -116,12 +129,13 @@ function gameAt(page) {
   }
 }
 
-async function fire(env, text) {
+// → { url } or { error, refused? }; refused means it certainly didn't start.
+async function fire(project, env, text) {
   try {
-    const res = await fetch(FIRE_URL, {
+    const res = await fetch(`${ROUTINES}/${project.task}/fire`, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${env.FEEDBACK_TOKEN}`,
+        Authorization: `Bearer ${env[project.token]}`,
         'anthropic-version': '2023-06-01',
         'anthropic-beta': 'experimental-cc-routine-2026-04-01',
         'Content-Type': 'application/json',
@@ -134,10 +148,11 @@ async function fire(env, text) {
       const url = data.claude_code_session_url;
       return { url: typeof url === 'string' && url.startsWith('https://claude.ai/') ? url : undefined };
     }
-    console.error('feedback: fire', res.status, data.error);
+    console.error('feedback: fire', project.name, res.status, data.error);
     if (res.status === 429) return { error: 'too many notes this hour (the limit is 30). Try again later.' };
-    if (res.status === 401) return { error: 'Claude refused the token. It may have been replaced (docs/FEEDBACK.md).' };
-    return { error: `Claude answered ${res.status}: ${String(data.error?.message || 'no reason given').slice(0, 200)}` };
+    const refused = res.status < 500;
+    if (res.status === 401) return { refused, error: 'Claude refused the token. It may have been replaced (docs/FEEDBACK.md).' };
+    return { refused, error: `Claude answered ${res.status}: ${String(data.error?.message || 'no reason given').slice(0, 200)}` };
   } catch {
     // It may have got through, so don't invite an instant resend.
     return { error: 'Claude did not answer. Check the project for a new thread before sending again.' };

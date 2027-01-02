@@ -1,5 +1,6 @@
 // The owner's feedback box: a button on every drafts.lloyd.studio page, on the
-// games under /apps/ and on the self-hosted apps. Each note starts Claude on it
+// games under /apps/ and on the self-hosted apps. Each note starts Claude on it,
+// in the project for that page
 // (functions/api/feedback.js). Setup and details: docs/FEEDBACK.md.
 //
 // Plain script, no build step, because it also runs inside pages this repo
@@ -180,7 +181,7 @@
       }
       note.value = '';
       clearShot();
-      say('Sent. Claude is starting on it.', data.url, 'Watch');
+      say(`Sent${data.project ? ` to ${data.project}` : ''}. Claude is starting on it.`, data.url, 'Watch');
     } finally {
       send.disabled = false;
     }
