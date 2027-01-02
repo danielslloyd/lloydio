@@ -13,7 +13,7 @@
 // token  the Cloudflare Secret that holds that task's API token
 export const PROJECTS = {
   lloydio: { name: 'Lloydio', task: 'trig_01KeWPckPeJgFgPDdFauJyyV', token: 'FEEDBACK_TOKEN' },
-  apps: { name: 'Lloydio Apps', task: '', token: 'FEEDBACK_TOKEN_APPS' },
+  apps: { name: 'Lloydio Apps', task: 'trig_0185XP3s4AmPY9f9NFvVkSPj', token: 'FEEDBACK_TOKEN_APPS' },
   canyon: { name: 'Canyon', task: '', token: 'FEEDBACK_TOKEN_CANYON' },
 };
 
