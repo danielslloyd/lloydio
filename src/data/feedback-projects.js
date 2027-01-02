@@ -14,7 +14,7 @@
 export const PROJECTS = {
   lloydio: { name: 'Lloydio', task: 'trig_01KeWPckPeJgFgPDdFauJyyV', token: 'FEEDBACK_TOKEN' },
   apps: { name: 'Lloydio Apps', task: 'trig_0185XP3s4AmPY9f9NFvVkSPj', token: 'FEEDBACK_TOKEN_APPS' },
-  canyon: { name: 'Canyon', task: '', token: 'FEEDBACK_TOKEN_CANYON' },
+  canyon: { name: 'Canyon', task: 'trig_01Q2aiKuse73G2Bne8PDshaQ', token: 'FEEDBACK_TOKEN_CANYON' },
 };
 
 // Apps with a project of their own: app → key in PROJECTS. An app is its path
