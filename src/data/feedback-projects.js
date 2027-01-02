@@ -14,12 +14,15 @@
 export const PROJECTS = {
   lloydio: { name: 'Lloydio', task: 'trig_01KeWPckPeJgFgPDdFauJyyV', token: 'FEEDBACK_TOKEN' },
   apps: { name: 'Lloydio Apps', task: '', token: 'FEEDBACK_TOKEN_APPS' },
+  canyon: { name: 'Canyon', task: '', token: 'FEEDBACK_TOKEN_CANYON' },
 };
 
 // Apps with a project of their own: app → key in PROJECTS. An app is its path
 // under /apps/ ('wormhole', or 'sandbox/Vocab' for one page of a shared repo;
 // the longest match wins) or, if self-hosted, its host ('azimuth.lloyd.studio').
-export const APP_PROJECTS = {};
+export const APP_PROJECTS = {
+  canyon: 'canyon',
+};
 
 /** The key in PROJECTS for a note sent from this address. */
 export function projectFor(page, appProjects = APP_PROJECTS) {

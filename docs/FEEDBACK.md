@@ -48,7 +48,8 @@ it was created in.
 3. Cloudflare → Workers & Pages → the **owner** project (`lloydio-owner`) →
    Settings → Variables and Secrets (Production) → add the token, type *Secret*,
    under the name that project has in `src/data/feedback-projects.js`
-   (`FEEDBACK_TOKEN` for Lloydio, `FEEDBACK_TOKEN_APPS` for Lloydio Apps).
+   (`FEEDBACK_TOKEN` for Lloydio, `FEEDBACK_TOKEN_APPS` for Lloydio Apps,
+   `FEEDBACK_TOKEN_CANYON` for Canyon).
 4. Put the task's id (`trig_...`) in `src/data/feedback-projects.js`, plus a
    line in `APP_PROJECTS` for each app of a new project. Deploying that also
    makes the new secret take effect.
